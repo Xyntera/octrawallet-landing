@@ -3,7 +3,7 @@ import { getAllBlogPosts, getAllDocPages, getAllChangelog } from '@/lib/content'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://octrawallet.com';
-  const now = new Date('2026-05-12');
+  const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: base, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },

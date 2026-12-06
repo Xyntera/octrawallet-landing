@@ -56,17 +56,16 @@ export default function HomePage() {
   return (
     <>
       <JsonLd schema={schema} />
-      <RevealObserver />
       <main id="top">
 
         {/* ── Hero ── */}
         <section className="hero section-shell reveal" aria-labelledby="hero-heading">
           <div className="hero-copy">
             <span className="eyebrow">Free · Open-source · Android &amp; Desktop · v1.4.0</span>
-            <h1 id="hero-heading">The Octra Wallet.<br />Private by default.<br />Yours forever.</h1>
+            <h1 id="hero-heading">The Octra Wallet.<br /><span className="grad-text">Private by default.</span><br />Yours forever.</h1>
             <p className="hero-lede">
-              Download the only Android wallet that runs <strong>native PVAC privacy operations</strong>{' '}
-              fully on-device. Public sends, encrypted balances, stealth transfers, live portfolio
+              Download the wallet that runs <strong>native PVAC privacy operations</strong>{' '}
+              fully on-device — on Android and desktop. Public sends, encrypted balances, stealth transfers, live portfolio
               tracking, and the first mobile Circles viewer — zero server dependencies.
             </p>
             <div className="hero-actions">

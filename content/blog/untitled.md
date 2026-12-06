@@ -1,9 +1,9 @@
 ---
-title: Octra wallet update 
-date: 2026-06-25
-description: ""
+title: "Octra Wallet v1.2.0: Desktop Arrives with Production-Ready Signing"
+date: "2026-06-18"
+description: "Octra Wallet v1.2.0 brings the non-custodial privacy wallet to Windows, macOS, and Linux with native installers and properly signed production builds."
 author: Glaqz
-tags: []
+tags: [release, desktop]
 ---
 ---
 

@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   title: 'Blog',
   description: 'News, tutorials, and updates about Octra Wallet — PVAC privacy, release notes, and the Octra network.',
   alternates: { canonical: 'https://octrawallet.com/blog' },
+  openGraph: { title: 'Blog | Octra Wallet', description: 'News, tutorials, and updates about Octra Wallet — PVAC privacy, release notes, and the Octra network.', url: 'https://octrawallet.com/blog', type: 'website' },
+  twitter: { card: 'summary_large_image', title: 'Blog | Octra Wallet', description: 'News, tutorials, and updates about Octra Wallet and the Octra network.' },
 };
 
 function formatDate(d: string) {

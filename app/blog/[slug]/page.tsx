@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getAllBlogPosts, getBlogPost } from '@/lib/content';
 import MarkdownContent from '@/components/MarkdownContent';
+import JsonLd from '@/components/JsonLd';
 import { ArrowLeft, Calendar, Clock, User, ChevronRight } from 'lucide-react';
 
 interface Props {
@@ -21,7 +22,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: post.title,
     description: post.description,
     alternates: { canonical: `https://octrawallet.com/blog/${slug}` },
-    openGraph: { title: post.title, description: post.description, type: 'article', publishedTime: post.date },
+    openGraph: {
+      title: post.title,
+      description: post.description,
+      type: 'article',
+      publishedTime: post.date,
+      modifiedTime: post.date,
+      authors: [post.author],
+      tags: post.tags,
+      url: `https://octrawallet.com/blog/${slug}`,
+    },
+    twitter: { card: 'summary_large_image', title: post.title, description: post.description },
+    keywords: post.tags,
   };
 }
 
@@ -34,8 +46,34 @@ export default async function BlogPostPage({ params }: Props) {
   const post = getBlogPost(slug);
   if (!post) notFound();
 
+  const posting = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    author: { '@type': 'Person', name: post.author, url: 'https://github.com/Xyntera' },
+    publisher: { '@id': 'https://octrawallet.com/#org' },
+    mainEntityOfPage: `https://octrawallet.com/blog/${slug}`,
+    keywords: post.tags.join(', '),
+    wordCount: post.markdown.split(/\s+/).length,
+    inLanguage: 'en',
+  };
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://octrawallet.com' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://octrawallet.com/blog' },
+      { '@type': 'ListItem', position: 3, name: post.title, item: `https://octrawallet.com/blog/${slug}` },
+    ],
+  };
+
   return (
     <main>
+      <JsonLd schema={posting} />
+      <JsonLd schema={crumbs} />
       <div className="section-shell">
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>

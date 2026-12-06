@@ -1,26 +1,16 @@
-'use client';
-
-import { useEffect, useRef } from 'react';
-
+// Server-rendered JSON-LD. Structured data must be present in the
+// initial HTML — crawlers and AI engines that do not execute
+// JavaScript never see client-injected scripts (the previous
+// useEffect-based version was invisible to them).
 interface Props {
   schema: Record<string, unknown>;
 }
 
 export default function JsonLd({ schema }: Props) {
-  const inserted = useRef(false);
-
-  useEffect(() => {
-    if (inserted.current) return;
-    inserted.current = true;
-    const script = document.createElement('script');
-    script.setAttribute('type', 'application/ld+json');
-    // script.text is the safe DOM API for inline script content (not innerHTML)
-    script.text = JSON.stringify(schema);
-    document.head.appendChild(script);
-    return () => {
-      try { document.head.removeChild(script); } catch { /* already removed */ }
-    };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  return null;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
 }

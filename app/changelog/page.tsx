@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   title: 'Changelog',
   description: 'Full version history for Octra Wallet — release notes, new features, and bug fixes for every version.',
   alternates: { canonical: 'https://octrawallet.com/changelog' },
+  openGraph: { title: 'Changelog | Octra Wallet', description: 'Full version history for Octra Wallet — release notes, new features, and bug fixes for every version.', url: 'https://octrawallet.com/changelog', type: 'website' },
+  twitter: { card: 'summary_large_image', title: 'Changelog | Octra Wallet', description: 'Every Octra Wallet release — what changed, what was fixed, and what was added.' },
 };
 
 function formatDate(d: string) {

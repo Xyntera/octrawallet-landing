@@ -18,6 +18,7 @@ export default function Footer() {
         <a href="https://octrascan.io" target="_blank" rel="noreferrer noopener">OctraScan</a>
         <a href="https://github.com/Xyntera/Octra-Wallet" target="_blank" rel="noreferrer noopener">GitHub</a>
         <a href="https://github.com/Xyntera/Octra-Wallet/releases" target="_blank" rel="noreferrer noopener">Releases</a>
+        <Link href="/faq">FAQ</Link>
         <Link href="/privacy">Privacy</Link>
       </nav>
     </footer>

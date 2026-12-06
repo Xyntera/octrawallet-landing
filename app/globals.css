@@ -85,12 +85,25 @@ button { cursor: pointer; font-family: var(--font); }
 .icon-sm { width: 16px; height: 16px; flex-shrink: 0; }
 
 /* ── Reveal animations ────────────────────────────────────────────────────── */
+/* Content is visible by default. The hidden pre-reveal state only
+   applies once the inline head script has added the `js` class to
+   <html> (i.e. JS is available and the observer will run), so a slow
+   or failed hydration can never leave a page blank — the bug that
+   made /blog render empty until a refresh forced the timing. */
 .reveal {
-    opacity: 0;
-    transform: translateY(20px);
     transition: opacity 0.55s ease, transform 0.55s ease;
 }
+html.js .reveal:not(.visible) {
+    opacity: 0;
+    transform: translateY(20px);
+}
 .reveal.visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    html.js .reveal:not(.visible) { opacity: 1; transform: none; }
+    .reveal { transition: none; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
 
 /* ── Section shell ────────────────────────────────────────────────────────── */
 .section-shell {
@@ -1087,3 +1100,90 @@ h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin-botto
 @supports (padding: env(safe-area-inset-bottom)) {
     .footer { padding-bottom: calc(36px + env(safe-area-inset-bottom)); }
 }
+
+/* ── 2026 polish layer ────────────────────────────────────────────────────── */
+/* Layered on top of the existing system: ambient glows, gradient
+   accents, glassier surfaces, richer hover states, and the small
+   correctness touches (selection, focus rings, anchor offset). */
+
+::selection { background: rgba(10, 132, 255, 0.45); color: #fff; }
+html { scroll-padding-top: 120px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+/* Ambient page glow — fixed, subtle, behind everything */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(900px 480px at 85% -5%, rgba(10, 132, 255, 0.13), transparent 60%),
+        radial-gradient(760px 420px at -10% 30%, rgba(3, 5, 124, 0.20), transparent 60%),
+        radial-gradient(700px 500px at 50% 115%, rgba(10, 132, 255, 0.07), transparent 60%);
+}
+
+.grad-text {
+    background: linear-gradient(92deg, #4da3ff 0%, var(--blue) 45%, #7c5cff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Buttons: gradient primary with a soft inner highlight */
+.button-primary {
+    background: linear-gradient(180deg, #2b93ff 0%, var(--blue) 55%, #0070e0 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 24px rgba(10, 132, 255, 0.28);
+}
+.button-primary:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 12px 40px rgba(10, 132, 255, 0.45); opacity: 1; }
+.button-ghost { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(28, 28, 30, 0.72); }
+
+/* Header: deeper glass once scrolled */
+.topbar { background: rgba(0, 0, 0, 0.66); }
+.topbar.scrolled { background: rgba(10, 10, 14, 0.82); border-color: rgba(255, 255, 255, 0.14); }
+
+/* Cards: gentle vertical sheen + glow on hover */
+.feature-card, .blog-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012) 42%), var(--surface);
+}
+.feature-card:hover, .blog-card:hover {
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(10, 132, 255, 0.12), 0 8px 44px rgba(10, 132, 255, 0.14);
+}
+.blog-card { position: relative; overflow: hidden; }
+.blog-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 24px; right: 24px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(10, 132, 255, 0.55), transparent);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+.blog-card:hover::before { opacity: 1; }
+.feature-icon-wrap {
+    background: linear-gradient(180deg, rgba(10, 132, 255, 0.22), rgba(10, 132, 255, 0.10));
+    border: 1px solid rgba(10, 132, 255, 0.28);
+    border-radius: 13px;
+}
+
+/* Eyebrow: glassier pill */
+.eyebrow {
+    background: rgba(10, 132, 255, 0.10);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Hero phone gets a soft halo */
+.hero-visual::before {
+    content: "";
+    position: absolute;
+    inset: 8% -6% auto;
+    height: 70%;
+    background: radial-gradient(closest-side, rgba(10, 132, 255, 0.28), transparent 70%);
+    filter: blur(28px);
+    z-index: -1;
+}
+
+/* Download panel glow */
+.download-card { box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 90px rgba(10, 132, 255, 0.10); }

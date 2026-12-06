@@ -1,11 +1,19 @@
 import type { Metadata } from 'next';
 import FaqAccordion from '@/components/FaqAccordion';
+import JsonLd from '@/components/JsonLd';
 import { HelpCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'FAQ',
   description: 'Frequently asked questions about Octra Wallet — installation, PVAC privacy, security, multi-wallet, portfolio, and more.',
   alternates: { canonical: 'https://octrawallet.com/faq' },
+  openGraph: {
+    title: 'FAQ | Octra Wallet',
+    description: 'Frequently asked questions about Octra Wallet — installation, PVAC privacy, security, multi-wallet, portfolio, and more.',
+    url: 'https://octrawallet.com/faq',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', title: 'FAQ | Octra Wallet', description: 'Everything about Octra Wallet, PVAC privacy, and the Octra network.' },
 };
 
 const faqSections = [
@@ -48,9 +56,22 @@ const faqSections = [
   },
 ];
 
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqSections.flatMap((section) =>
+    section.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    }))
+  ),
+};
+
 export default function FaqPage() {
   return (
     <main>
+      <JsonLd schema={faqSchema} />
       <div className="section-shell">
         <div className="page-hero reveal">
           <span className="eyebrow"><HelpCircle className="icon-sm" aria-hidden="true" /> FAQ</span>
