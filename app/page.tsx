@@ -20,12 +20,29 @@ export const metadata: Metadata = {
 };
 
 const APK_URL =
-  'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.0/Octra-Wallet-v1.4.0-android.apk';
+  'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.1/Octra-Wallet-v1.4.1-android.apk';
 
 const DESKTOP_DOWNLOADS = [
-  { label: 'Windows', url: 'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.0/Octra-Wallet-v1.4.0-windows-x64-Setup.exe' },
-  { label: 'macOS', url: 'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.0/Octra-Wallet-v1.4.0-macos-arm64.dmg' },
-  { label: 'Linux', url: 'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.0/Octra-Wallet-v1.4.0-linux-x64.deb' },
+  { label: 'Windows', url: 'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.1/Octra-Wallet-v1.4.1-windows-x64-Setup.exe' },
+  { label: 'macOS', url: 'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.1/Octra-Wallet-v1.4.1-macos-arm64.dmg' },
+  { label: 'Linux', url: 'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.1/Octra-Wallet-v1.4.1-linux-x64.deb' },
+];
+
+const BETA_TAG = 'v1.5.0-beta.1';
+const BETA_BASE =
+  'https://github.com/Xyntera/Octra-Wallet/releases/download/' + BETA_TAG;
+const BETA_RELEASE_PAGE =
+  'https://github.com/Xyntera/Octra-Wallet/releases/tag/' + BETA_TAG;
+const BETA_WALLET_DOWNLOADS = [
+  { label: 'Android APK', url: BETA_BASE + '/Octra-Wallet-' + BETA_TAG + '-android.apk' },
+  { label: 'Windows', url: BETA_BASE + '/Octra-Wallet-' + BETA_TAG + '-windows-x64-Setup.exe' },
+  { label: 'macOS', url: BETA_BASE + '/Octra-Wallet-' + BETA_TAG + '-macos-arm64.dmg' },
+  { label: 'Linux', url: BETA_BASE + '/Octra-Wallet-' + BETA_TAG + '-linux-x64.deb' },
+];
+const BETA_STUDIO_DOWNLOADS = [
+  { label: 'Windows', url: BETA_BASE + '/OctraStudio-' + BETA_TAG + '-windows-x64-Setup.exe' },
+  { label: 'macOS', url: BETA_BASE + '/OctraStudio-' + BETA_TAG + '-macos-arm64.dmg' },
+  { label: 'Linux', url: BETA_BASE + '/OctraStudio-' + BETA_TAG + '-linux-x64.deb' },
 ];
 
 const faqs = [
@@ -47,7 +64,7 @@ const schema = {
   '@graph': [
     { '@type': 'WebSite', '@id': 'https://octrawallet.com/#website', url: 'https://octrawallet.com/', name: 'Octra Wallet', publisher: { '@id': 'https://octrawallet.com/#organization' } },
     { '@type': 'Organization', '@id': 'https://octrawallet.com/#organization', name: 'Octra Wallet', url: 'https://octrawallet.com/', sameAs: ['https://github.com/Xyntera/Octra-Wallet'] },
-    { '@type': 'SoftwareApplication', name: 'Octra Wallet', operatingSystem: 'Android 6.0+, Windows 10+, macOS 11+, Linux', applicationCategory: 'FinanceApplication', softwareVersion: '1.4.0', downloadUrl: APK_URL, url: 'https://octrawallet.com/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', ratingCount: '1', bestRating: '5' } },
+    { '@type': 'SoftwareApplication', name: 'Octra Wallet', operatingSystem: 'Android 6.0+, Windows 10+, macOS 11+, Linux', applicationCategory: 'FinanceApplication', softwareVersion: '1.4.1', downloadUrl: APK_URL, url: 'https://octrawallet.com/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', ratingCount: '1', bestRating: '5' } },
     { '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ],
 };
@@ -70,9 +87,9 @@ export default function HomePage() {
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href={APK_URL} target="_blank" rel="noreferrer noopener"
-                aria-label="Download Octra Wallet v1.4.0 APK for Android">
+                aria-label="Download Octra Wallet v1.4.1 APK for Android">
                 <Download aria-hidden="true" />
-                Download v1.4.0 — Free
+                Download v1.4.1 — Free
               </a>
               <a className="button button-ghost" href="https://github.com/Xyntera/Octra-Wallet" target="_blank" rel="noreferrer noopener">
                 <Github aria-hidden="true" />
@@ -224,7 +241,7 @@ export default function HomePage() {
               <div className="step-num-big" aria-hidden="true">1</div>
               <div className="feature-icon-wrap" aria-hidden="true"><Download /></div>
               <h3>Download the APK</h3>
-              <p>Tap the button below to download <span className="mono">Octra-Wallet-v1.4.0-android.apk</span> directly from GitHub Releases.</p>
+              <p>Tap the button below to download <span className="mono">Octra-Wallet-v1.4.1-android.apk</span> directly from GitHub Releases.</p>
               <a className="button button-primary" href={APK_URL} target="_blank" rel="noreferrer noopener" style={{ marginTop: 'auto' }}>
                 <Download aria-hidden="true" />
                 Download APK
@@ -320,9 +337,9 @@ export default function HomePage() {
               <p>CI-built and verified to include <span className="mono">liboctra_core.so</span>, <span className="mono">libcrypto.so</span>, and <span className="mono">libc++_shared.so</span>. Minimum Android 6.0 (API 23).</p>
             </div>
             <div className="download-actions">
-              <a className="button button-primary button-xl" href={APK_URL} target="_blank" rel="noreferrer noopener" aria-label="Download Octra Wallet v1.4.0 APK">
+              <a className="button button-primary button-xl" href={APK_URL} target="_blank" rel="noreferrer noopener" aria-label="Download Octra Wallet v1.4.1 APK">
                 <PackageCheck aria-hidden="true" />
-                Download v1.4.0 APK
+                Download v1.4.1 APK
               </a>
               <a className="button button-ghost" href="https://github.com/Xyntera/Octra-Wallet/releases/latest" target="_blank" rel="noreferrer noopener">
                 <FileClock aria-hidden="true" />
@@ -338,6 +355,49 @@ export default function HomePage() {
                   </span>
                 ))}
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Beta: wallet beta + OctraStudio ── */}
+        <section className="download-section section-shell reveal" id="beta" aria-labelledby="beta-heading">
+          <div className="download-inner">
+            <div className="download-copy">
+              <span className="eyebrow">Beta · Pre-release</span>
+              <h2 id="beta-heading">Try the beta — and meet OctraStudio.</h2>
+              <p>
+                <strong>Octra Wallet v1.5.0-beta.1</strong> finishes Circles (full circle
+                browser, sealed read), self-healing networks with node health checks,
+                passcode-grade vault lock, watch-only wallets, encrypted backups and
+                activity alerts. <strong>OctraStudio v1.0.0-beta</strong> is the new
+                desktop developer studio: a programs IDE that compiles AML on the node,
+                Circle Studio and Circle Manager, and dev tools — sharing the same vault.
+              </p>
+            </div>
+            <div className="download-actions">
+              <p className="download-note">
+                Wallet beta:{' '}
+                {BETA_WALLET_DOWNLOADS.map(({ label, url }, i) => (
+                  <span key={label}>
+                    {i > 0 && ' · '}
+                    <a href={url} target="_blank" rel="noreferrer noopener" style={{ color: 'var(--blue)', fontWeight: 700 }}>{label}</a>
+                  </span>
+                ))}
+              </p>
+              <p className="download-note">
+                OctraStudio (desktop):{' '}
+                {BETA_STUDIO_DOWNLOADS.map(({ label, url }, i) => (
+                  <span key={label}>
+                    {i > 0 && ' · '}
+                    <a href={url} target="_blank" rel="noreferrer noopener" style={{ color: 'var(--blue)', fontWeight: 700 }}>{label}</a>
+                  </span>
+                ))}
+              </p>
+              <a className="button button-ghost" href={BETA_RELEASE_PAGE} target="_blank" rel="noreferrer noopener">
+                <FileClock aria-hidden="true" />
+                Beta release page — all files + checksums
+              </a>
+              <p className="download-note">Beta builds are for testing — devnet recommended. The stable release above remains the official app.</p>
             </div>
           </div>
         </section>
