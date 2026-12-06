@@ -7,13 +7,13 @@ order: 1
 
 ## Requirements
 
-- Android 6.0 (API 23) or higher
+- Android 6.0 (API 23) or higher — or the desktop build for Windows 10+, macOS 11+ (Apple Silicon), or Linux x64
 - ~50 MB free storage
 - Internet connection for balance/history sync
 
 ## Install the APK
 
-1. Download `Octra-Wallet-v1.0.2-android.apk` from [GitHub Releases](https://github.com/Xyntera/Octra-Wallet/releases)
+1. Download `Octra-Wallet-v1.4.0-android.apk` from [GitHub Releases](https://github.com/Xyntera/Octra-Wallet/releases)
 2. On Android: **Settings → Apps → Special app access → Install unknown apps** — enable for your browser or Files app
 3. Open the APK file and tap **Install**
 

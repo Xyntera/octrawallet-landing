@@ -5,7 +5,7 @@ import {
   Download, Github, ShieldCheck, Cpu, TestTube2, Lock,
   TrendingUp, Send, LockKeyhole, History, CreditCard, Coins,
   Fingerprint, Zap, Settings2, PackageCheck, Smartphone,
-  Cable, FileText, Shield, GitPullRequest, Info, Activity,
+  Cable, FileText, Shield, GitPullRequest, Info, Activity, Hexagon, ArrowLeftRight,
   ShieldAlert, MoveHorizontal, FileClock,
 } from 'lucide-react';
 import FaqAccordion from '@/components/FaqAccordion';
@@ -13,20 +13,28 @@ import RevealObserver from '@/components/RevealObserver';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata: Metadata = {
-  title: 'Octra Wallet — Download Android APK | Native PVAC Crypto Wallet for Octra Network',
+  title: 'Octra Wallet — Download | Native PVAC Crypto Wallet for Octra Network',
   description:
-    'Download Octra Wallet — the free, open-source Android wallet for Octra (OCT) cryptocurrency. Native PVAC privacy operations, live portfolio tracking, multi-wallet support, and encrypted balances.',
+    'Download Octra Wallet — the free, open-source wallet for Octra (OCT) cryptocurrency on Android, Windows, macOS and Linux. Native PVAC privacy operations, live portfolio tracking, multi-wallet support, encrypted balances, and the first mobile Circles viewer.',
   alternates: { canonical: 'https://octrawallet.com/' },
 };
 
 const APK_URL =
-  'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.2.0/Octra-Wallet-v1.2.0-android.apk';
+  'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.0/Octra-Wallet-v1.4.0-android.apk';
+
+const DESKTOP_DOWNLOADS = [
+  { label: 'Windows', url: 'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.0/Octra-Wallet-v1.4.0-windows-x64-Setup.exe' },
+  { label: 'macOS', url: 'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.0/Octra-Wallet-v1.4.0-macos-arm64.dmg' },
+  { label: 'Linux', url: 'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.0/Octra-Wallet-v1.4.0-linux-x64.deb' },
+];
 
 const faqs = [
-  { q: 'What is Octra Wallet?', a: 'Octra Wallet is a free, open-source Android mobile wallet for the Octra (OCT) cryptocurrency network. It bundles native PVAC privacy libraries directly in the APK so all privacy operations run locally — no server needed.' },
+  { q: 'What is Octra Wallet?', a: 'Octra Wallet is a free, open-source wallet for the Octra (OCT) cryptocurrency network, on Android and desktop (Windows, macOS, Linux). It bundles native PVAC privacy libraries directly in the app so all privacy operations run locally — no server needed.' },
   { q: 'How do I install Octra Wallet on Android?', a: 'Download the APK from GitHub Releases. In Settings → Apps → Special app access → Install unknown apps, enable it for your browser or Files app. Open the APK and tap Install. Requires Android 6.0+.' },
   { q: 'What is PVAC and why does it matter?', a: "PVAC (Private Value and Computation) is Octra's on-chain privacy system. It lets you encrypt OCT into a private shielded balance and send stealth transfers that only the recipient can discover. Octra Wallet runs PVAC proofs natively on your phone — no cloud, no server." },
   { q: 'Is Octra Wallet safe? Who holds my keys?', a: 'Fully non-custodial. Your private keys and seed phrase never leave your device. They are stored in Android\'s encrypted secure storage. The full source is auditable on GitHub and every APK is built by public CI.' },
+  { q: 'What are Circles?', a: 'Circles are Octra\'s private app spaces (oct:// resources). Octra Wallet v1.4.0 adds the first mobile Circles viewer: paste or scan a circle id to inspect its public identity and program info — read-only, directly from the node.' },
+  { q: 'Does Octra Wallet work on both mainnet and devnet?', a: 'Yes. The wallet ships a dual-profile PVAC core: mainnet and devnet currently run different node generations and need different PVAC key formats, and the app automatically routes each privacy operation to the right profile when you switch networks.' },
   { q: 'Does Octra Wallet support multiple wallets?', a: 'Yes — create, import, or add watch-only wallets. Each has its own name, colour, and history. Switching is instant and all data is scoped to the active wallet.' },
   { q: 'What is the Portfolio tab?', a: 'Added in v1.2.0. It shows your total OCT holdings in USD at the live CoinGecko price, an interactive 7-day OCT/USD chart, 24h change badge, and individual wallet USD breakdowns.' },
   { q: 'Which Android versions are supported?', a: 'Android 6.0 (API 23) and above. The APK ships as arm64-v8a + x86_64 fat binary — covering virtually all modern Android phones and tablets.' },
@@ -39,7 +47,7 @@ const schema = {
   '@graph': [
     { '@type': 'WebSite', '@id': 'https://octrawallet.com/#website', url: 'https://octrawallet.com/', name: 'Octra Wallet', publisher: { '@id': 'https://octrawallet.com/#organization' } },
     { '@type': 'Organization', '@id': 'https://octrawallet.com/#organization', name: 'Octra Wallet', url: 'https://octrawallet.com/', sameAs: ['https://github.com/Xyntera/Octra-Wallet'] },
-    { '@type': 'SoftwareApplication', name: 'Octra Wallet', operatingSystem: 'Android 6.0+', applicationCategory: 'FinanceApplication', softwareVersion: '1.0.2', downloadUrl: APK_URL, url: 'https://octrawallet.com/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', ratingCount: '1', bestRating: '5' } },
+    { '@type': 'SoftwareApplication', name: 'Octra Wallet', operatingSystem: 'Android 6.0+, Windows 10+, macOS 11+, Linux', applicationCategory: 'FinanceApplication', softwareVersion: '1.4.0', downloadUrl: APK_URL, url: 'https://octrawallet.com/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', ratingCount: '1', bestRating: '5' } },
     { '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ],
 };
@@ -54,18 +62,18 @@ export default function HomePage() {
         {/* ── Hero ── */}
         <section className="hero section-shell reveal" aria-labelledby="hero-heading">
           <div className="hero-copy">
-            <span className="eyebrow">Free · Open-source · Android · v1.2.0</span>
+            <span className="eyebrow">Free · Open-source · Android &amp; Desktop · v1.4.0</span>
             <h1 id="hero-heading">The Octra Wallet.<br />Private by default.<br />Yours forever.</h1>
             <p className="hero-lede">
               Download the only Android wallet that runs <strong>native PVAC privacy operations</strong>{' '}
               fully on-device. Public sends, encrypted balances, stealth transfers, live portfolio
-              tracking — zero server dependencies.
+              tracking, and the first mobile Circles viewer — zero server dependencies.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href={APK_URL} target="_blank" rel="noreferrer noopener"
-                aria-label="Download Octra Wallet v1.2.0 APK for Android">
+                aria-label="Download Octra Wallet v1.4.0 APK for Android">
                 <Download aria-hidden="true" />
-                Download v1.2.0 — Free
+                Download v1.4.0 — Free
               </a>
               <a className="button button-ghost" href="https://github.com/Xyntera/Octra-Wallet" target="_blank" rel="noreferrer noopener">
                 <Github aria-hidden="true" />
@@ -74,11 +82,11 @@ export default function HomePage() {
             </div>
             <div className="release-strip">
               <span className="badge badge-green">Latest</span>
-              <span className="mono">v1.2.0</span>
+              <span className="mono">v1.4.0</span>
               <span className="sep">·</span>
               <span>Android 6.0+</span>
               <span className="sep">·</span>
-              <span>arm64 &amp; x86_64</span>
+              <span>Windows · macOS · Linux</span>
               <span className="sep">·</span>
               <span>GPL-2.0</span>
             </div>
@@ -142,7 +150,7 @@ export default function HomePage() {
         {/* ── Screenshots ── */}
         <section className="section-shell screenshots-section reveal" id="screenshots" aria-labelledby="ss-heading">
           <div className="section-heading">
-            <span className="eyebrow">App screenshots · v1.2.0</span>
+            <span className="eyebrow">App screenshots</span>
             <h2 id="ss-heading">Every screen, as it really looks.</h2>
             <p>Real screenshots from the production APK — not mockups.</p>
           </div>
@@ -184,12 +192,14 @@ export default function HomePage() {
           <div className="feature-grid">
             {[
               { Icon: Send, title: 'Public & bulk transfers', desc: 'Sign and submit OCT transfers directly from Flutter. Batch up to 5 recipients with correct sequential nonces in one flow.' },
-              { Icon: LockKeyhole, title: 'PVAC privacy operations', desc: 'Register your PVAC key, encrypt public OCT to private balance, decrypt back, send stealth transfers, scan outputs, and claim — all on-device.', delay: '.05s' },
-              { Icon: TrendingUp, title: 'Portfolio tab', desc: 'Live OCT/USD price from CoinGecko, interactive 7-day chart, 24h change indicator, and a per-wallet USD breakdown updated on every refresh.', isBlue: true, badge: 'New in v1.0.2', delay: '.10s' },
+              { Icon: LockKeyhole, title: 'PVAC privacy operations', desc: 'Register your PVAC key, encrypt public OCT to private balance, decrypt back, send stealth transfers, scan outputs, and claim — all on-device. A dual-profile core keeps privacy working on both mainnet and devnet.', delay: '.05s' },
+              { Icon: Hexagon, title: 'Circles viewer', desc: 'The first Circles view on mobile: paste or scan a circle id or oct:// URI to inspect a circle\'s public identity, program info, and objects — read-only, straight from the node.', isBlue: true, badge: 'New in v1.4.0', delay: '.07s' },
+              { Icon: TrendingUp, title: 'Portfolio tab', desc: 'Live OCT/USD price from CoinGecko, interactive 7-day chart, 24h change indicator, and a per-wallet USD breakdown updated on every refresh.', isBlue: true, delay: '.10s' },
               { Icon: History, title: 'Full transaction history', desc: 'OctraScan-backed history scoped to the active wallet — transfers in and out, stealth claims, encrypt/decrypt ops, with one-tap explorer links.', delay: '.15s' },
-              { Icon: CreditCard, title: 'Multi-wallet management', desc: 'Create HD wallets, import by seed phrase or private key, add watch-only addresses, rename, assign colours, export, and switch instantly.', delay: '.20s' },
+              { Icon: CreditCard, title: 'Multi-wallet management', desc: 'Create HD wallets with derived accounts, import by seed phrase or private key, add watch-only addresses, rename, assign colours, export, and switch instantly.', delay: '.20s' },
+              { Icon: ArrowLeftRight, title: 'Built-in Exchange', desc: 'Swap OCT on the integrated DEX and bridge OCT to wrapped OCT (wOCT) without leaving the wallet — live quotes, price-impact checks, and a contacts address book for repeat sends.', badge: 'New in v1.3.0', delay: '.22s' },
               { Icon: Coins, title: 'Custom tokens', desc: 'Import any Octra token by contract address, view live balances, send token transfers, and swipe to remove tokens you no longer need.', delay: '.25s' },
-              { Icon: Fingerprint, title: 'PIN & biometric security', desc: '4-digit PIN with optional Face ID or fingerprint. Required before every transaction-changing operation. Shake animation on wrong PIN.', delay: '.30s' },
+              { Icon: Fingerprint, title: 'PIN & biometric security', desc: 'Brand-matched lock screen with a 4-digit PIN, optional fingerprint or face unlock, configurable auto-lock, and brute-force lockout with seed-phrase recovery.', delay: '.30s' },
               { Icon: Zap, title: 'Dynamic fees', desc: 'Recommended fee fetched per operation type before every submit — always paying the right amount, never overpaying.', delay: '.35s' },
             ].map(({ Icon, title, desc, delay, isBlue, badge }) => (
               <article className="feature-card reveal" key={title} style={delay ? { animationDelay: delay } : undefined}>
@@ -215,7 +225,7 @@ export default function HomePage() {
               <div className="step-num-big" aria-hidden="true">1</div>
               <div className="feature-icon-wrap" aria-hidden="true"><Download /></div>
               <h3>Download the APK</h3>
-              <p>Tap the button below to download <span className="mono">Octra-Wallet-v1.2.0-android.apk</span> directly from GitHub Releases.</p>
+              <p>Tap the button below to download <span className="mono">Octra-Wallet-v1.4.0-android.apk</span> directly from GitHub Releases.</p>
               <a className="button button-primary" href={APK_URL} target="_blank" rel="noreferrer noopener" style={{ marginTop: 'auto' }}>
                 <Download aria-hidden="true" />
                 Download APK
@@ -311,15 +321,24 @@ export default function HomePage() {
               <p>CI-built and verified to include <span className="mono">liboctra_core.so</span>, <span className="mono">libcrypto.so</span>, and <span className="mono">libc++_shared.so</span>. Minimum Android 6.0 (API 23).</p>
             </div>
             <div className="download-actions">
-              <a className="button button-primary button-xl" href={APK_URL} target="_blank" rel="noreferrer noopener" aria-label="Download Octra Wallet v1.0.2 APK">
+              <a className="button button-primary button-xl" href={APK_URL} target="_blank" rel="noreferrer noopener" aria-label="Download Octra Wallet v1.4.0 APK">
                 <PackageCheck aria-hidden="true" />
-                Download v1.0.2 APK
+                Download v1.4.0 APK
               </a>
               <a className="button button-ghost" href="https://github.com/Xyntera/Octra-Wallet/releases/latest" target="_blank" rel="noreferrer noopener">
                 <FileClock aria-hidden="true" />
                 Release notes
               </a>
               <p className="download-note">Enable <em>Install unknown apps</em> in Android settings before installing.</p>
+              <p className="download-note">
+                Also on desktop:{' '}
+                {DESKTOP_DOWNLOADS.map(({ label, url }, i) => (
+                  <span key={label}>
+                    {i > 0 && ' · '}
+                    <a href={url} target="_blank" rel="noreferrer noopener" style={{ color: 'var(--blue)', fontWeight: 700 }}>{label}</a>
+                  </span>
+                ))}
+              </p>
             </div>
           </div>
         </section>
