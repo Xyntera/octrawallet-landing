@@ -12,6 +12,7 @@ export default function Footer() {
         </div>
       </div>
       <nav className="footer-links" aria-label="Footer navigation">
+        <Link href="/studio">OctraStudio</Link>
         <Link href="/blog">Blog</Link>
         <Link href="/docs">Docs</Link>
         <Link href="/changelog">Changelog</Link>

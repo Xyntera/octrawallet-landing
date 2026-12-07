@@ -397,6 +397,9 @@ export default function HomePage() {
                 <FileClock aria-hidden="true" />
                 Beta release page — all files + checksums
               </a>
+              <Link className="button button-ghost" href="/studio">
+                Explore OctraStudio
+              </Link>
               <p className="download-note">Beta builds are for testing — devnet recommended. The stable release above remains the official app.</p>
             </div>
           </div>

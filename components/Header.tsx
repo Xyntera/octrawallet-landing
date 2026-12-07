@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Download, Github, Menu, X, BookOpen, PenLine, Clock } from 'lucide-react';
+import { Download, Github, Menu, X, BookOpen, PenLine, Clock, Hammer } from 'lucide-react';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -35,6 +35,10 @@ export default function Header() {
       </Link>
 
       <div className={`nav-links${open ? ' open' : ''}`} id="navLinks" role="menubar">
+        <Link href="/studio" role="menuitem" onClick={() => setOpen(false)}>
+          <Hammer className="icon-sm" aria-hidden="true" />
+          Studio
+        </Link>
         <Link href="/blog" role="menuitem" onClick={() => setOpen(false)}>
           <PenLine className="icon-sm" aria-hidden="true" />
           Blog
@@ -53,7 +57,7 @@ export default function Header() {
         </a>
         <a
           className="nav-cta"
-          href="https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.0/Octra-Wallet-v1.4.0-android.apk"
+          href="https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.1/Octra-Wallet-v1.4.1-android.apk"
           target="_blank"
           rel="noreferrer noopener"
           onClick={() => setOpen(false)}
