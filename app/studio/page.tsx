@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
 };
 
-const TAG = 'v1.5.0-beta.3';
+const TAG = 'v1.5.0-beta.4';
 const BASE = `https://github.com/Xyntera/Octra-Wallet/releases/download/${TAG}`;
 const RELEASE_PAGE = `https://github.com/Xyntera/Octra-Wallet/releases/tag/${TAG}`;
 
@@ -80,7 +80,7 @@ const FAQS = [
   },
   {
     q: 'Is OctraStudio free and open source?',
-    a: 'Yes. OctraStudio is part of the Octra Wallet project on GitHub (GPL-2.0), built by the same public CI pipeline, with checksums published for every file. The current release is a beta (v1.1.0-beta.2) — devnet is recommended while you build.',
+    a: 'Yes. OctraStudio is part of the Octra Wallet project on GitHub (GPL-2.0), built by the same public CI pipeline, with checksums published for every file. The current release is a beta (v1.1.0-beta.3) — devnet is recommended while you build.',
   },
   {
     q: 'Which networks does it support?',
@@ -94,7 +94,7 @@ const appSchema = {
   name: 'OctraStudio',
   operatingSystem: 'Windows 10+, macOS 11+, Linux',
   applicationCategory: 'DeveloperApplication',
-  softwareVersion: '1.1.0-beta.2',
+  softwareVersion: '1.1.0-beta.3',
   downloadUrl: RELEASE_PAGE,
   url: 'https://octrawallet.com/studio',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -142,7 +142,7 @@ export default function StudioPage() {
             </a>
           </div>
           <p className="studio-fineprint">
-            v1.1.0-beta.2 · Free &amp; open source · Windows, macOS, Linux · Devnet recommended
+            v1.1.0-beta.3 · Free &amp; open source · Windows, macOS, Linux · Devnet recommended
           </p>
         </div>
 

@@ -28,7 +28,7 @@ const DESKTOP_DOWNLOADS = [
   { label: 'Linux', url: 'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.1/Octra-Wallet-v1.4.1-linux-x64.deb' },
 ];
 
-const BETA_TAG = 'v1.5.0-beta.3';
+const BETA_TAG = 'v1.5.0-beta.4';
 const BETA_BASE =
   'https://github.com/Xyntera/Octra-Wallet/releases/download/' + BETA_TAG;
 const BETA_RELEASE_PAGE =
@@ -366,15 +366,16 @@ export default function HomePage() {
               <span className="eyebrow">Beta · Pre-release</span>
               <h2 id="beta-heading">Try the beta — and meet OctraStudio.</h2>
               <p>
-                <strong>Octra Wallet v1.5.0-beta.3</strong> fixes the Windows circle
+                <strong>Octra Wallet v1.5.0-beta.4</strong> fixes the Windows circle
                 browser and adds the bridge back (wOCT → OCT) with burn tracking, on
                 top of beta.1's Circles finish, passcode vault, watch-only wallets
                 and encrypted backups.{' '}
-                <strong>OctraStudio v1.1.0-beta.2</strong> fixes the grey-box editor
-                and is a complete developer workbench: a real AML editor, Chain
-                Tools, Privacy and built-in docs — plus a 31-tool AI agent with
-                permission gates that can build, publish circles and transact under
-                your approval, and a connection for Muse in your chat.
+                <strong>OctraStudio v1.1.0-beta.3</strong> makes every surface one
+                design: the Wallet tab, Developer Tools, Circle Studio and Circle
+                Manager are rebuilt natively in the workbench language, on top of
+                the fixed editor — plus a 31-tool AI agent with permission gates
+                that can build, publish circles and transact under your approval,
+                and a connection for Muse in your chat.
               </p>
             </div>
             <div className="download-actions">
