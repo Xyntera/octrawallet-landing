@@ -28,6 +28,64 @@ const AGED_SECONDS = 600; // unlock window (~2 min) long past
 
 export type FetchFn = typeof fetch;
 
+/* ── Shared tracked-burn store ───────────────────────────────────────
+ * One localStorage store for every burn tracked on this page: burns
+ * made in the bridge-back panel and burns added by hash in the
+ * transfer-status tracker land in the same list, in the same shape. */
+
+export const CLAIM_STORAGE_KEY = 'octrawallet_bridge_claims_v1';
+export const CLAIMS_UPDATED_EVENT = 'octrawallet:bridge-claims-updated';
+export const MAX_CLAIM_ENTRIES = 50; // same cap as webcli's bridge_history
+
+export function loadClaimEntries(): ClaimEntry[] {
+  try {
+    const raw = localStorage.getItem(CLAIM_STORAGE_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw) as ClaimEntry[];
+    if (!Array.isArray(arr)) return [];
+    // Mirror webcli's historyClearOld: failed entries drop after a
+    // day; everything else is kept (capped on save).
+    const now = Date.now();
+    return arr.filter(
+      (e) => e && e.burnTxHash && !(e.status === 'failed' && now - e.createdAt > 86400000),
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function saveClaimEntries(entries: ClaimEntry[]): void {
+  try {
+    localStorage.setItem(
+      CLAIM_STORAGE_KEY,
+      JSON.stringify(entries.slice(0, MAX_CLAIM_ENTRIES)),
+    );
+  } catch {
+    /* storage full/blocked — tracking continues in memory */
+  }
+  try {
+    window.dispatchEvent(new Event(CLAIMS_UPDATED_EVENT));
+  } catch {
+    /* non-browser context */
+  }
+}
+
+/** Prepend a freshly recorded burn (bridge-back panel) to the store. */
+export function recordClaimEntry(entry: ClaimEntry): void {
+  const existing = loadClaimEntries().filter(
+    (e) => e.burnTxHash.toLowerCase() !== entry.burnTxHash.toLowerCase(),
+  );
+  saveClaimEntries([entry, ...existing]);
+}
+
+/** Patch one tracked burn in place (bridge-back panel progress). */
+export function updateClaimEntry(id: string, patch: Partial<ClaimEntry>): void {
+  const entries = loadClaimEntries().map((e) =>
+    e.id === id ? { ...e, ...patch } : e,
+  );
+  saveClaimEntries(entries);
+}
+
 export type ClaimStatus = 'burning' | 'burned' | 'unlocked' | 'failed';
 
 export interface ClaimEntry {

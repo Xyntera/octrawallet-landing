@@ -3,16 +3,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Search, Trash2, ExternalLink, RefreshCw } from 'lucide-react';
 import {
+  CLAIMS_UPDATED_EVENT,
   checkBurnTx,
   formatRaw,
+  loadClaimEntries,
   parseHumanAmount,
   refreshClaim,
+  saveClaimEntries,
   type ClaimEntry,
   type ClaimStatus,
 } from './claim';
 
-const STORAGE_KEY = 'octrawallet_bridge_claims_v1';
-const MAX_ENTRIES = 50; // same cap as webcli's bridge_history
 const POLL_MS = 30000; // webcli polls every 10 s; the public mainnet
 // gateway rate-limits aggressively, so this page polls every 30 s.
 
@@ -44,34 +45,6 @@ const STATUS_META: Record<
   },
 };
 
-function loadEntries(): ClaimEntry[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const arr = JSON.parse(raw) as ClaimEntry[];
-    if (!Array.isArray(arr)) return [];
-    // Mirror webcli's historyClearOld: failed entries drop after a
-    // day; everything else is kept (capped on save).
-    const now = Date.now();
-    return arr.filter(
-      (e) => e && e.burnTxHash && !(e.status === 'failed' && now - e.createdAt > 86400000),
-    );
-  } catch {
-    return [];
-  }
-}
-
-function saveEntries(entries: ClaimEntry[]) {
-  try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(entries.slice(0, MAX_ENTRIES)),
-    );
-  } catch {
-    /* storage full/blocked — tracking continues in memory */
-  }
-}
-
 function shortHash(hash: string): string {
   return `${hash.slice(0, 10)}…${hash.slice(-8)}`;
 }
@@ -94,7 +67,7 @@ export default function ClaimChecker() {
   const applyEntries = useCallback((next: ClaimEntry[]) => {
     entriesRef.current = next;
     setEntries(next);
-    saveEntries(next);
+    saveClaimEntries(next);
   }, []);
 
   const refreshAll = useCallback(async () => {
@@ -121,14 +94,29 @@ export default function ClaimChecker() {
   }, [applyEntries]);
 
   useEffect(() => {
-    const loaded = loadEntries();
+    const loaded = loadClaimEntries();
     entriesRef.current = loaded;
     setEntries(loaded);
     if (loaded.some((e) => e.status === 'burning' || e.status === 'burned')) {
       void refreshAll();
     }
     const t = setInterval(() => void refreshAll(), POLL_MS);
-    return () => clearInterval(t);
+    // Burns recorded by the bridge-back panel above (same store)
+    // appear here the moment they are submitted, and in other tabs
+    // via the storage event.
+    const reload = () => {
+      const next = loadClaimEntries();
+      entriesRef.current = next;
+      setEntries(next);
+      void refreshAll();
+    };
+    window.addEventListener(CLAIMS_UPDATED_EVENT, reload);
+    window.addEventListener('storage', reload);
+    return () => {
+      clearInterval(t);
+      window.removeEventListener(CLAIMS_UPDATED_EVENT, reload);
+      window.removeEventListener('storage', reload);
+    };
   }, [refreshAll]);
 
   async function onCheck(e: React.FormEvent) {
@@ -257,7 +245,7 @@ export default function ClaimChecker() {
         </div>
         <button className="button button-primary" type="submit" disabled={busy}>
           <Search aria-hidden="true" />
-          {busy ? 'Checking…' : 'Check burn & track unlock'}
+          {busy ? 'Checking…' : 'Track transfer'}
         </button>
         {msg && (
           <p className={`claim-msg claim-msg-${msg.type}`} role="status">
@@ -265,24 +253,26 @@ export default function ClaimChecker() {
           </p>
         )}
         <p className="bridge-note">
-          Already burned wOCT outside this page — in the Octra Wallet app, the web
-          wallet, or another browser? Paste the burn transaction hash above to track
-          it here. The OCT unlock on Octra is automatic (~2 minutes): no second
-          transaction is needed or possible — there is nothing to sign and nothing
-          to claim by hand. Status checks run over the public Ethereum RPC and the
-          Octra node; no wallet connection is required. When a burn is added after
-          the fact, the unlock baseline is inferred from the recipient&rsquo;s
-          current balance and the burn&rsquo;s age, so read &ldquo;unlocked&rdquo; as
-          &ldquo;the balance shows the unlock has landed&rdquo;. If the Octra node
-          is busy, an entry stays at receipt status and keeps retrying while this
-          page is open. Entries are stored only in your browser.
+          Bridging back is automatic — the OCT arrives on its own (~2 minutes)
+          after the burn confirms, and there is nothing to claim and no action
+          needed. This tracker only shows where a transfer stands. Burns made in
+          the panel above appear here automatically; for a burn made elsewhere —
+          in the Octra Wallet app, the web wallet, or another browser — paste its
+          transaction hash above to add it. Status checks run over the public
+          Ethereum RPC and the Octra node; no wallet connection is required. When
+          a burn is added after the fact, the unlock baseline is inferred from
+          the recipient&rsquo;s current balance and the burn&rsquo;s age, so read
+          &ldquo;unlocked&rdquo; as &ldquo;the balance shows the unlock has
+          landed&rdquo;. If the Octra node is busy, an entry stays at receipt
+          status and keeps retrying while this page is open. Entries are stored
+          only in your browser.
         </p>
       </form>
 
       {entries.length > 0 && (
         <div className="claim-list-wrap reveal">
           <div className="claim-list-head">
-            <h3>Tracked burns</h3>
+            <h3>Tracked transfers</h3>
             <span className="claim-checking">
               {checking ? (
                 <>

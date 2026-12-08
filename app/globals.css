@@ -1359,6 +1359,114 @@ body::before {
 }
 .claim-remove:hover { color: #FF453A; }
 
+/* ── Bridge panels (bridge back + claim on Ethereum) ── */
+.button-sm { min-height: 36px; padding: 8px 14px; font-size: 0.85rem; border-radius: var(--r-sm); }
+.button:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+.bridge-panel-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+}
+.bridge-panel-head h3 { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 1.1rem; }
+
+.wallet-bar { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wallet-id { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.wallet-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted-2); flex-shrink: 0; }
+.wallet-dot.on { background: var(--green); box-shadow: 0 0 8px var(--green-dim); }
+.wallet-dot.warn { background: var(--amber); }
+.wallet-name { color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+
+.wallet-picker { display: flex; flex-direction: column; gap: 8px; align-self: flex-start; }
+.wallet-option {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: var(--r-sm); padding: 10px 14px;
+    color: var(--text); font-size: 0.92rem; font-weight: 600;
+    transition: border-color 0.2s, background 0.2s;
+}
+.wallet-option:hover { border-color: rgba(10,132,255,0.55); background: var(--surface-3); }
+.wallet-option img { border-radius: 4px; }
+.wallet-cancel {
+    background: none; border: none; color: var(--muted-2);
+    font-size: 0.82rem; font-weight: 600; align-self: flex-start; padding: 2px 0;
+}
+.wallet-cancel:hover { color: var(--text); }
+
+.bridge-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 720px) { .bridge-stats { grid-template-columns: 1fr; } }
+.bridge-stat {
+    background: var(--surface-2); border: 1px solid var(--line-2);
+    border-radius: var(--r); padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 3px;
+}
+.bridge-stat strong { font-size: 1.05rem; }
+.bridge-stat-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.72rem; font-weight: 700; color: var(--muted-2);
+    text-transform: uppercase; letter-spacing: 0.05em;
+}
+.bridge-stat-sub { font-size: 0.8rem; color: var(--muted); }
+.bridge-icon-btn {
+    background: none; border: none; padding: 0; color: var(--muted-2);
+    display: inline-flex; transition: color 0.2s;
+}
+.bridge-icon-btn:hover:not(:disabled) { color: var(--blue); }
+.bridge-icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.capacity-meter {
+    height: 5px; border-radius: 999px; background: var(--surface-3);
+    overflow: hidden; margin-top: 7px;
+}
+.capacity-meter > div { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.4s; }
+
+.bridge-amount-row { display: flex; gap: 10px; align-items: stretch; }
+.bridge-amount-row input { flex: 1; }
+.bridge-amount-row .button { align-self: stretch; }
+.bridge-output { font-size: 0.84rem; color: var(--muted); }
+.bridge-output strong { color: var(--text); }
+
+.bridge-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.bridge-step { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--muted-2); font-weight: 600; }
+.bridge-step-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    background: var(--surface-3); border: 2px solid var(--line);
+}
+.bridge-step.step-active { color: var(--text); }
+.bridge-step.step-active .bridge-step-dot { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 10px var(--blue-glow); animation: claim-spin 0s; }
+.bridge-step.step-done { color: var(--muted); }
+.bridge-step.step-done .bridge-step-dot { background: var(--green); border-color: var(--green); }
+.bridge-step.step-fail { color: #FF453A; }
+.bridge-step.step-fail .bridge-step-dot { background: #FF453A; border-color: #FF453A; }
+.bridge-step.step-skip { color: var(--muted-2); }
+.bridge-step.step-skip .bridge-step-dot { background: var(--surface-3); border-color: var(--muted-2); }
+.bridge-step-note { font-size: 0.78rem; color: var(--muted-2); font-weight: 500; }
+
+.bridge-confirm {
+    background: var(--surface-2); border: 1px solid rgba(10,132,255,0.35);
+    border-radius: var(--r); padding: 18px;
+    display: flex; flex-direction: column; gap: 12px;
+}
+.bridge-confirm h4 { margin: 0; font-size: 1rem; }
+.bridge-confirm-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bridge-note strong { color: var(--text); }
+.bridge-note .icon-sm { vertical-align: -2px; }
+
+.bridge-empty {
+    margin: 0; font-size: 0.92rem; text-align: center;
+    border: 1px dashed var(--line); border-radius: var(--r);
+    padding: 22px 16px; color: var(--muted);
+}
+.bridge-manual { display: flex; gap: 14px; align-items: flex-end; }
+.bridge-manual .button { flex-shrink: 0; }
+@media (max-width: 720px) { .bridge-manual { flex-direction: column; align-items: stretch; } }
+.lock-list { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+
+.direction-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 860px) { .direction-grid { grid-template-columns: 1fr; } }
+.direction-card h3 { display: flex; align-items: center; gap: 8px; }
+.direction-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+.direction-steps li { color: var(--muted); line-height: 1.6; font-size: 0.94rem; }
+.direction-steps li strong { color: var(--text); }
+
 .bridge-send {
     background: var(--surface);
     border: 1px solid var(--line);
