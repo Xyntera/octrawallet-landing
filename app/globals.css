@@ -1271,3 +1271,103 @@ body::before {
 }
 .template-chip .mono { color: var(--blue); font-weight: 700; font-size: 0.9rem; }
 .template-chip p { margin: 4px 0 0; font-size: 0.84rem; }
+
+/* ── Bridge claim page ─────────────────────────────────────────────────── */
+.bridge-hero { padding-top: 148px; padding-bottom: 40px; position: relative; }
+.bridge-title { font-size: clamp(2.4rem, 5.6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 20px; }
+.bridge-lede { font-size: 1.08rem; max-width: 640px; margin-bottom: 0; }
+.bridge-lede strong { color: var(--text); }
+@media (max-width: 720px) { .bridge-hero { padding-top: 118px; } }
+
+.bridge-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.bridge-field { display: flex; flex-direction: column; gap: 7px; flex: 1; min-width: 0; }
+.bridge-field label {
+    font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    letter-spacing: 0.02em;
+}
+.bridge-field input {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 0.95rem;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.bridge-field input.mono { font-family: var(--mono); font-size: 0.88rem; }
+.bridge-field input::placeholder { color: var(--muted-2); }
+.bridge-field input:focus { border-color: rgba(10,132,255,0.55); box-shadow: 0 0 0 3px var(--blue-dim); }
+.bridge-field-row { display: flex; gap: 14px; }
+@media (max-width: 720px) { .bridge-field-row { flex-direction: column; } }
+.bridge-panel .button { align-self: flex-start; }
+.bridge-note { font-size: 0.84rem; margin: 0; }
+
+.claim-msg { font-size: 0.9rem; font-weight: 600; margin: 0; line-height: 1.55; }
+.claim-msg-ok   { color: var(--green); }
+.claim-msg-err  { color: #FF453A; }
+.claim-msg-info { color: var(--blue); }
+
+.claim-list-wrap { margin-top: 28px; }
+.claim-list-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+}
+.claim-list-head h3 { margin: 0; font-size: 1.15rem; }
+.claim-checking { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+.claim-spin { animation: claim-spin 1.2s linear infinite; }
+@keyframes claim-spin { to { transform: rotate(360deg); } }
+
+.claim-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.claim-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 20px;
+    display: flex; flex-direction: column; gap: 12px;
+}
+.claim-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.claim-amount { font-size: 1.05rem; }
+.claim-amount span { color: var(--muted); font-size: 0.82rem; font-weight: 600; }
+.claim-badge-amber { background: rgba(255,159,10,0.15); color: var(--amber); }
+.claim-badge-blue  { background: var(--blue-dim); color: var(--blue); }
+.claim-badge-green { background: var(--green-dim); color: var(--green); }
+.claim-badge-red   { background: rgba(255,69,58,0.15); color: #FF453A; }
+.claim-meta { margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; }
+.claim-meta > div { display: flex; gap: 10px; align-items: baseline; }
+.claim-meta dt { color: var(--muted-2); flex: 0 0 62px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.claim-meta dd { margin: 0; color: var(--muted); word-break: break-all; }
+.claim-meta a { color: var(--blue); display: inline-flex; align-items: center; gap: 4px; }
+.claim-meta a .icon-sm { width: 12px; height: 12px; }
+.claim-blurb { font-size: 0.85rem; margin: 0; }
+.claim-remove {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: none; border: none; padding: 0;
+    color: var(--muted-2); font-size: 0.8rem; font-weight: 600;
+    transition: color 0.2s;
+}
+.claim-remove:hover { color: #FF453A; }
+
+.bridge-send {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 30px;
+    display: flex; gap: 28px; align-items: center; justify-content: space-between;
+    flex-wrap: wrap;
+}
+.bridge-send h2 { margin-bottom: 10px; }
+.bridge-send p { max-width: 560px; margin: 0; }
+.bridge-send-actions { display: flex; flex-direction: column; gap: 10px; }
+@media (max-width: 720px) { .bridge-send-actions { flex-direction: row; flex-wrap: wrap; } }

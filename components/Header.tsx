@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Download, Github, Menu, X, BookOpen, PenLine, Clock, Hammer } from 'lucide-react';
+import { Download, Github, Menu, X, BookOpen, PenLine, Clock, Hammer, ArrowLeftRight } from 'lucide-react';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -38,6 +38,10 @@ export default function Header() {
         <Link href="/studio" role="menuitem" onClick={() => setOpen(false)}>
           <Hammer className="icon-sm" aria-hidden="true" />
           Studio
+        </Link>
+        <Link href="/bridge" role="menuitem" onClick={() => setOpen(false)}>
+          <ArrowLeftRight className="icon-sm" aria-hidden="true" />
+          Bridge
         </Link>
         <Link href="/blog" role="menuitem" onClick={() => setOpen(false)}>
           <PenLine className="icon-sm" aria-hidden="true" />
