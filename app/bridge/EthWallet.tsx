@@ -24,6 +24,11 @@ import {
   type EthProvider,
   type WalletInfo,
 } from './bridgeBack';
+import {
+  classifyEthAddress,
+  toChecksumAddress,
+  ETH_CHECKSUM_BLOCK_MESSAGE,
+} from './ethAddress';
 
 interface Eip6963Detail {
   info: { name: string; icon?: string; rdns?: string };
@@ -71,6 +76,37 @@ export function EthWalletProvider({ children }: { children: ReactNode }) {
   const [notice, setNotice] = useState<EthWalletState['notice']>(null);
   const providerRef = useRef<EthProvider | null>(null);
   const listenersRef = useRef<EthProvider | null>(null);
+  const unchecksummedWarnedRef = useRef<string | null>(null);
+
+  /* R-1 hardening (wave-3 audit): the connected address is the
+   * claim recipient for every lock this page assembles, so it is
+   * EIP-55 gated before it is accepted. A mixed-case address
+   * whose checksum fails is hard-blocked — it is never stored,
+   * so no claim can be built for it. A single-case address (no
+   * checksum embedded) proceeds, but the user gets the risk
+   * warning once per address before anything relies on it. */
+  const gateAddress = useCallback((addr: string): boolean => {
+    const cls = classifyEthAddress(addr);
+    if (cls === 'invalid-checksum' || cls === 'invalid-format') {
+      setNotice({ type: 'err', text: ETH_CHECKSUM_BLOCK_MESSAGE });
+      return false;
+    }
+    if (
+      cls === 'unchecksummed' &&
+      unchecksummedWarnedRef.current !== addr.toLowerCase()
+    ) {
+      unchecksummedWarnedRef.current = addr.toLowerCase();
+      setNotice({
+        type: 'info',
+        text:
+          `heads up: your wallet returned this address without an EIP-55 checksum (${addr}), ` +
+          'so a typo in that spelling could not be detected. It is accepted because your wallet ' +
+          `supplied it — its checksummed spelling is ${toChecksumAddress(addr)}. ` +
+          'Wherever you type an address by hand, use the checksummed spelling.',
+      });
+    }
+    return true;
+  }, []);
 
   /* EIP-6963 discovery + window.ethereum fallback (webcli's
    * module-level listener and _connectEthInner detection). */
@@ -178,6 +214,7 @@ export function EthWalletProvider({ children }: { children: ReactNode }) {
           method: 'eth_requestAccounts',
         })) as string[];
         if (!accounts || !accounts.length) return;
+        if (!gateAddress(accounts[0])) return;
         providerRef.current = w.provider;
         setProvider(w.provider);
         setWalletName(w.name);
@@ -191,8 +228,10 @@ export function EthWalletProvider({ children }: { children: ReactNode }) {
         if (listenersRef.current !== w.provider && w.provider.on) {
           listenersRef.current = w.provider;
           w.provider.on('accountsChanged', ((accs: string[]) => {
-            if (accs && accs.length) setAddress(accs[0]);
-            else setAddress(null);
+            if (accs && accs.length) {
+              if (gateAddress(accs[0])) setAddress(accs[0]);
+              else setAddress(null);
+            } else setAddress(null);
           }) as never);
           w.provider.on('chainChanged', ((cid: string) => {
             setChainId(cid);
@@ -231,7 +270,7 @@ export function EthWalletProvider({ children }: { children: ReactNode }) {
         setConnecting(false);
       }
     },
-    [wallets, detectChainId],
+    [wallets, detectChainId, gateAddress],
   );
 
   const clearNotice = useCallback(() => setNotice(null), []);

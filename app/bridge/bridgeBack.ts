@@ -14,6 +14,7 @@
 // webcli handles them.
 
 import { ethRpc, type FetchFn } from './claim';
+import { classifyEthAddress } from './ethAddress';
 
 export const WOCT_ADDR = '0x4647e1fE715c9e23959022C2416C71867F5a6E80';
 export const ETH_BRIDGE = '0xE7eD69b852fd2a1406080B26A37e8E04e7dA4caE';
@@ -86,7 +87,13 @@ export function isOctraAddress(addr: string): boolean {
 }
 
 export function isEthAddress(addr: string): boolean {
-  return /^0x[0-9a-fA-F]{40}$/.test(addr);
+  // R-1 hardening: format alone is not enough — a mixed-case
+  // address whose EIP-55 checksum fails is rejected too.
+  // Single-case spellings (no checksum embedded) still pass
+  // here; the interactive flows warn on those separately
+  // (see classifyEthAddress in ethAddress.ts).
+  const cls = classifyEthAddress(addr);
+  return cls === 'valid' || cls === 'unchecksummed';
 }
 
 /* ── Bridge capacity (webcli readBridgeCaps / capState / capError) ── */
