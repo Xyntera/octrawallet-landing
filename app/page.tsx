@@ -9,6 +9,7 @@ import {
   ShieldAlert, MoveHorizontal, FileClock,
 } from 'lucide-react';
 import FaqAccordion from '@/components/FaqAccordion';
+import HeroVideo from '@/components/HeroVideo';
 import RevealObserver from '@/components/RevealObserver';
 import JsonLd from '@/components/JsonLd';
 
@@ -108,27 +109,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-visual" aria-hidden="true">
-            <div className="phone-hero">
-              <div className="phone-notch" />
-              <Image
-                src="/assets/ss-home.jpg"
-                alt="Octra Wallet home screen showing 1139 OCT public balance and privacy action buttons"
-                width={390}
-                height={844}
-                fetchPriority="high"
-                priority
-              />
-            </div>
-            <div className="float-card float-top">
-              <span className="mono label">Native core</span>
-              <strong>liboctra_core.so</strong>
-            </div>
-            <div className="float-card float-bottom">
-              <span className="mono label">Privacy ops</span>
-              <strong>On-device PVAC</strong>
-            </div>
-          </div>
+          <HeroVideo />
         </section>
 
         {/* ── Trust bar ── */}

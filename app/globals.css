@@ -231,6 +231,27 @@ h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin-botto
     font-size: 0.82rem;
 }
 
+/* Hero film — the 20s product loop, full-bleed under the hero copy.
+   16:9 box is reserved by aspect-ratio so the hero never shifts. */
+.hero-video {
+    grid-column: 1 / -1;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--line);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.70), 0 0 0 1px rgba(255,255,255,0.04), 0 0 110px rgba(10,132,255,0.13);
+}
+.hero-video video,
+.hero-video img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 /* Phone frame */
 .hero-visual { position: relative; width: 100%; }
 
@@ -982,6 +1003,7 @@ h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin-botto
     .hero { grid-template-columns: 1fr; padding: 48px 0 36px; gap: 2rem; text-align: center; }
     .hero-copy { order: 2; }
     .hero-visual { order: 1; }
+    .hero-video { order: 1; border-radius: var(--r-lg); }
     .hero-actions { justify-content: center; }
     .release-strip { justify-content: center; }
     .hero-lede { margin: 0 auto 26px; }
