@@ -77,7 +77,7 @@ export default function HomePage() {
       <main id="top">
 
         {/* ── Hero ── */}
-        <section className="hero section-shell reveal" aria-labelledby="hero-heading">
+        <section className="hero section-shell" aria-labelledby="hero-heading">
           <div className="hero-copy">
             <span className="eyebrow">Free · Open-source · Android &amp; Desktop · v1.4.0</span>
             <h1 id="hero-heading">The Octra Wallet.<br /><span className="grad-text">Private by default.</span><br />Yours forever.</h1>
