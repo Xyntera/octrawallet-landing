@@ -15,7 +15,7 @@ export default async function DocsLayout({ children }: { children: React.ReactNo
 
   return (
     <main>
-      <div className="docs-wrapper">
+      <div className="docs-wrapper reveal">
         <aside className="docs-sidebar" aria-label="Documentation navigation">
           <Link
             href="/docs"

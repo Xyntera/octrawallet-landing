@@ -10,7 +10,7 @@ export default function PrivacyPage() {
   return (
     <main>
       <div className="section-shell">
-        <div style={{ maxWidth: 760, margin: '0 auto', padding: '72px 0 96px' }}>
+        <div className="tx-top reveal" style={{ maxWidth: 760, margin: '0 auto', padding: '72px 0 96px' }}>
           <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', marginBottom: '2rem' }}>Privacy Policy</h1>
           <p style={{ color: 'var(--muted-2)', fontSize: '0.85rem', marginBottom: '2.5rem', fontFamily: 'var(--mono)' }}>Last updated: May 2026</p>
 

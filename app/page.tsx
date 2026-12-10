@@ -180,7 +180,7 @@ export default function HomePage() {
         </section>
 
         {/* ── Features ── */}
-        <section className="section-shell split-section reveal" id="features" aria-labelledby="features-heading">
+        <section className="section-shell split-section tx-band reveal" id="features" aria-labelledby="features-heading">
           <div className="section-intro">
             <span className="eyebrow">Wallet features</span>
             <h2 id="features-heading">Everything you need for Octra.</h2>
@@ -296,7 +296,7 @@ export default function HomePage() {
         </section>
 
         {/* ── FAQ ── */}
-        <section className="section-shell faq-section reveal" id="faq" aria-labelledby="faq-heading">
+        <section className="section-shell faq-section tx-band reveal" id="faq" aria-labelledby="faq-heading">
           <div className="section-heading centered">
             <span className="eyebrow">FAQ</span>
             <h2 id="faq-heading">Frequently asked questions.</h2>
