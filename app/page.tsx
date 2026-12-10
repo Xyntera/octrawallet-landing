@@ -2,21 +2,22 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Download, Github, ShieldCheck, Cpu, TestTube2, Lock,
+  Download, ShieldCheck, Cpu,
   TrendingUp, Send, LockKeyhole, History, CreditCard, Coins,
   Fingerprint, Zap, Settings2, PackageCheck, Smartphone,
   Cable, FileText, Shield, GitPullRequest, Info, Activity, Hexagon, ArrowLeftRight,
-  ShieldAlert, MoveHorizontal, FileClock,
+  ShieldAlert, MoveHorizontal, FileClock, CircuitBoard, EyeOff,
 } from 'lucide-react';
 import FaqAccordion from '@/components/FaqAccordion';
 import HeroVisual from '@/components/HeroVisual';
+import RotatingWord from '@/components/RotatingWord';
 import RevealObserver from '@/components/RevealObserver';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata: Metadata = {
   title: 'Octra Wallet — Download | Native PVAC Crypto Wallet for Octra Network',
   description:
-    'Download Octra Wallet — the free, open-source wallet for Octra (OCT) cryptocurrency on Android, Windows, macOS and Linux. Native PVAC privacy operations, live portfolio tracking, multi-wallet support, encrypted balances, and the first mobile Circles viewer.',
+    'Download Octra Wallet — the free, open-source wallet for Octra (OCT) cryptocurrency on Android, Windows, macOS and Linux. Native PVAC privacy operations and privacy computations, live portfolio tracking, multi-wallet support, encrypted balances, and the first mobile Circles viewer.',
   alternates: { canonical: 'https://octrawallet.com/' },
 };
 
@@ -50,6 +51,7 @@ const faqs = [
   { q: 'What is Octra Wallet?', a: 'Octra Wallet is a free, open-source wallet for the Octra (OCT) cryptocurrency network, on Android and desktop (Windows, macOS, Linux). It bundles native PVAC privacy libraries directly in the app so all privacy operations run locally — no server needed.' },
   { q: 'How do I install Octra Wallet on Android?', a: 'Download the APK from GitHub Releases. In Settings → Apps → Special app access → Install unknown apps, enable it for your browser or Files app. Open the APK and tap Install. Requires Android 6.0+.' },
   { q: 'What is PVAC and why does it matter?', a: "PVAC (Private Value and Computation) is Octra's on-chain privacy system. It lets you encrypt OCT into a private shielded balance and send stealth transfers that only the recipient can discover. Octra Wallet runs PVAC proofs natively on your phone — no cloud, no server." },
+  { q: 'What are privacy computations?', a: "Privacy computations are programs working on encrypted values instead of exposed ones. Octra is an HFHE network with public and encrypted state side by side, so a value does not have to be revealed to be used: balances can be checked, transfers validated, and Circles — Octra's HFHE programs — are built to run on private state. In the wallet, every PVAC proof behind those computations is generated on your device by the native library inside the app." },
   { q: 'Is Octra Wallet safe? Who holds my keys?', a: 'Fully non-custodial. Your private keys and seed phrase never leave your device. They are stored in Android\'s encrypted secure storage. The full source is auditable on GitHub and every APK is built by public CI.' },
   { q: 'What are Circles?', a: 'Circles are Octra\'s private app spaces (oct:// resources). Octra Wallet v1.4.0 adds the first mobile Circles viewer: paste or scan a circle id to inspect its public identity and program info — read-only, directly from the node.' },
   { q: 'Does Octra Wallet work on both mainnet and devnet?', a: 'Yes. The wallet ships a dual-profile PVAC core: mainnet and devnet currently run different node generations and need different PVAC key formats, and the app automatically routes each privacy operation to the right profile when you switch networks.' },
@@ -78,51 +80,52 @@ export default function HomePage() {
 
         {/* ── Hero ── */}
         <section className="hero section-shell" aria-labelledby="hero-heading">
-          <div className="hero-copy">
-            <span className="eyebrow">Free · Open-source · Android &amp; Desktop · v1.4.0</span>
-            <h1 id="hero-heading">The Octra Wallet.<br /><span className="grad-text">Private by default.</span><br />Yours forever.</h1>
-            <p className="hero-lede">
-              Download the wallet that runs <strong>native PVAC privacy operations</strong>{' '}
-              fully on-device — on Android and desktop. Public sends, encrypted balances, stealth transfers, live portfolio
-              tracking, and the first mobile Circles viewer — zero server dependencies.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href={APK_URL} target="_blank" rel="noreferrer noopener"
-                aria-label="Download Octra Wallet v1.4.1 APK for Android">
-                <Download aria-hidden="true" />
-                Download v1.4.1 — Free
-              </a>
-              <a className="button button-ghost" href="https://github.com/Xyntera/Octra-Wallet" target="_blank" rel="noreferrer noopener">
-                <Github aria-hidden="true" />
-                View on GitHub
-              </a>
+          <div className="hero-poster">
+            <div className="hero-copy">
+              <span className="eyebrow">Free · Open-source · Android &amp; Desktop · v1.4.1</span>
+              <h1 id="hero-heading">The Octra Wallet.<br />Private <RotatingWord />.<br />Yours forever.</h1>
+              <p className="hero-lede">
+                The wallet that runs <strong>native PVAC privacy operations</strong> fully
+                on-device — encrypted balances, stealth transfers, and programs that compute
+                on private values. Your keys and your amounts never pass through a server.
+              </p>
+              <div className="hero-actions">
+                <a className="button button-primary" href={APK_URL} target="_blank" rel="noreferrer noopener"
+                  aria-label="Download Octra Wallet v1.4.1 APK for Android">
+                  <Download aria-hidden="true" />
+                  Download v1.4.1 — Free
+                </a>
+              </div>
+              <div className="release-strip">
+                <span className="badge badge-green">Latest</span>
+                <span className="mono">v1.4.1</span>
+                <span className="sep">·</span>
+                <span>Android 6.0+</span>
+                <span className="sep">·</span>
+                <span>Windows · macOS · Linux</span>
+                <span className="sep">·</span>
+                <span>GPL-2.0</span>
+              </div>
             </div>
-            <div className="release-strip">
-              <span className="badge badge-green">Latest</span>
-              <span className="mono">v1.4.0</span>
-              <span className="sep">·</span>
-              <span>Android 6.0+</span>
-              <span className="sep">·</span>
-              <span>Windows · macOS · Linux</span>
-              <span className="sep">·</span>
-              <span>GPL-2.0</span>
-            </div>
-          </div>
 
-          <HeroVisual />
+            <HeroVisual />
+          </div>
         </section>
 
-        {/* ── Trust bar ── */}
-        <section className="trust-bar section-shell reveal" aria-label="Trust signals">
-          <div className="trust-item"><ShieldCheck aria-hidden="true" /><span>Non-custodial</span></div>
-          <div className="trust-divider" aria-hidden="true" />
-          <div className="trust-item"><Cpu aria-hidden="true" /><span>On-device PVAC</span></div>
-          <div className="trust-divider" aria-hidden="true" />
-          <div className="trust-item"><Github aria-hidden="true" /><span>Open source</span></div>
-          <div className="trust-divider" aria-hidden="true" />
-          <div className="trust-item"><TestTube2 aria-hidden="true" /><span>CI-verified builds</span></div>
-          <div className="trust-divider" aria-hidden="true" />
-          <div className="trust-item"><Lock aria-hidden="true" /><span>GPL-2.0 licensed</span></div>
+        {/* ── Values ── */}
+        <section className="values section-shell reveal" aria-label="What Octra Wallet stands for">
+          {[
+            { word: 'Private', gloss: 'Balances and amounts only you can read.' },
+            { word: 'Simple', gloss: 'Plain words, one clear action per screen.' },
+            { word: 'Secure', gloss: 'Keys generated and kept on your device.' },
+            { word: 'Fast', gloss: 'Proofs computed locally in seconds.' },
+            { word: 'Yours', gloss: 'Non-custodial. No account, no lock-in.' },
+          ].map(({ word, gloss }) => (
+            <div className="value-item" key={word}>
+              <strong>{word}</strong>
+              <span>{gloss}</span>
+            </div>
+          ))}
         </section>
 
         {/* ── Metrics ── */}
@@ -210,6 +213,59 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ── Privacy Computations ── */}
+        <section className="pc-room reveal" id="privacy-computations" aria-labelledby="pc-heading">
+          <div className="section-shell">
+            <div className="section-heading centered">
+              <span className="eyebrow">Privacy Computations</span>
+              <h2 id="pc-heading">Programs that compute on secrets.</h2>
+              <p>
+                PVAC stands for Private Value <em>and Computation</em>. Most wallets hide a
+                balance. Octra goes further: values stay encrypted while they are being
+                used, so a program can check, move and work on them without ever seeing them.
+              </p>
+            </div>
+
+            <div className="pc-flow" aria-label="How a privacy computation flows: a value is encrypted, a program computes on the encrypted value, and only the owner can reveal the result">
+              {[
+                { Icon: Coins, title: 'Your value', sub: 'A balance, an amount, a state' },
+                { Icon: LockKeyhole, title: 'Encrypted', sub: 'Sealed with your PVAC key' },
+                { Icon: CircuitBoard, title: 'Computed on', sub: 'Programs run on the ciphertext' },
+                { Icon: EyeOff, title: 'Revealed to you only', sub: 'Nobody else sees the result' },
+              ].map(({ Icon, title, sub }, i) => (
+                <div className="pc-flow-item" key={title}>
+                  <div className="pc-flow-box">
+                    <Icon aria-hidden="true" />
+                    <strong>{title}</strong>
+                    <span>{sub}</span>
+                  </div>
+                  {i < 3 && <div className="pc-flow-arrow" aria-hidden="true" />}
+                </div>
+              ))}
+            </div>
+
+            <div className="pc-grid">
+              {[
+                { Icon: Cpu, tag: 'On-device', title: 'Proofs computed on your phone', desc: 'Every PVAC proof is generated by the native library inside the app — one to five seconds on a modern phone, with no server round-trip and no key ever leaving the device.' },
+                { Icon: LockKeyhole, tag: 'PVAC', title: 'Encrypted while in use', desc: 'Encrypt, decrypt, stealth send, scan and claim all work on ciphertext. Amounts and recipients are not exposed on-chain for anyone to read while the computation runs.' },
+                { Icon: Hexagon, tag: 'Circles · HFHE', title: 'Programs on private state', desc: 'Octra is an HFHE network — public and encrypted state side by side. Circles are its programs, built to run on encrypted state. View them on mobile today, and build them with OctraStudio.' },
+              ].map(({ Icon, tag, title, desc }) => (
+                <article className="pc-card reveal" key={title}>
+                  <div className="feature-icon-wrap" aria-hidden="true"><Icon /></div>
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
+                  <span className="pc-tag">{tag}</span>
+                </article>
+              ))}
+            </div>
+
+            <p className="pc-note">
+              A value does not have to be revealed to be used. That is the whole idea —
+              and it runs on the phone in your pocket, not on a server you have to trust.
+            </p>
+          </div>
+        </section>
+
         {/* ── Install ── */}
         <section className="section-shell install-section reveal" id="install" aria-labelledby="install-heading">
           <div className="section-heading centered">
@@ -293,6 +349,22 @@ export default function HomePage() {
             <h3>Non-custodial warning</h3>
             <p>You hold your own private keys. Nobody — not the developer, not any server — can recover a lost seed phrase. Test with small amounts first.</p>
           </div>
+        </section>
+
+        {/* ── Trust strip: verifiable numbers, after the product ── */}
+        <section className="trust-strip section-shell reveal" aria-label="Verifiable facts">
+          {[
+            { stat: '0', label: 'servers hold your keys, proofs or amounts' },
+            { stat: '100%', label: 'of PVAC proofs computed on your device' },
+            { stat: 'GPL-2.0', label: 'open source — every line auditable' },
+            { stat: 'CI-built', label: 'every release APK, in public GitHub Actions' },
+            { stat: '6.0+', label: 'Android supported, API 23 and up' },
+          ].map(({ stat, label }) => (
+            <div className="trust-stat" key={label}>
+              <strong>{stat}</strong>
+              <span>{label}</span>
+            </div>
+          ))}
         </section>
 
         {/* ── FAQ ── */}
