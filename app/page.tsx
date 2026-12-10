@@ -6,7 +6,7 @@ import {
   Send, LockKeyhole, Coins,
   Fingerprint, Zap, Settings2, PackageCheck, Smartphone,
   Cable, FileText, Shield, GitPullRequest, Info, Activity, Hexagon, ArrowLeftRight,
-  ShieldAlert, CircuitBoard, EyeOff, Repeat, FileClock,
+  ShieldAlert, CircuitBoard, EyeOff, Repeat, FileClock, Check, Monitor,
   type LucideIcon,
 } from 'lucide-react';
 import FaqAccordion from '@/components/FaqAccordion';
@@ -357,6 +357,12 @@ export default function HomePage() {
                 </p>
               </div>
 
+              <div className="pc-panel">
+                <div className="pc-panel-head" aria-hidden="true">
+                  <span className="pc-panel-dots"><i /><i /><i /></span>
+                  <span className="pc-panel-title">PVAC · privacy computation</span>
+                  <span className="pc-panel-status"><i /> On-device</span>
+                </div>
               <div className="pc-flow" aria-label="How a privacy computation flows: a value is encrypted, a program computes on the encrypted value, and only the owner can reveal the result">
                 {[
                   { Icon: Coins, title: 'Your value', sub: 'A balance, an amount, a state' },
@@ -366,6 +372,8 @@ export default function HomePage() {
                 ].map(({ Icon, title, sub }, i) => (
                   <div className="pc-flow-item" key={title}>
                     <div className="pc-flow-box">
+                      <span className="pc-flow-step" aria-hidden="true">0{i + 1}</span>
+                      <span className="pc-flow-check" aria-hidden="true"><Check /></span>
                       <Icon aria-hidden="true" />
                       <strong>{title}</strong>
                       <span>{sub}</span>
@@ -373,6 +381,7 @@ export default function HomePage() {
                     {i < 3 && <div className="pc-flow-arrow" aria-hidden="true" />}
                   </div>
                 ))}
+              </div>
               </div>
 
               <div className="pc-grid">
@@ -520,17 +529,30 @@ export default function HomePage() {
               <span className="mono">libcrypto.so</span> and <span className="mono">libc++_shared.so</span>.
               Minimum Android 6.0 (API 23). Enable <em>Install unknown apps</em> before installing.
             </p>
-            <p className="ph-closing-note">
-              Also on desktop:{' '}
-              {DESKTOP_DOWNLOADS.map(({ label, url }, i) => (
-                <span key={label}>
-                  {i > 0 && ' · '}
-                  <a href={url} target="_blank" rel="noreferrer noopener">{label}</a>
-                </span>
-              ))}
-              {' · '}
-              <a href="https://github.com/Xyntera/Octra-Wallet/releases/latest" target="_blank" rel="noreferrer noopener">Release notes</a>
-            </p>
+            <div className="pm-download" aria-label="Download options">
+              <div className="pm-download-head">
+                <span className="pm-download-version">v1.4.1</span>
+                <span>Stable release · Free · Open source</span>
+              </div>
+              <div className="pm-download-grid">
+                <a className="pm-download-row pm-download-row--primary" href={APK_URL} target="_blank" rel="noreferrer noopener">
+                  <span className="pm-download-icon" aria-hidden="true"><Smartphone /></span>
+                  <span className="pm-download-text"><strong>Android</strong><span>APK · Android 6.0+</span></span>
+                  <Download aria-hidden="true" />
+                </a>
+                {DESKTOP_DOWNLOADS.map(({ label, url }) => (
+                  <a className="pm-download-row" key={label} href={url} target="_blank" rel="noreferrer noopener">
+                    <span className="pm-download-icon" aria-hidden="true"><Monitor /></span>
+                    <span className="pm-download-text"><strong>{label}</strong><span>Desktop app</span></span>
+                    <Download aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+              <p className="pm-download-foot">
+                Signed, CI-built releases from GitHub.{' '}
+                <a href="https://github.com/Xyntera/Octra-Wallet/releases/latest" target="_blank" rel="noreferrer noopener">Release notes</a>
+              </p>
+            </div>
           </div>
         </section>
 
