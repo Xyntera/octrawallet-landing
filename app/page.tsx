@@ -9,7 +9,7 @@ import {
   ShieldAlert, MoveHorizontal, FileClock,
 } from 'lucide-react';
 import FaqAccordion from '@/components/FaqAccordion';
-import HeroAnimation from '@/components/HeroAnimation';
+import HeroVisual from '@/components/HeroVisual';
 import RevealObserver from '@/components/RevealObserver';
 import JsonLd from '@/components/JsonLd';
 
@@ -109,7 +109,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <HeroAnimation />
+          <HeroVisual />
         </section>
 
         {/* ── Trust bar ── */}
