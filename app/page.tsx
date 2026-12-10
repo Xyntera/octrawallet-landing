@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import FaqAccordion from '@/components/FaqAccordion';
 import HeroVisual from '@/components/HeroVisual';
-import CarouselNav from '@/components/CarouselNav';
 import RevealObserver from '@/components/RevealObserver';
 import JsonLd from '@/components/JsonLd';
 
@@ -118,18 +117,16 @@ function CarouselSection({
 }: {
   id: string; label: string; heading: string; slides: Slide[];
 }) {
-  const carId = `${id}-carousel`;
   return (
-    <section className="ph-section reveal" id={id} aria-labelledby={`${id}-heading`}>
+    <section className="ph-section mm-section reveal" id={id} aria-labelledby={`${id}-heading`}>
       <div className="section-shell">
         <span className="ph-label">{label}</span>
         <div className="ph-section-head">
           <h2 id={`${id}-heading`}>{heading}</h2>
-          <CarouselNav targetId={carId} label={label} />
         </div>
-      </div>
-      <div className="ph-carousel" id={carId} tabIndex={0} role="region" aria-label={`${label} carousel`}>
-        {slides.map((s) => <SlideCard key={s.title} {...s} />)}
+        <div className="mm-card-grid">
+          {slides.map((s) => <SlideCard key={s.title} {...s} />)}
+        </div>
       </div>
     </section>
   );
@@ -240,7 +237,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd schema={schema} />
-      <main id="top" className="phantom-home">
+      <main id="top" className="phantom-home mm-home">
 
         {/* ── Hero: one near-black poster card on the lavender field ── */}
         <section className="ph-hero section-shell" aria-labelledby="hero-heading">
@@ -253,9 +250,10 @@ export default function HomePage() {
             <div className="ph-hero-copy">
               <span className="ph-eyebrow">Where your money stays private</span>
               <h1 id="hero-heading">
-                <span className="h-mask"><span className="h-line">Your home for private</span></span>
-                <span className="h-mask"><span className="h-line">balances, transfers,</span></span>
-                <span className="h-mask"><span className="h-line">and computation.</span></span>
+                <span className="h-mask"><span className="h-line">Your home for</span></span>
+                <span className="h-mask"><span className="h-line">private balances,</span></span>
+                <span className="h-mask"><span className="h-line">transfers, and</span></span>
+                <span className="h-mask"><span className="h-line">computation.</span></span>
               </h1>
               <div className="ph-hero-actions">
                 <a className="ph-cta" href={APK_URL} target="_blank" rel="noreferrer noopener"
@@ -330,11 +328,12 @@ export default function HomePage() {
             <span className="ph-label">Your security</span>
             <div className="ph-section-head">
               <h2 id="security-heading">Controlled by you, secured by us.</h2>
-              <CarouselNav targetId="security-carousel" label="Your security" />
             </div>
           </div>
-          <div className="ph-carousel" id="security-carousel" tabIndex={0} role="region" aria-label="Security carousel">
-            {SECURITY_SLIDES.map((s) => <SlideCard key={s.title} {...s} />)}
+          <div className="section-shell">
+            <div className="mm-card-grid">
+              {SECURITY_SLIDES.map((s) => <SlideCard key={s.title} {...s} />)}
+            </div>
           </div>
 
           <div className="section-shell">
