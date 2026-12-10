@@ -3,14 +3,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   Download, ShieldCheck, Cpu,
-  TrendingUp, Send, LockKeyhole, History, CreditCard, Coins,
+  Send, LockKeyhole, Coins,
   Fingerprint, Zap, Settings2, PackageCheck, Smartphone,
   Cable, FileText, Shield, GitPullRequest, Info, Activity, Hexagon, ArrowLeftRight,
-  ShieldAlert, MoveHorizontal, FileClock, CircuitBoard, EyeOff,
+  ShieldAlert, CircuitBoard, EyeOff, Repeat, FileClock,
+  type LucideIcon,
 } from 'lucide-react';
 import FaqAccordion from '@/components/FaqAccordion';
 import HeroVisual from '@/components/HeroVisual';
-import RotatingWord from '@/components/RotatingWord';
+import CarouselNav from '@/components/CarouselNav';
 import RevealObserver from '@/components/RevealObserver';
 import JsonLd from '@/components/JsonLd';
 
@@ -72,48 +73,208 @@ const schema = {
   ],
 };
 
+/* ── Phantom-style carousel sections ────────────────────────────────
+   Huge left-aligned heading, a small label above it, circular
+   prev/next controls at the top-right, and a row of tall cards —
+   pastel alternating with black — with the next card peeking in
+   from the right edge. One sentence of title, one line of copy,
+   and the visual filling the lower part of the card. */
+
+type Slide = {
+  title: string;
+  desc: string;
+  variant: 'cream' | 'yellow' | 'pink' | 'lav' | 'black';
+  img?: { src: string; alt: string };
+  Icon?: LucideIcon;
+  badge?: string;
+};
+
+function SlideCard({ title, desc, variant, img, Icon, badge }: Slide) {
+  return (
+    <article className={`ph-card ph-card--${variant}`}>
+      <h3>
+        {title}
+        {badge && <span className="ph-card-badge">{badge}</span>}
+      </h3>
+      <p>{desc}</p>
+      {img ? (
+        <div className="ph-card-media">
+          <div className="ph-device">
+            <div className="ph-device-notch" aria-hidden="true" />
+            <Image src={img.src} alt={img.alt} loading="lazy" width={200} height={422} />
+          </div>
+        </div>
+      ) : Icon ? (
+        <div className="ph-card-visual" aria-hidden="true">
+          <span className="ph-big-icon"><Icon /></span>
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+function CarouselSection({
+  id, label, heading, slides,
+}: {
+  id: string; label: string; heading: string; slides: Slide[];
+}) {
+  const carId = `${id}-carousel`;
+  return (
+    <section className="ph-section reveal" id={id} aria-labelledby={`${id}-heading`}>
+      <div className="section-shell">
+        <span className="ph-label">{label}</span>
+        <div className="ph-section-head">
+          <h2 id={`${id}-heading`}>{heading}</h2>
+          <CarouselNav targetId={carId} label={label} />
+        </div>
+      </div>
+      <div className="ph-carousel" id={carId}>
+        {slides.map((s) => <SlideCard key={s.title} {...s} />)}
+      </div>
+    </section>
+  );
+}
+
+const WALLET_SLIDES: Slide[] = [
+  {
+    title: 'Your money, public and private.',
+    desc: 'Public balance and PVAC-encrypted private balance side by side, with every action one tap away — the Home screen as it really looks.',
+    variant: 'cream',
+    img: { src: '/assets/ss-home.jpg', alt: 'Octra Wallet Home screen: 1139 OCT public balance, 137 OCT private balance, Send Receive Encrypt Decrypt action buttons' },
+  },
+  {
+    title: 'A portfolio that keeps up.',
+    desc: 'Live OCT/USD price from CoinGecko, an interactive 7-day chart, a 24h change indicator, and a per-wallet dollar breakdown on every refresh.',
+    variant: 'lav',
+    img: { src: '/assets/ss-portfolio.jpg', alt: 'Portfolio tab: $89.14 total value, +34.48% 24h change, 7-day OCT/USD price chart, wallet breakdown' },
+  },
+  {
+    title: 'History you can actually read.',
+    desc: 'OctraScan-backed history scoped to the active wallet — transfers in and out, stealth claims, encrypt and decrypt operations, with one-tap explorer links.',
+    variant: 'yellow',
+    img: { src: '/assets/ss-history.jpg', alt: 'Transaction history: OCT transfers, stealth claims, decrypt operations with amounts' },
+  },
+  {
+    title: 'Every wallet, one tap away.',
+    desc: 'HD wallets with derived accounts, watch-only addresses, names and colours. Create, import, export and switch instantly — data stays scoped to the active wallet.',
+    variant: 'pink',
+    img: { src: '/assets/ss-wallets.jpg', alt: 'Multi-wallet selector: Wallet 1 and Wallet 2 with add wallet option' },
+  },
+  {
+    title: 'Send without showing.',
+    desc: 'Stealth transfers composed and proven on your phone. The recipient is the only one who can find them.',
+    variant: 'black',
+    img: { src: '/assets/ss-private-send.jpg', alt: 'Private Send sheet: stealth transfer with recipient address and OCT amount fields' },
+  },
+];
+
+const MOVE_SLIDES: Slide[] = [
+  {
+    title: 'Send to one, or five at once.',
+    desc: 'Sign and submit OCT transfers directly from the app. Batch up to 5 recipients with correct sequential nonces in one flow.',
+    variant: 'lav',
+    Icon: Send,
+  },
+  {
+    title: 'Swap without leaving.',
+    desc: 'Swap OCT on the integrated DEX with live quotes and price-impact checks — and a contacts address book for the sends you repeat.',
+    variant: 'cream',
+    Icon: ArrowLeftRight,
+    badge: 'New in v1.3.0',
+  },
+  {
+    title: 'Bridge to wOCT, and back.',
+    desc: 'Bridge OCT to wrapped OCT (wOCT) without leaving the wallet, and bridge back when you are ready.',
+    variant: 'yellow',
+    Icon: Repeat,
+  },
+  {
+    title: 'Any token, by address.',
+    desc: 'Import any Octra token by contract address, view live balances, send token transfers, and swipe away the ones you no longer need.',
+    variant: 'pink',
+    Icon: Coins,
+  },
+  {
+    title: 'The right fee, every time.',
+    desc: 'The recommended fee is fetched per operation type before every submit — always paying the right amount, never overpaying.',
+    variant: 'black',
+    Icon: Zap,
+  },
+];
+
+const SECURITY_SLIDES: Slide[] = [
+  {
+    title: 'Privacy operations, on-device.',
+    desc: 'Register your PVAC key, encrypt public OCT to a private balance, decrypt back, send stealth transfers, scan outputs and claim — all on-device. A dual-profile core keeps privacy working on both mainnet and devnet.',
+    variant: 'cream',
+    Icon: LockKeyhole,
+  },
+  {
+    title: 'Locked to you alone.',
+    desc: 'A brand-matched lock screen with a 4-digit PIN, optional fingerprint or face unlock, configurable auto-lock, and brute-force lockout with seed-phrase recovery.',
+    variant: 'pink',
+    Icon: Fingerprint,
+  },
+  {
+    title: 'Circles, on mobile first.',
+    desc: 'Paste or scan a circle id or oct:// URI to inspect a circle\'s public identity, program info and objects — read-only, straight from the node.',
+    variant: 'yellow',
+    Icon: Hexagon,
+    badge: 'New in v1.4.0',
+  },
+  {
+    title: 'Self-custodial means you control your funds.',
+    desc: 'Your private keys and seed phrase never leave your device. They are stored in encrypted secure storage — we never have access.',
+    variant: 'lav',
+    Icon: ShieldCheck,
+  },
+  {
+    title: 'Inspect every line of code.',
+    desc: 'The full Flutter source, native C++ bridge and vendored PVAC backend are published on GitHub. Every release APK is produced by a public GitHub Actions workflow — no secret build servers.',
+    variant: 'cream',
+    Icon: Shield,
+  },
+];
+
 export default function HomePage() {
   return (
     <>
       <JsonLd schema={schema} />
-      <main id="top">
+      <main id="top" className="phantom-home">
 
-        {/* ── Hero ── */}
-        <section className="hero section-shell" aria-labelledby="hero-heading">
-          <div className="hero-poster">
-            <div className="hero-copy">
-              <span className="eyebrow">Free · Open-source · Android &amp; Desktop · v1.4.1</span>
-              <h1 id="hero-heading">The Octra Wallet.<br />Private <RotatingWord />.<br />Yours forever.</h1>
-              <p className="hero-lede">
-                The wallet that runs <strong>native PVAC privacy operations</strong> fully
-                on-device — encrypted balances, stealth transfers, and programs that compute
-                on private values. Your keys and your amounts never pass through a server.
-              </p>
-              <div className="hero-actions">
-                <a className="button button-primary" href={APK_URL} target="_blank" rel="noreferrer noopener"
+        {/* ── Hero: one near-black poster card on the lavender field ── */}
+        <section className="ph-hero section-shell" aria-labelledby="hero-heading">
+          <div className="ph-hero-card">
+            <div className="ph-drift" aria-hidden="true">
+              <span className="ph-drift-1" />
+              <span className="ph-drift-2" />
+              <span className="ph-drift-3" />
+            </div>
+            <div className="ph-hero-copy">
+              <span className="ph-eyebrow">Where your money stays private</span>
+              <h1 id="hero-heading">
+                Your home for private<br />
+                balances, transfers,<br />
+                and computation.
+              </h1>
+              <div className="ph-hero-actions">
+                <a className="ph-cta" href={APK_URL} target="_blank" rel="noreferrer noopener"
                   aria-label="Download Octra Wallet v1.4.1 APK for Android">
-                  <Download aria-hidden="true" />
-                  Download v1.4.1 — Free
+                  <Smartphone aria-hidden="true" />
+                  Download Octra Wallet
                 </a>
               </div>
-              <div className="release-strip">
-                <span className="badge badge-green">Latest</span>
-                <span className="mono">v1.4.1</span>
-                <span className="sep">·</span>
-                <span>Android 6.0+</span>
-                <span className="sep">·</span>
-                <span>Windows · macOS · Linux</span>
-                <span className="sep">·</span>
-                <span>GPL-2.0</span>
-              </div>
+              <p className="ph-hero-meta">v1.4.1 · Free · Android &amp; Desktop</p>
             </div>
 
-            <HeroVisual />
+            <div className="ph-hero-visual">
+              <HeroVisual />
+            </div>
           </div>
         </section>
 
-        {/* ── Values ── */}
-        <section className="values section-shell reveal" aria-label="What Octra Wallet stands for">
+        {/* ── Values: the one-word row ── */}
+        <section className="ph-values section-shell reveal" aria-label="What Octra Wallet stands for">
           {[
             { word: 'Private', gloss: 'Balances and amounts only you can read.' },
             { word: 'Simple', gloss: 'Plain words, one clear action per screen.' },
@@ -128,141 +289,102 @@ export default function HomePage() {
           ))}
         </section>
 
-        {/* ── Metrics ── */}
-        <section className="metrics section-shell" aria-label="Key features">
-          <article className="metric-card reveal">
-            <Cpu className="metric-icon" aria-hidden="true" />
-            <strong>On-device PVAC</strong>
-            <p>All privacy proofs run in a native C++ library bundled inside the APK — nothing sent to a server.</p>
-          </article>
-          <article className="metric-card reveal" style={{ animationDelay: '.08s' }}>
-            <TrendingUp className="metric-icon" aria-hidden="true" />
-            <strong>Live Portfolio</strong>
-            <p>Real-time OCT/USD price, 7-day interactive chart, and per-wallet dollar breakdown.</p>
-          </article>
-          <article className="metric-card reveal" style={{ animationDelay: '.16s' }}>
-            <ShieldCheck className="metric-icon" aria-hidden="true" />
-            <strong>Fully Auditable</strong>
-            <p>GPL-2.0 source code, reproducible GitHub Actions builds, and public CI logs for every release.</p>
-          </article>
-        </section>
+        {/* ── Carousel 1: the wallet ── */}
+        <CarouselSection
+          id="features"
+          label="Wallet"
+          heading="Everything you need for Octra."
+          slides={WALLET_SLIDES}
+        />
 
-        {/* ── Screenshots ── */}
-        <section className="section-shell screenshots-section reveal" id="screenshots" aria-labelledby="ss-heading">
-          <div className="section-heading">
-            <span className="eyebrow">App screenshots</span>
-            <h2 id="ss-heading">Every screen, as it really looks.</h2>
-            <p>Real screenshots from the production APK — not mockups.</p>
-          </div>
-          <div className="screenshots-outer">
-            <div className="screenshots-scroll" role="list" aria-label="App screenshots">
-              {[
-                { src: '/assets/ss-home.jpg', alt: 'Octra Wallet Home screen: 1139 OCT public balance, 137 OCT private balance, Send Receive Encrypt Decrypt action buttons', label: 'Home' },
-                { src: '/assets/ss-portfolio.jpg', alt: 'Portfolio tab: $89.14 total value, +34.48% 24h change, 7-day OCT/USD price chart, wallet breakdown', label: 'Portfolio', isNew: true },
-                { src: '/assets/ss-history.jpg', alt: 'Transaction history: OCT transfers, stealth claims, decrypt operations with amounts', label: 'History' },
-                { src: '/assets/ss-private-send.jpg', alt: 'Private Send sheet: stealth transfer with recipient address and OCT amount fields', label: 'Private Send' },
-                { src: '/assets/ss-wallets.jpg', alt: 'Multi-wallet selector: Wallet 1 and Wallet 2 with add wallet option', label: 'Wallets' },
-              ].map(({ src, alt, label, isNew }) => (
-                <div className="screenshot-item" role="listitem" key={src}>
-                  <div className="ss-phone">
-                    <div className="ss-notch" aria-hidden="true" />
-                    <Image src={src} alt={alt} loading="lazy" width={200} height={422} />
-                  </div>
-                  <span className={`ss-label${isNew ? ' ss-new' : ''}`}>
-                    {label}
-                    {isNew && <span className="badge badge-blue">New</span>}
-                  </span>
-                </div>
-              ))}
+        {/* ── Carousel 2: move money ── */}
+        <CarouselSection
+          id="move-money"
+          label="Move Money"
+          heading="Send, swap, and bridge."
+          slides={MOVE_SLIDES}
+        />
+
+        {/* ── Security: the deep-purple room, with Privacy Computations ── */}
+        <section className="ph-room reveal" id="security" aria-labelledby="security-heading">
+          <div className="section-shell">
+            <span className="ph-label">Your security</span>
+            <div className="ph-section-head">
+              <h2 id="security-heading">Controlled by you, secured by us.</h2>
+              <CarouselNav targetId="security-carousel" label="Your security" />
             </div>
           </div>
-          <p className="scroll-hint" aria-live="polite">
-            <MoveHorizontal className="icon-sm" aria-hidden="true" />
-            <span>Swipe to see more screens</span>
-          </p>
-        </section>
-
-        {/* ── Features ── */}
-        <section className="section-shell split-section tx-band reveal" id="features" aria-labelledby="features-heading">
-          <div className="section-intro">
-            <span className="eyebrow">Wallet features</span>
-            <h2 id="features-heading">Everything you need for Octra.</h2>
-            <p>Built from the ground up for real day-to-day usage on the Octra network.</p>
+          <div className="ph-carousel" id="security-carousel">
+            {SECURITY_SLIDES.map((s) => <SlideCard key={s.title} {...s} />)}
           </div>
-          <div className="feature-grid">
-            {[
-              { Icon: Send, title: 'Public & bulk transfers', desc: 'Sign and submit OCT transfers directly from Flutter. Batch up to 5 recipients with correct sequential nonces in one flow.' },
-              { Icon: LockKeyhole, title: 'PVAC privacy operations', desc: 'Register your PVAC key, encrypt public OCT to private balance, decrypt back, send stealth transfers, scan outputs, and claim — all on-device. A dual-profile core keeps privacy working on both mainnet and devnet.', delay: '.05s' },
-              { Icon: Hexagon, title: 'Circles viewer', desc: 'The first Circles view on mobile: paste or scan a circle id or oct:// URI to inspect a circle\'s public identity, program info, and objects — read-only, straight from the node.', isBlue: true, badge: 'New in v1.4.0', delay: '.07s' },
-              { Icon: TrendingUp, title: 'Portfolio tab', desc: 'Live OCT/USD price from CoinGecko, interactive 7-day chart, 24h change indicator, and a per-wallet USD breakdown updated on every refresh.', isBlue: true, delay: '.10s' },
-              { Icon: History, title: 'Full transaction history', desc: 'OctraScan-backed history scoped to the active wallet — transfers in and out, stealth claims, encrypt/decrypt ops, with one-tap explorer links.', delay: '.15s' },
-              { Icon: CreditCard, title: 'Multi-wallet management', desc: 'Create HD wallets with derived accounts, import by seed phrase or private key, add watch-only addresses, rename, assign colours, export, and switch instantly.', delay: '.20s' },
-              { Icon: ArrowLeftRight, title: 'Built-in Exchange', desc: 'Swap OCT on the integrated DEX and bridge OCT to wrapped OCT (wOCT) without leaving the wallet — live quotes, price-impact checks, and a contacts address book for repeat sends.', badge: 'New in v1.3.0', delay: '.22s' },
-              { Icon: Coins, title: 'Custom tokens', desc: 'Import any Octra token by contract address, view live balances, send token transfers, and swipe to remove tokens you no longer need.', delay: '.25s' },
-              { Icon: Fingerprint, title: 'PIN & biometric security', desc: 'Brand-matched lock screen with a 4-digit PIN, optional fingerprint or face unlock, configurable auto-lock, and brute-force lockout with seed-phrase recovery.', delay: '.30s' },
-              { Icon: Zap, title: 'Dynamic fees', desc: 'Recommended fee fetched per operation type before every submit — always paying the right amount, never overpaying.', delay: '.35s' },
-            ].map(({ Icon, title, desc, delay, isBlue, badge }) => (
-              <article className="feature-card reveal" key={title} style={delay ? { animationDelay: delay } : undefined}>
-                <div className={`feature-icon-wrap${isBlue ? ' blue' : ''}`} aria-hidden="true">
-                  <Icon />
-                </div>
-                <h3>{title}{badge && <> <span className="badge badge-blue">{badge}</span></>}</h3>
-                <p>{desc}</p>
-              </article>
-            ))}
-          </div>
-        </section>
 
-        {/* ── Privacy Computations ── */}
-        <section className="pc-room reveal" id="privacy-computations" aria-labelledby="pc-heading">
           <div className="section-shell">
-            <div className="section-heading centered">
-              <span className="eyebrow">Privacy Computations</span>
-              <h2 id="pc-heading">Programs that compute on secrets.</h2>
-              <p>
-                PVAC stands for Private Value <em>and Computation</em>. Most wallets hide a
-                balance. Octra goes further: values stay encrypted while they are being
-                used, so a program can check, move and work on them without ever seeing them.
+            <div className="proof-links" role="list">
+              <a href="https://github.com/Xyntera/Octra-Wallet/blob/main/LICENSE" target="_blank" rel="noreferrer noopener" role="listitem"><FileText className="icon-sm" aria-hidden="true" /> License</a>
+              <a href="https://github.com/Xyntera/Octra-Wallet/blob/main/SECURITY.md" target="_blank" rel="noreferrer noopener" role="listitem"><Shield className="icon-sm" aria-hidden="true" /> Security policy</a>
+              <a href="https://github.com/Xyntera/Octra-Wallet/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer noopener" role="listitem"><GitPullRequest className="icon-sm" aria-hidden="true" /> Contributing</a>
+              <a href="https://github.com/Xyntera/Octra-Wallet/blob/main/NOTICE.md" target="_blank" rel="noreferrer noopener" role="listitem"><Info className="icon-sm" aria-hidden="true" /> Notices</a>
+              <a href="https://github.com/Xyntera/Octra-Wallet/actions" target="_blank" rel="noreferrer noopener" role="listitem"><Activity className="icon-sm" aria-hidden="true" /> CI runs</a>
+            </div>
+
+            {/* Privacy Computations, inside the dark room */}
+            <div className="ph-pc" id="privacy-computations">
+              <div className="section-heading centered">
+                <span className="eyebrow">Privacy Computations</span>
+                <h2 id="pc-heading">Programs that compute on secrets.</h2>
+                <p>
+                  PVAC stands for Private Value <em>and Computation</em>. Most wallets hide a
+                  balance. Octra goes further: values stay encrypted while they are being
+                  used, so a program can check, move and work on them without ever seeing them.
+                </p>
+              </div>
+
+              <div className="pc-flow" aria-label="How a privacy computation flows: a value is encrypted, a program computes on the encrypted value, and only the owner can reveal the result">
+                {[
+                  { Icon: Coins, title: 'Your value', sub: 'A balance, an amount, a state' },
+                  { Icon: LockKeyhole, title: 'Encrypted', sub: 'Sealed with your PVAC key' },
+                  { Icon: CircuitBoard, title: 'Computed on', sub: 'Programs run on the ciphertext' },
+                  { Icon: EyeOff, title: 'Revealed to you only', sub: 'Nobody else sees the result' },
+                ].map(({ Icon, title, sub }, i) => (
+                  <div className="pc-flow-item" key={title}>
+                    <div className="pc-flow-box">
+                      <Icon aria-hidden="true" />
+                      <strong>{title}</strong>
+                      <span>{sub}</span>
+                    </div>
+                    {i < 3 && <div className="pc-flow-arrow" aria-hidden="true" />}
+                  </div>
+                ))}
+              </div>
+
+              <div className="pc-grid">
+                {[
+                  { Icon: Cpu, tag: 'On-device', title: 'Proofs computed on your phone', desc: 'Every PVAC proof is generated by the native library inside the app — one to five seconds on a modern phone, with no server round-trip and no key ever leaving the device.' },
+                  { Icon: LockKeyhole, tag: 'PVAC', title: 'Encrypted while in use', desc: 'Encrypt, decrypt, stealth send, scan and claim all work on ciphertext. Amounts and recipients are not exposed on-chain for anyone to read while the computation runs.' },
+                  { Icon: Hexagon, tag: 'Circles · HFHE', title: 'Programs on private state', desc: 'Octra is an HFHE network — public and encrypted state side by side. Circles are its programs, built to run on encrypted state. View them on mobile today, and build them with OctraStudio.' },
+                ].map(({ Icon, tag, title, desc }) => (
+                  <article className="pc-card reveal" key={title}>
+                    <div className="feature-icon-wrap" aria-hidden="true"><Icon /></div>
+                    <h3>{title}</h3>
+                    <p>{desc}</p>
+                    <span className="pc-tag">{tag}</span>
+                  </article>
+                ))}
+              </div>
+
+              <p className="pc-note">
+                A value does not have to be revealed to be used. That is the whole idea —
+                and it runs on the phone in your pocket, not on a server you have to trust.
               </p>
             </div>
 
-            <div className="pc-flow" aria-label="How a privacy computation flows: a value is encrypted, a program computes on the encrypted value, and only the owner can reveal the result">
-              {[
-                { Icon: Coins, title: 'Your value', sub: 'A balance, an amount, a state' },
-                { Icon: LockKeyhole, title: 'Encrypted', sub: 'Sealed with your PVAC key' },
-                { Icon: CircuitBoard, title: 'Computed on', sub: 'Programs run on the ciphertext' },
-                { Icon: EyeOff, title: 'Revealed to you only', sub: 'Nobody else sees the result' },
-              ].map(({ Icon, title, sub }, i) => (
-                <div className="pc-flow-item" key={title}>
-                  <div className="pc-flow-box">
-                    <Icon aria-hidden="true" />
-                    <strong>{title}</strong>
-                    <span>{sub}</span>
-                  </div>
-                  {i < 3 && <div className="pc-flow-arrow" aria-hidden="true" />}
-                </div>
-              ))}
+            <div className="ph-warning">
+              <div className="warning-icon-wrap" aria-hidden="true"><ShieldAlert /></div>
+              <div>
+                <h3>Non-custodial warning</h3>
+                <p>You hold your own private keys. Nobody — not the developer, not any server — can recover a lost seed phrase. Test with small amounts first.</p>
+              </div>
             </div>
-
-            <div className="pc-grid">
-              {[
-                { Icon: Cpu, tag: 'On-device', title: 'Proofs computed on your phone', desc: 'Every PVAC proof is generated by the native library inside the app — one to five seconds on a modern phone, with no server round-trip and no key ever leaving the device.' },
-                { Icon: LockKeyhole, tag: 'PVAC', title: 'Encrypted while in use', desc: 'Encrypt, decrypt, stealth send, scan and claim all work on ciphertext. Amounts and recipients are not exposed on-chain for anyone to read while the computation runs.' },
-                { Icon: Hexagon, tag: 'Circles · HFHE', title: 'Programs on private state', desc: 'Octra is an HFHE network — public and encrypted state side by side. Circles are its programs, built to run on encrypted state. View them on mobile today, and build them with OctraStudio.' },
-              ].map(({ Icon, tag, title, desc }) => (
-                <article className="pc-card reveal" key={title}>
-                  <div className="feature-icon-wrap" aria-hidden="true"><Icon /></div>
-                  <h3>{title}</h3>
-                  <p>{desc}</p>
-                  <span className="pc-tag">{tag}</span>
-                </article>
-              ))}
-            </div>
-
-            <p className="pc-note">
-              A value does not have to be revealed to be used. That is the whole idea —
-              and it runs on the phone in your pocket, not on a server you have to trust.
-            </p>
           </div>
         </section>
 
@@ -330,92 +452,65 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── Security ── */}
-        <section className="section-shell proof-section reveal" id="security" aria-labelledby="security-heading">
-          <div className="proof-panel">
-            <span className="eyebrow">Open-source security</span>
-            <h2 id="security-heading">Inspect every line of code.</h2>
-            <p>The full Flutter source, native C++ bridge, and vendored PVAC backend are published on GitHub. Every release APK is produced by a public GitHub Actions workflow — no secret build servers.</p>
-            <div className="proof-links" role="list">
-              <a href="https://github.com/Xyntera/Octra-Wallet/blob/main/LICENSE" target="_blank" rel="noreferrer noopener" role="listitem"><FileText className="icon-sm" aria-hidden="true" /> License</a>
-              <a href="https://github.com/Xyntera/Octra-Wallet/blob/main/SECURITY.md" target="_blank" rel="noreferrer noopener" role="listitem"><Shield className="icon-sm" aria-hidden="true" /> Security policy</a>
-              <a href="https://github.com/Xyntera/Octra-Wallet/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer noopener" role="listitem"><GitPullRequest className="icon-sm" aria-hidden="true" /> Contributing</a>
-              <a href="https://github.com/Xyntera/Octra-Wallet/blob/main/NOTICE.md" target="_blank" rel="noreferrer noopener" role="listitem"><Info className="icon-sm" aria-hidden="true" /> Notices</a>
-              <a href="https://github.com/Xyntera/Octra-Wallet/actions" target="_blank" rel="noreferrer noopener" role="listitem"><Activity className="icon-sm" aria-hidden="true" /> CI runs</a>
-            </div>
-          </div>
-          <div className="warning-panel reveal">
-            <div className="warning-icon-wrap" aria-hidden="true"><ShieldAlert /></div>
-            <h3>Non-custodial warning</h3>
-            <p>You hold your own private keys. Nobody — not the developer, not any server — can recover a lost seed phrase. Test with small amounts first.</p>
-          </div>
-        </section>
-
-        {/* ── Trust strip: verifiable numbers, after the product ── */}
-        <section className="trust-strip section-shell reveal" aria-label="Verifiable facts">
-          {[
-            { stat: '0', label: 'servers hold your keys, proofs or amounts' },
-            { stat: '100%', label: 'of PVAC proofs computed on your device' },
-            { stat: 'GPL-2.0', label: 'open source — every line auditable' },
-            { stat: 'CI-built', label: 'every release APK, in public GitHub Actions' },
-            { stat: '6.0+', label: 'Android supported, API 23 and up' },
-          ].map(({ stat, label }) => (
-            <div className="trust-stat" key={label}>
-              <strong>{stat}</strong>
-              <span>{label}</span>
-            </div>
-          ))}
+        {/* ── Trust: one quiet line, after the product ── */}
+        <section className="ph-trust section-shell reveal" aria-label="Verifiable facts">
+          <p>
+            Open source under GPL-2.0 · Every release built in public CI ·{' '}
+            100% of PVAC proofs computed on your device · Android 6.0 and up ·{' '}
+            No wallet server, ever.
+          </p>
         </section>
 
         {/* ── FAQ ── */}
-        <section className="section-shell faq-section tx-band reveal" id="faq" aria-labelledby="faq-heading">
+        <section className="section-shell faq-section reveal" id="faq" aria-labelledby="faq-heading">
           <div className="section-heading centered">
             <span className="eyebrow">FAQ</span>
             <h2 id="faq-heading">Frequently asked questions.</h2>
           </div>
           <FaqAccordion items={faqs} />
           <p style={{ textAlign: 'center', marginTop: '24px' }}>
-            <Link href="/faq" style={{ color: 'var(--blue)', fontWeight: 700, fontSize: '0.9rem' }}>
+            <Link href="/faq" className="ph-link" style={{ fontWeight: 700, fontSize: '0.9rem' }}>
               View all FAQs →
             </Link>
           </p>
         </section>
 
-        {/* ── Download CTA ── */}
-        <section className="download-section section-shell reveal" id="download" aria-labelledby="download-heading">
-          <div className="download-inner">
-            <div className="download-copy">
-              <span className="eyebrow">Free download · No account needed</span>
-              <h2 id="download-heading">Get Octra Wallet for Android.</h2>
-              <p>CI-built and verified to include <span className="mono">liboctra_core.so</span>, <span className="mono">libcrypto.so</span>, and <span className="mono">libc++_shared.so</span>. Minimum Android 6.0 (API 23).</p>
-            </div>
-            <div className="download-actions">
-              <a className="button button-primary button-xl" href={APK_URL} target="_blank" rel="noreferrer noopener" aria-label="Download Octra Wallet v1.4.1 APK">
-                <PackageCheck aria-hidden="true" />
+        {/* ── Closing: huge centred lines + one pill ── */}
+        <section className="ph-closing section-shell reveal" id="download" aria-labelledby="download-heading">
+          <div className="ph-closing-card">
+            <h2 id="download-heading">
+              Get started.<br />
+              Download Octra Wallet.
+            </h2>
+            <div className="ph-hero-actions">
+              <a className="ph-cta ph-cta--white" href={APK_URL} target="_blank" rel="noreferrer noopener" aria-label="Download Octra Wallet v1.4.1 APK">
+                <Download aria-hidden="true" />
                 Download v1.4.1 APK
               </a>
-              <a className="button button-ghost" href="https://github.com/Xyntera/Octra-Wallet/releases/latest" target="_blank" rel="noreferrer noopener">
-                <FileClock aria-hidden="true" />
-                Release notes
-              </a>
-              <p className="download-note">Enable <em>Install unknown apps</em> in Android settings before installing.</p>
-              <p className="download-note">
-                Also on desktop:{' '}
-                {DESKTOP_DOWNLOADS.map(({ label, url }, i) => (
-                  <span key={label}>
-                    {i > 0 && ' · '}
-                    <a href={url} target="_blank" rel="noreferrer noopener" style={{ color: 'var(--blue)', fontWeight: 700 }}>{label}</a>
-                  </span>
-                ))}
-              </p>
             </div>
+            <p className="ph-closing-note">
+              CI-built and verified to include <span className="mono">liboctra_core.so</span>,{' '}
+              <span className="mono">libcrypto.so</span> and <span className="mono">libc++_shared.so</span>.
+              Minimum Android 6.0 (API 23). Enable <em>Install unknown apps</em> before installing.
+            </p>
+            <p className="ph-closing-note">
+              Also on desktop:{' '}
+              {DESKTOP_DOWNLOADS.map(({ label, url }, i) => (
+                <span key={label}>
+                  {i > 0 && ' · '}
+                  <a href={url} target="_blank" rel="noreferrer noopener">{label}</a>
+                </span>
+              ))}
+              {' · '}
+              <a href="https://github.com/Xyntera/Octra-Wallet/releases/latest" target="_blank" rel="noreferrer noopener">Release notes</a>
+            </p>
           </div>
         </section>
 
         {/* ── Beta: wallet beta + OctraStudio ── */}
-        <section className="download-section section-shell reveal" id="beta" aria-labelledby="beta-heading">
-          <div className="download-inner">
-            <div className="download-copy">
+        <section className="section-shell reveal" id="beta" aria-labelledby="beta-heading" style={{ paddingBottom: '96px' }}>
+          <div className="ph-beta-card">
+            <div className="ph-beta-copy">
               <span className="eyebrow">Beta · Pre-release</span>
               <h2 id="beta-heading">Try the beta — and meet OctraStudio.</h2>
               <p>
@@ -431,22 +526,22 @@ export default function HomePage() {
                 and a connection for Muse in your chat.
               </p>
             </div>
-            <div className="download-actions">
-              <p className="download-note">
+            <div className="ph-beta-actions">
+              <p className="ph-beta-note">
                 Wallet beta:{' '}
                 {BETA_WALLET_DOWNLOADS.map(({ label, url }, i) => (
                   <span key={label}>
                     {i > 0 && ' · '}
-                    <a href={url} target="_blank" rel="noreferrer noopener" style={{ color: 'var(--blue)', fontWeight: 700 }}>{label}</a>
+                    <a className="ph-link" href={url} target="_blank" rel="noreferrer noopener">{label}</a>
                   </span>
                 ))}
               </p>
-              <p className="download-note">
+              <p className="ph-beta-note">
                 OctraStudio (desktop):{' '}
                 {BETA_STUDIO_DOWNLOADS.map(({ label, url }, i) => (
                   <span key={label}>
                     {i > 0 && ' · '}
-                    <a href={url} target="_blank" rel="noreferrer noopener" style={{ color: 'var(--blue)', fontWeight: 700 }}>{label}</a>
+                    <a className="ph-link" href={url} target="_blank" rel="noreferrer noopener">{label}</a>
                   </span>
                 ))}
               </p>
@@ -457,7 +552,7 @@ export default function HomePage() {
               <Link className="button button-ghost" href="/studio">
                 Explore OctraStudio
               </Link>
-              <p className="download-note">Beta builds are for testing — devnet recommended. The stable release above remains the official app.</p>
+              <p className="ph-beta-note">Beta builds are for testing — devnet recommended. The stable release above remains the official app.</p>
             </div>
           </div>
         </section>

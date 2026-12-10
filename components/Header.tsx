@@ -59,17 +59,18 @@ export default function Header() {
           <Github className="icon-sm" aria-hidden="true" />
           GitHub
         </a>
-        <a
-          className="nav-cta"
-          href="https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.1/Octra-Wallet-v1.4.1-android.apk"
-          target="_blank"
-          rel="noreferrer noopener"
-          onClick={() => setOpen(false)}
-        >
-          <Download className="icon-sm" aria-hidden="true" />
-          Download APK
-        </a>
       </div>
+
+      <a
+        className="nav-cta"
+        href="https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.1/Octra-Wallet-v1.4.1-android.apk"
+        target="_blank"
+        rel="noreferrer noopener"
+        onClick={() => setOpen(false)}
+      >
+        <Download className="icon-sm" aria-hidden="true" />
+        Download APK
+      </a>
 
       <button
         id="menuBtn"

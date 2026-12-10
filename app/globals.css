@@ -2457,3 +2457,707 @@ body::after {
 @media (max-width: 420px) {
     .values { grid-template-columns: 1fr; }
 }
+
+/* ── Nav CTA, standalone ─────────────────────────────────────────────
+   The Download pill moved out of .nav-links (Header.tsx) so the nav
+   can be laid out Phantom-style on the homepage (logo · centred link
+   pill · CTA). This rule reproduces the old .nav-links .nav-cta
+   styling exactly, so every other page looks unchanged. */
+.topbar > .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    background: var(--blue);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    min-height: 40px;
+    flex-shrink: 0;
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.topbar > .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+@media (max-width: 600px) {
+    .topbar > .nav-cta { padding: 8px 12px; font-size: 0.82rem; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   PHANTOM THEME — the homepage, re-themed exactly on phantom.com's
+   design language (per Abdurahman's direction, superseding the
+   synthesis above): pale-lavender field #F5F2FF, floating near-white
+   pill nav, one near-black hero poster card with a single
+   pale-lavender pill CTA, carousel sections of tall pastel/black
+   cards, security as a deep-purple room (#3C315B), a quiet centred
+   trust line, a saturated-lavender closing, and the footer as a
+   large white rounded card. One geometric sans (Outfit), hierarchy
+   by scale, headings one solid colour — no gradient text.
+
+   Scoping: everything is under .phantom-home (the homepage <main>)
+   or body:has(main.phantom-home) for the shared chrome (body, nav,
+   footer), so all other routes keep their existing theme.
+   ══════════════════════════════════════════════════════════════════ */
+
+:root {
+    --ph-field:   #F5F2FF;
+    --ph-ink:     #241B3A;
+    --ph-ink-70:  rgba(36, 27, 58, 0.70);
+    --ph-ink-62:  rgba(36, 27, 58, 0.62);
+    --ph-ink-50:  rgba(36, 27, 58, 0.50);
+    --ph-accent:  #AB9FF2;
+    --ph-cta:     #E2DFFE;
+    --ph-deep:    #5A4A9E;
+    --ph-hero:    #101010;
+    --ph-room:    #3C315B;
+    --ph-cream:   #FFFDF8;
+    --ph-yellow:  #FCF3C4;
+    --ph-pink:    #FBE9F2;
+    --ph-lav:     #E9E4FF;
+}
+
+/* ── Page field + shared chrome on the homepage ─────────────────── */
+body:has(main.phantom-home) { background: var(--ph-field); color: var(--ph-ink); }
+body:has(main.phantom-home)::before { background: none; }
+
+body:has(main.phantom-home) .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    background: rgba(253, 252, 254, 0.94);
+    border-color: rgba(36, 27, 58, 0.08);
+    box-shadow: 0 12px 36px rgba(60, 49, 91, 0.10);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+body:has(main.phantom-home) .topbar.scrolled {
+    background: #FDFCFE;
+    border-color: rgba(36, 27, 58, 0.10);
+    box-shadow: 0 16px 44px rgba(60, 49, 91, 0.16);
+}
+body:has(main.phantom-home) .brand { color: var(--ph-ink); justify-self: start; }
+body:has(main.phantom-home) .nav-links {
+    justify-self: center;
+    background: #FFFFFF;
+    border: 1px solid rgba(36, 27, 58, 0.07);
+    border-radius: 999px;
+    padding: 4px;
+    gap: 2px;
+}
+body:has(main.phantom-home) .nav-links a { color: var(--ph-ink-70); }
+body:has(main.phantom-home) .nav-links a:hover { color: var(--ph-ink); background: #F1EDFF; }
+body:has(main.phantom-home) .topbar > .nav-cta {
+    justify-self: end;
+    background: var(--ph-accent);
+    color: var(--ph-ink);
+}
+body:has(main.phantom-home) .topbar > .nav-cta:hover { opacity: 1; background: #9D8DF0; }
+body:has(main.phantom-home) .menu-button {
+    color: var(--ph-ink);
+    border-color: rgba(36, 27, 58, 0.12);
+    background: #FFFFFF;
+    justify-self: end;
+}
+@media (max-width: 1080px) {
+    body:has(main.phantom-home) .nav-links { display: none; }
+    body:has(main.phantom-home) .menu-button { display: inline-flex; }
+    body:has(main.phantom-home) .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 10px;
+        border: 1px solid rgba(36, 27, 58, 0.08);
+        border-radius: 24px;
+        background: #FDFCFE;
+        box-shadow: 0 24px 60px rgba(60, 49, 91, 0.22);
+        z-index: 200;
+    }
+    body:has(main.phantom-home) .nav-links.open a {
+        padding: 13px 14px;
+        border-radius: 14px;
+        font-size: 0.94rem;
+        min-height: 48px;
+    }
+}
+
+/* footer as a large white rounded card on the lavender field */
+body:has(main.phantom-home) .footer {
+    width: min(1160px, 100% - var(--page-pad) * 2);
+    margin: 8px auto 28px;
+}
+body:has(main.phantom-home) .footer::before,
+body:has(main.phantom-home) .footer::after,
+body:has(main.phantom-home) .footer-hairline { display: none; }
+body:has(main.phantom-home) .footer-inner {
+    width: 100%;
+    background: #FFFFFF;
+    border-radius: 28px;
+    padding: 52px 48px 32px;
+    box-shadow: 0 24px 60px rgba(60, 49, 91, 0.10);
+}
+body:has(main.phantom-home) .footer-brand-block strong { color: var(--ph-ink); }
+body:has(main.phantom-home) .footer-col h4 { color: var(--ph-ink-50); }
+body:has(main.phantom-home) .footer-col a { color: var(--ph-ink-70); }
+body:has(main.phantom-home) .footer-col a:hover { color: var(--ph-ink); }
+body:has(main.phantom-home) .footer-wordmark {
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    color: #E7E1FF;
+}
+body:has(main.phantom-home) .footer-bottom {
+    border-top-color: rgba(36, 27, 58, 0.08);
+    color: var(--ph-ink-50);
+}
+@media (max-width: 720px) {
+    body:has(main.phantom-home) .footer-inner { padding: 38px 24px 28px; }
+}
+
+/* ── Homepage base tones ──────────────────────────────────────────── */
+.phantom-home { color: var(--ph-ink); }
+.phantom-home p { color: var(--ph-ink-62); }
+.phantom-home h2, .phantom-home h3 { color: var(--ph-ink); }
+.phantom-home .eyebrow {
+    background: rgba(171, 159, 242, 0.20);
+    border-color: rgba(171, 159, 242, 0.45);
+    color: var(--ph-deep);
+}
+.phantom-home .button-primary {
+    background: var(--ph-accent);
+    color: var(--ph-ink);
+    box-shadow: none;
+}
+.phantom-home .button-primary:hover {
+    opacity: 1;
+    background: #9D8DF0;
+    box-shadow: 0 12px 32px rgba(171, 159, 242, 0.45);
+}
+.phantom-home .button-ghost {
+    background: #FFFFFF;
+    color: var(--ph-ink);
+    border: 1px solid rgba(36, 27, 58, 0.12);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.phantom-home .button-ghost:hover { background: #F4F1FF; }
+.phantom-home .badge-blue { background: rgba(171, 159, 242, 0.25); color: var(--ph-deep); }
+.phantom-home .ph-link { color: var(--ph-deep); }
+.phantom-home .ph-link:hover { color: var(--ph-ink); }
+.phantom-home ::selection { background: rgba(171, 159, 242, 0.55); color: var(--ph-ink); }
+
+/* ── Hero: the near-black poster card ─────────────────────────────── */
+.ph-hero { padding: 26px 0 96px; }
+.ph-hero-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--ph-hero);
+    border-radius: 28px;
+    padding: 86px 32px 0;
+    text-align: center;
+    box-shadow: 0 40px 90px rgba(36, 27, 58, 0.28);
+}
+/* calm drifting shapes inside the card — soft lavender/violet
+   glows, no trading imagery; CSS-only, reduced-motion safe */
+.ph-drift { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ph-drift span { position: absolute; border-radius: 50%; filter: blur(70px); }
+.ph-drift-1 {
+    width: 520px; height: 520px; left: -140px; top: -180px;
+    background: rgba(171, 159, 242, 0.20);
+    animation: ph-drift-a 26s ease-in-out infinite alternate;
+}
+.ph-drift-2 {
+    width: 460px; height: 460px; right: -120px; top: 6%;
+    background: rgba(94, 92, 230, 0.16);
+    animation: ph-drift-b 32s ease-in-out infinite alternate;
+}
+.ph-drift-3 {
+    width: 380px; height: 380px; left: 38%; bottom: -220px;
+    background: rgba(10, 132, 255, 0.12);
+    animation: ph-drift-a 38s ease-in-out infinite alternate-reverse;
+}
+@keyframes ph-drift-a {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(56px, 34px) scale(1.08); }
+}
+@keyframes ph-drift-b {
+    from { transform: translate(0, 0) scale(1.05); }
+    to   { transform: translate(-48px, 42px) scale(0.97); }
+}
+.ph-hero-copy { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+.ph-eyebrow {
+    display: block;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.06rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+.ph-hero h1 {
+    color: #FFFFFF;
+    font-size: clamp(2.55rem, 6.3vw, 5.05rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin: 20px 0 36px;
+}
+.ph-hero-actions { display: flex; justify-content: center; }
+.ph-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 62px;
+    padding: 18px 40px;
+    border-radius: 999px;
+    background: var(--ph-cta);
+    color: var(--ph-ink);
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    -webkit-tap-highlight-color: transparent;
+}
+.ph-cta svg { width: 20px; height: 20px; }
+.ph-cta:hover { background: #D3C8FE; transform: translateY(-2px); box-shadow: 0 16px 40px rgba(171, 159, 242, 0.35); }
+.ph-cta:active { transform: scale(0.97); }
+.ph-hero-meta {
+    margin: 20px 0 0;
+    color: rgba(255, 255, 255, 0.55) !important;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+/* the phone, cropped by the card's bottom edge */
+.ph-hero-visual {
+    position: relative;
+    z-index: 1;
+    height: 472px;
+    margin-top: 58px;
+    overflow: hidden;
+}
+.ph-hero-visual .hv { height: 612px; }
+.ph-hero-visual .hv-dots { display: none; }
+
+/* ── Values row on the field ──────────────────────────────────────── */
+.ph-values {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    padding: 0 0 96px;
+}
+.phantom-home .value-item {
+    background: #FFFFFF;
+    border: 1px solid rgba(36, 27, 58, 0.06);
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(60, 49, 91, 0.06);
+    padding: 22px 20px;
+}
+.phantom-home .value-item strong { color: var(--ph-ink); }
+.phantom-home .value-item span { color: var(--ph-ink-62); }
+
+/* ── Carousel sections ────────────────────────────────────────────── */
+.ph-section { padding: 6px 0 96px; }
+.ph-label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ph-ink-50);
+    margin-bottom: 12px;
+}
+.ph-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+.ph-section h2, .ph-room h2 {
+    font-size: clamp(2.35rem, 5.4vw, 4.4rem);
+    font-weight: 600;
+    line-height: 1.03;
+    letter-spacing: -0.04em;
+    margin: 0;
+}
+.ph-nav { display: flex; gap: 8px; flex-shrink: 0; padding-bottom: 6px; }
+.ph-nav button {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(36, 27, 58, 0.14);
+    background: #FFFFFF;
+    color: var(--ph-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.ph-nav button:hover { background: #EFEAFf; transform: translateY(-1px); }
+.ph-nav button svg { width: 20px; height: 20px; }
+
+.ph-carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px max(var(--page-pad), calc((100vw - 1160px) / 2)) 28px;
+}
+.ph-carousel::-webkit-scrollbar { display: none; }
+
+.ph-card {
+    flex: 0 0 min(600px, 85vw);
+    height: 560px;
+    scroll-snap-align: start;
+    border-radius: 28px;
+    padding: 38px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+.ph-card h3 {
+    font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.14;
+    margin-bottom: 12px;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.ph-card p { font-size: 1rem; line-height: 1.6; max-width: 430px; margin: 0; }
+.ph-card-badge {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(36, 27, 58, 0.08);
+    color: var(--ph-deep);
+    vertical-align: middle;
+}
+.ph-card--cream  { background: var(--ph-cream);  color: var(--ph-ink); }
+.ph-card--yellow { background: var(--ph-yellow); color: var(--ph-ink); }
+.ph-card--pink   { background: var(--ph-pink);   color: var(--ph-ink); }
+.ph-card--lav    { background: var(--ph-lav);    color: var(--ph-ink); }
+.ph-card--black  { background: var(--ph-hero);   color: #FFFFFF; }
+.ph-card--cream p, .ph-card--yellow p, .ph-card--pink p, .ph-card--lav p { color: var(--ph-ink-62); }
+.ph-card--black p { color: rgba(255, 255, 255, 0.72); }
+.ph-card--black .ph-card-badge { background: rgba(255, 255, 255, 0.14); color: var(--ph-cta); }
+
+.ph-card-media { margin-top: auto; display: flex; justify-content: center; }
+.ph-device {
+    width: 228px;
+    background: #101010;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 34px;
+    padding: 8px;
+    box-shadow: 0 30px 60px rgba(36, 27, 58, 0.28);
+    transform: translateY(52px);
+    flex-shrink: 0;
+}
+.ph-device-notch {
+    width: 52px;
+    height: 14px;
+    background: #000;
+    border-radius: 0 0 10px 10px;
+    margin: 0 auto 5px;
+}
+.ph-device img {
+    border-radius: 25px;
+    width: 100%;
+    aspect-ratio: 1080 / 2276;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+.ph-card-visual { margin-top: auto; display: flex; justify-content: center; padding-bottom: 44px; }
+.ph-big-icon {
+    width: 168px;
+    height: 168px;
+    border-radius: 48px;
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 24px 48px rgba(60, 49, 91, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ph-deep);
+}
+.ph-big-icon svg { width: 72px; height: 72px; }
+.ph-card--black .ph-big-icon { background: rgba(255, 255, 255, 0.08); color: var(--ph-cta); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+
+/* ── Security: the deep-purple room ───────────────────────────────── */
+.ph-room {
+    position: relative;
+    z-index: 0;
+    padding: 92px 0 96px;
+    margin-bottom: 96px;
+}
+.ph-room::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(900px 480px at 50% -6%, rgba(171, 159, 242, 0.20), transparent 62%),
+        radial-gradient(760px 440px at 94% 88%, rgba(16, 12, 34, 0.45), transparent 66%),
+        linear-gradient(180deg, #443A6E 0%, var(--ph-room) 26%, #322A52 78%, #2B2447 100%);
+}
+.ph-room::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--grain-img);
+    background-size: 180px 180px;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+}
+.ph-room h2 { color: #FFFFFF; }
+.ph-room .ph-label { color: rgba(255, 255, 255, 0.58); }
+.ph-room .ph-nav button {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+}
+.ph-room .ph-nav button:hover { background: rgba(255, 255, 255, 0.18); }
+.ph-room .proof-links { margin-top: 2px; }
+.ph-room .proof-links a {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    box-shadow: none;
+}
+.ph-room .proof-links a:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #FFFFFF;
+}
+
+/* Privacy Computations inside the room — pastel quiet surfaces */
+.ph-pc { margin-top: 88px; }
+.ph-room .section-heading.centered h2 { color: #FFFFFF; }
+.ph-room .section-heading.centered p { color: rgba(255, 255, 255, 0.76); }
+.ph-room .section-heading.centered p em { color: #CFC4FF; font-style: normal; font-weight: 700; }
+.ph-room .eyebrow {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #E2DFFE;
+}
+.phantom-home .pc-flow-box {
+    background: var(--ph-cream);
+    border: none;
+    box-shadow: 0 18px 40px rgba(16, 12, 34, 0.30);
+}
+.phantom-home .pc-flow-box svg { color: var(--ph-deep); }
+.phantom-home .pc-flow-box strong { color: var(--ph-ink); }
+.phantom-home .pc-flow-box span { color: var(--ph-ink-62); }
+.phantom-home .pc-flow-arrow { background: linear-gradient(90deg, rgba(226, 223, 254, 0.15), var(--ph-cta)); }
+.phantom-home .pc-flow-arrow::after { border-left-color: var(--ph-cta); }
+.phantom-home .pc-card {
+    background: var(--ph-cream);
+    border: none;
+    box-shadow: 0 18px 40px rgba(16, 12, 34, 0.30);
+}
+.phantom-home .pc-card:hover {
+    border-color: transparent;
+    box-shadow: 0 24px 52px rgba(16, 12, 34, 0.38);
+}
+.phantom-home .pc-card h3 { color: var(--ph-ink); }
+.phantom-home .pc-card p { color: var(--ph-ink-62); }
+.phantom-home .pc-card .feature-icon-wrap { background: var(--ph-lav); color: var(--ph-deep); }
+.phantom-home .pc-tag {
+    border-color: rgba(90, 74, 158, 0.30);
+    background: #EFEAFF;
+    color: var(--ph-deep);
+}
+.ph-room .pc-note { color: rgba(255, 255, 255, 0.86); }
+
+.ph-warning {
+    margin-top: 30px;
+    background: var(--ph-yellow);
+    border-radius: 28px;
+    padding: 30px 34px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+.ph-warning h3 { color: var(--ph-ink); margin-bottom: 6px; }
+.ph-warning p { color: var(--ph-ink-70); margin: 0; max-width: 720px; }
+.ph-warning .warning-icon-wrap { background: rgba(255, 159, 10, 0.16); margin-bottom: 0; flex-shrink: 0; }
+
+/* ── Light sections: install, architecture, FAQ ───────────────────── */
+.phantom-home .section-heading h2 {
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+}
+.phantom-home .step-card, .phantom-home .pipeline-step {
+    background: #FFFFFF;
+    border: 1px solid rgba(36, 27, 58, 0.07);
+    box-shadow: 0 12px 32px rgba(60, 49, 91, 0.06);
+}
+.phantom-home .step-card:hover, .phantom-home .pipeline-step:hover {
+    border-color: rgba(171, 159, 242, 0.55);
+    box-shadow: 0 18px 44px rgba(60, 49, 91, 0.12);
+}
+.phantom-home .step-num-big { color: rgba(36, 27, 58, 0.05); }
+.phantom-home .step-num { color: var(--ph-deep); }
+.phantom-home .pipeline-arrow::after { background: linear-gradient(90deg, transparent, var(--ph-accent), transparent); }
+.phantom-home .feature-icon-wrap { background: var(--ph-lav); color: var(--ph-deep); }
+.phantom-home .faq-item {
+    background: #FFFFFF;
+    border: 1px solid rgba(36, 27, 58, 0.08);
+    box-shadow: none;
+}
+.phantom-home .faq-item.open { border-color: rgba(171, 159, 242, 0.65); }
+.phantom-home .faq-summary { color: var(--ph-ink); }
+.phantom-home .faq-summary svg { color: var(--ph-ink-50); }
+.phantom-home .faq-item.open .faq-summary { color: var(--ph-deep); }
+.phantom-home .faq-item.open .faq-summary svg { color: var(--ph-deep); }
+.phantom-home .faq-body { border-top-color: rgba(36, 27, 58, 0.07); color: var(--ph-ink-62); }
+
+/* ── Trust: one quiet centred line ────────────────────────────────── */
+.ph-trust { padding: 6px 0 92px; text-align: center; }
+.ph-trust p {
+    font-size: 1.14rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ph-ink-70);
+    max-width: 780px;
+    margin: 0 auto;
+    line-height: 1.65;
+}
+
+/* ── Closing: saturated lavender, huge lines, one white pill ──────── */
+.ph-closing { padding-bottom: 28px; }
+.ph-closing-card {
+    background: linear-gradient(165deg, #9A86F2 0%, #7A63DD 58%, #6A54CE 100%);
+    border-radius: 28px;
+    padding: 88px 32px 76px;
+    text-align: center;
+    box-shadow: 0 36px 80px rgba(90, 74, 158, 0.35);
+}
+.ph-closing-card h2 {
+    color: #FFFFFF;
+    font-size: clamp(2.5rem, 6vw, 4.7rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    margin-bottom: 36px;
+}
+.ph-cta--white { background: #FFFFFF; }
+.ph-cta--white:hover { background: var(--ph-cta); }
+.ph-closing-note {
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-size: 0.9rem;
+    max-width: 620px;
+    margin: 22px auto 0;
+    line-height: 1.65;
+}
+.ph-closing-note .mono { color: rgba(255, 255, 255, 0.95); font-size: 0.83em; }
+.ph-closing-note em { font-style: normal; color: #FFFFFF; }
+.ph-closing-note a { color: #FFFFFF; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Beta: a white card on the field ──────────────────────────────── */
+.ph-beta-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(36, 27, 58, 0.07);
+    border-radius: 28px;
+    box-shadow: 0 18px 48px rgba(60, 49, 91, 0.08);
+    padding: 42px;
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.ph-beta-copy { max-width: 620px; }
+.ph-beta-copy h2 {
+    font-size: clamp(1.8rem, 3.8vw, 2.7rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    margin-bottom: 12px;
+}
+.ph-beta-copy p { margin: 0; }
+.ph-beta-copy strong { color: var(--ph-ink); }
+.ph-beta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    flex-shrink: 0;
+    min-width: 230px;
+}
+.ph-beta-note { font-size: 0.8rem; color: var(--ph-ink-50); margin: 2px 0 0; max-width: 260px; line-height: 1.6; }
+.ph-beta-note a { font-weight: 700; }
+
+/* ── Phantom responsive ───────────────────────────────────────────── */
+@media (max-width: 1020px) {
+    .ph-values { grid-template-columns: repeat(3, 1fr); }
+    .ph-beta-card { flex-direction: column; }
+    .ph-beta-actions { min-width: unset; }
+}
+@media (max-width: 720px) {
+    .ph-hero { padding: 16px 0 72px; }
+    .ph-hero-card { border-radius: 24px; padding: 58px 20px 0; }
+    .ph-hero-visual { height: 424px; margin-top: 40px; }
+    .ph-hero-visual .hv { height: 540px; }
+    .ph-values { grid-template-columns: repeat(2, 1fr); padding-bottom: 72px; }
+    .ph-section { padding-bottom: 72px; }
+    .ph-card { height: 520px; padding: 28px; }
+    .ph-device { width: 196px; transform: translateY(44px); }
+    .ph-big-icon { width: 132px; height: 132px; border-radius: 38px; }
+    .ph-big-icon svg { width: 56px; height: 56px; }
+    .ph-room { padding: 68px 0 72px; margin-bottom: 72px; }
+    .ph-pc { margin-top: 64px; }
+    .ph-warning { flex-direction: column; gap: 12px; padding: 26px; }
+    .ph-trust { padding-bottom: 68px; }
+    .ph-closing-card { border-radius: 24px; padding: 60px 20px 52px; }
+    .ph-beta-card { padding: 28px; border-radius: 24px; }
+    .phantom-home .pc-flow-arrow { background: linear-gradient(180deg, rgba(226, 223, 254, 0.15), var(--ph-cta)); }
+    .phantom-home .pc-flow-arrow::after {
+        border-left: 4.5px solid transparent;
+        border-top: 7px solid var(--ph-cta);
+    }
+}
+@media (max-width: 420px) {
+    .ph-values { grid-template-columns: 1fr; }
+    .ph-cta { padding: 16px 28px; font-size: 1rem; }
+}
+
+/* ── Phantom fixes from the first render ────────────────────────────
+   The owl mark is white line art: on the near-white pill nav and the
+   white footer card it needs its app-icon tile (dark plum, rounded)
+   to stay visible — the same treatment the app icon itself gets. */
+body:has(main.phantom-home) .brand-mark {
+    background: var(--ph-ink);
+    padding: 4px;
+    border-radius: 10px;
+}
+body:has(main.phantom-home) .footer-owl {
+    background: var(--ph-ink);
+    padding: 6px;
+    border-radius: 14px;
+}
+@media (max-width: 720px) {
+    body:has(main.phantom-home) .brand { font-size: 0.92rem; }
+    body:has(main.phantom-home) .brand span { white-space: nowrap; }
+}
