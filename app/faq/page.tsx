@@ -82,7 +82,7 @@ export default function FaqPage() {
         <div className="faq-page-list">
           {faqSections.map(section => (
             <div key={section.title} style={{ marginBottom: 48 }}>
-              <h2 style={{ fontSize: '1.2rem', marginBottom: 16, color: 'var(--text)' }}>{section.title}</h2>
+              <h2 style={{ fontSize: '1.2rem', marginBottom: 16, color: '#FFFFFF' }}>{section.title}</h2>
               <FaqAccordion items={section.items} />
             </div>
           ))}
