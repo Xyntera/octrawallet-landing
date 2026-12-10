@@ -16,7 +16,7 @@
     --line:      rgba(255, 255, 255, 0.10);
     --line-2:    rgba(255, 255, 255, 0.06);
     --shadow:    rgba(0, 0, 0, 0.60);
-    --font:      var(--font-outfit, "Outfit"), -apple-system, BlinkMacSystemFont, sans-serif;
+    --font:      var(--font-inter, "Inter"), -apple-system, BlinkMacSystemFont, sans-serif;
     --mono:      var(--font-mono, "IBM Plex Mono"), ui-monospace, monospace;
     --ease:      cubic-bezier(0.22, 1, 0.36, 1);
     /* the one grain tile for the whole immersive system (SVG
@@ -3160,4 +3160,644 @@ body:has(main.phantom-home) .footer-owl {
 @media (max-width: 720px) {
     body:has(main.phantom-home) .brand { font-size: 0.92rem; }
     body:has(main.phantom-home) .brand span { white-space: nowrap; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   CODE THEME — homepage rebuilt from the ACTUAL CODE of phantom.com
+   and metamask.io (extracted 10 Dec 2026; full sheets in
+   ~/workspace/landing-work-notes/PHANTOM_CODE.md + METAMASK_CODE.md),
+   re-skinned BLUE + DARK with Octra's brand tokens. Supersedes the
+   screenshot-based Phantom theme above (same .phantom-home scope).
+
+   Per-component code provenance:
+   • Nav pill .......... Phantom _layout: radius 100px, padding 8px,
+                         bar min-height 92px / padding 24px 48px 8px,
+                         chip padding 8px 12px, font 15px, shadow token
+   • Hero card ......... Phantom homepage: radius 24px, floating-shape
+                         + colour-cycle animation 4s alternate
+                         cubic-bezier(.76,0,.24,1); phone aspect 335/523
+   • Hero headline ..... MetaMask .hero_title: condensed, lh 82–92%,
+                         per-line clip-path mask reveal .65s linear,
+                         staggered; CTA/description from-bottom 1.1s
+                         spring cubic-bezier(.4,1.35,.5,.97) at .8s
+   • Type system ....... Inter (Phantom's self-hosted UI font + MM's
+                         body font) · Oswald (MM's own documented
+                         fallback for proprietary GrotzecCondensed) ·
+                         JetBrains Mono (MM mono)
+   • Section headings .. MetaMask type-display-ml 80px / lh 100%
+   • Cards ............. Phantom CardsCarousel: aspect-ratio .747,
+                         radius 24px, padding 48px (24 mobile),
+                         shadow 0 0 4px
+   • Buttons ........... MetaMask pill: padding 16px 32px, radius
+                         100px; Phantom chip transitions .3s ease
+   • Ticker ............ MetaMask trade-carousel: track max-content,
+                         translate3d(-50%) 60s linear infinite, item
+                         padding 24px radius 100px gap 12px, fade-in
+                         .6s cubic-bezier(.215,.61,.355,1), pause on
+                         hover/focus-within, edge fade masks
+   • Scroll reveal ..... MetaMask: .95s cubic-bezier(.39,.575,.565,1)
+                         + from-bottom translateY(2.5rem)
+   • Trust strip ....... MetaMask quantified-stat format
+   • Hero story ........ OUR OWN: the app's real screenshots in a
+                         4-beat private-send loop (see HeroVisual.tsx)
+   ══════════════════════════════════════════════════════════════════ */
+
+:root {
+    --ct-field:    #04070F;
+    --ct-field-2:  #060D1D;
+    --ct-ink:      #F4F8FF;
+    --ct-ink-78:   rgba(219, 233, 255, 0.78);
+    --ct-ink-66:   rgba(219, 233, 255, 0.66);
+    --ct-ink-54:   rgba(219, 233, 255, 0.54);
+    --ct-blue:     #0A84FF;
+    --ct-blue-hi:  #4DA3FF;
+    --ct-card:     #0A1628;
+    --ct-card-2:   #0D1E38;
+    --ct-card-3:   #081120;
+    --ct-line:     rgba(120, 170, 255, 0.16);
+    --ct-nav-shadow: 0 -3px 40px 0 rgba(0, 0, 0, 0.45), 0 2px 10px 0 rgba(0, 0, 0, 0.40);
+    --ct-spring:   cubic-bezier(0.4, 1.35, 0.5, 0.97);
+    --ct-expo:     cubic-bezier(0.22, 1, 0.36, 1);
+    --font-display: var(--font-oswald, "Oswald"), "Arial Narrow", sans-serif;
+}
+
+/* ── Field + chrome ───────────────────────────────────────────────── */
+body:has(main.phantom-home) {
+    background:
+        radial-gradient(1100px 560px at 50% -8%, rgba(10, 132, 255, 0.13), transparent 62%),
+        linear-gradient(180deg, var(--ct-field-2) 0%, var(--ct-field) 34%, var(--ct-field) 100%);
+    color: var(--ct-ink);
+}
+body:has(main.phantom-home) .topbar {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    min-height: 92px;
+    padding-top: 24px;
+}
+body:has(main.phantom-home) .topbar.scrolled {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+body:has(main.phantom-home) .brand { color: var(--ct-ink); }
+body:has(main.phantom-home) .brand-mark { background: var(--ct-blue); }
+body:has(main.phantom-home) .nav-links {
+    background: rgba(10, 22, 40, 0.92);
+    border: 1px solid var(--ct-line);
+    border-radius: 100px;
+    padding: 8px;
+    gap: 2px;
+    box-shadow: var(--ct-nav-shadow);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+body:has(main.phantom-home) .nav-links a {
+    color: var(--ct-ink-78);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 15px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+body:has(main.phantom-home) .nav-links a:hover { color: #FFFFFF; background: rgba(10, 132, 255, 0.22); }
+body:has(main.phantom-home) .topbar > .nav-cta {
+    background: #0066D6; /* CTA blue darkened from #0A84FF so white text passes AA (5.3:1) */
+    color: #FFFFFF;
+    border-radius: 100px;
+    padding: 8px 12px;
+    font-size: 15px;
+    gap: 12px;
+    box-shadow: var(--ct-nav-shadow);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+body:has(main.phantom-home) .topbar > .nav-cta:hover { background: #0066D6; box-shadow: 0 0 54px 0 rgba(10, 132, 255, 0.45); opacity: 1; }
+body:has(main.phantom-home) .menu-button {
+    color: var(--ct-ink);
+    border-color: var(--ct-line);
+    background: rgba(10, 22, 40, 0.92);
+}
+@media (max-width: 1080px) {
+    body:has(main.phantom-home) .nav-links.open {
+        background: #0A1628;
+        border-color: var(--ct-line);
+        border-radius: 24px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    body:has(main.phantom-home) .nav-links.open a { color: var(--ct-ink-78); }
+}
+
+/* footer: Phantom's large rounded card, dark in our theme */
+body:has(main.phantom-home) .footer-inner {
+    background: var(--ct-card-3);
+    border: 1px solid var(--ct-line);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+body:has(main.phantom-home) .footer-brand-block strong { color: var(--ct-ink); }
+body:has(main.phantom-home) .footer-col h4 { color: var(--ct-ink-54); }
+body:has(main.phantom-home) .footer-col a { color: var(--ct-ink-78); }
+body:has(main.phantom-home) .footer-col a:hover { color: #FFFFFF; }
+body:has(main.phantom-home) .footer-wordmark { color: rgba(77, 163, 255, 0.16); }
+body:has(main.phantom-home) .footer-bottom { border-top-color: var(--ct-line); color: var(--ct-ink-54); }
+body:has(main.phantom-home) .footer-owl { background: var(--ct-blue); }
+
+/* ── Homepage base tones ──────────────────────────────────────────── */
+.phantom-home { color: var(--ct-ink); font-family: var(--font-inter, "Inter"), sans-serif; }
+.phantom-home p { color: var(--ct-ink-66); }
+.phantom-home h2, .phantom-home h3 { color: var(--ct-ink); }
+.phantom-home .eyebrow {
+    background: rgba(10, 132, 255, 0.12);
+    border-color: rgba(10, 132, 255, 0.35);
+    color: var(--ct-blue-hi);
+}
+.phantom-home .button-primary {
+    background: #0066D6;
+    color: #FFFFFF;
+    border-radius: 100px;
+    padding: 16px 32px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+.phantom-home .button-primary:hover { background: #0066D6; box-shadow: 0 12px 32px rgba(10, 132, 255, 0.35); opacity: 1; }
+.phantom-home .button-ghost {
+    background: var(--ct-card);
+    color: var(--ct-ink);
+    border: 1px solid var(--ct-line);
+    border-radius: 100px;
+}
+.phantom-home .button-ghost:hover { background: var(--ct-card-2); }
+.phantom-home .badge-blue { background: rgba(10, 132, 255, 0.16); color: var(--ct-blue-hi); }
+.phantom-home .ph-link { color: var(--ct-blue-hi); }
+.phantom-home .ph-link:hover { color: #FFFFFF; }
+.phantom-home ::selection { background: rgba(10, 132, 255, 0.55); color: #FFFFFF; }
+
+/* scroll reveal in MetaMask's motion language */
+.phantom-home .reveal.visible {
+    animation: ct-reveal 0.95s cubic-bezier(0.39, 0.575, 0.565, 1) backwards;
+}
+@keyframes ct-reveal {
+    from { opacity: 0; transform: translateY(2.5rem); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Hero: Phantom poster card, blue + dark ───────────────────────── */
+.ph-hero { padding: 8px 0 88px; }
+.ph-hero-card {
+    background: #050D1D;
+    border: 1px solid rgba(120, 170, 255, 0.14);
+    border-radius: 24px;
+    padding: 88px 32px 0;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
+}
+/* Phantom hero background approach: floating shapes + a colour-cycling
+   glow, all on their extracted timing — 4s, alternate, infinite,
+   cubic-bezier(.76,0,.24,1). Colours cycle through Octra blues
+   (Phantom cycles its own palette the same way via @property vars). */
+@property --ct-glow-a { syntax: "<color>"; inherits: false; initial-value: #0A84FF; }
+@property --ct-glow-b { syntax: "<color>"; inherits: false; initial-value: #38BDF8; }
+@keyframes ct-glow-cycle-a {
+    from { --ct-glow-a: #0A84FF; }
+    to   { --ct-glow-a: #7C5CFF; }
+}
+@keyframes ct-glow-cycle-b {
+    from { --ct-glow-b: #38BDF8; }
+    to   { --ct-glow-b: #0A84FF; }
+}
+@keyframes ct-float-a {
+    from { transform: rotate(0deg) translateY(0) translate(0); }
+    to   { transform: rotate(-45deg) translateY(100px) translate(50px); }
+}
+@keyframes ct-float-b {
+    from { transform: translate(-25px) translateY(0) rotate(-10deg); }
+    to   { transform: translate(15px) translateY(10px) rotate(7deg); }
+}
+@keyframes ct-float-c {
+    from { transform: translate(-15px) translateY(0) rotate(-8deg); }
+    to   { transform: translate(0) translateY(5px) rotate(3deg); }
+}
+.ph-drift span { filter: blur(64px); }
+.ph-drift-1 {
+    width: 520px; height: 520px; left: -120px; top: -160px;
+    background: var(--ct-glow-a);
+    opacity: 0.34;
+    animation: ct-glow-cycle-a 4s cubic-bezier(0.76, 0, 0.24, 1) infinite alternate,
+               ct-float-b 4s cubic-bezier(0.76, 0, 0.24, 1) infinite alternate;
+}
+.ph-drift-2 {
+    width: 460px; height: 460px; right: -100px; top: 4%;
+    background: var(--ct-glow-b);
+    opacity: 0.26;
+    animation: ct-glow-cycle-b 4s cubic-bezier(0.76, 0, 0.24, 1) infinite alternate,
+               ct-float-c 4s cubic-bezier(0.76, 0, 0.24, 1) infinite alternate;
+}
+.ph-drift-3 {
+    width: 400px; height: 400px; left: 40%; bottom: -200px;
+    background: var(--ct-glow-a);
+    opacity: 0.22;
+    animation: ct-glow-cycle-a 4s cubic-bezier(0.76, 0, 0.24, 1) infinite alternate-reverse,
+               ct-float-a 4s cubic-bezier(0.76, 0, 0.24, 1) infinite alternate;
+}
+.ph-eyebrow {
+    color: var(--ct-blue-hi);
+    font-size: 1.25rem; /* Phantom eyebrow ~20px */
+    font-weight: 400;
+    letter-spacing: normal;
+    animation: ct-from-bottom 1.1s var(--ct-spring) 0.1s backwards;
+}
+/* MetaMask headline: condensed (Oswald per their fallback), lh ~.92,
+   per-line clip-path mask reveal .65s linear, staggered */
+.ph-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.6rem, 7.6vw, 7rem);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    margin: 22px 0 38px;
+    color: #FFFFFF;
+}
+.h-mask { display: block; overflow: hidden; }
+.h-line {
+    display: block;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    animation: ct-mask-reveal 0.65s linear backwards;
+}
+.h-mask:nth-child(2) .h-line { animation-delay: 0.09s; }
+.h-mask:nth-child(3) .h-line { animation-delay: 0.18s; }
+@keyframes ct-mask-reveal {
+    from { clip-path: polygon(0 76%, 2% 98%, 7% 99%, 0 100%); transform: translateY(0.35em); }
+    to   { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: translateY(0); }
+}
+@keyframes ct-from-bottom {
+    from { transform: translateY(2rem); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+.ph-hero-actions { animation: ct-from-bottom 1.1s var(--ct-spring) 0.8s backwards; }
+.ph-cta {
+    min-height: 64px;
+    padding: 16px 40px;
+    border-radius: 100px;
+    background: #0066D6; /* AA-passing CTA blue (white text 5.3:1); #0A84FF stays the accent */
+    color: #FFFFFF;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ph-cta:hover { background: #0066D6; box-shadow: 0 0 54px 0 rgba(10, 132, 255, 0.45); }
+.ph-hero-meta {
+    color: var(--ct-ink-54) !important;
+    animation: ct-from-bottom 1.1s var(--ct-spring) 0.95s backwards;
+}
+.ph-hero-visual { margin-top: 54px; }
+.ph-hero-visual .hv-shot {
+    transition: opacity 0.6s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+/* the sending story overlays — drawn in the app's own style */
+.hv-send {
+    position: absolute; inset: 0;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 0 14px 64px;
+    background: rgba(3, 6, 14, 0.45);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.hv-send.is-active { opacity: 1; }
+.hv-send-card {
+    width: 100%;
+    background: rgba(10, 17, 34, 0.94);
+    border: 1px solid rgba(120, 170, 255, 0.22);
+    border-radius: 20px;
+    padding: 18px 16px 16px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    text-align: center;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+.hv-send-card strong { color: #FFFFFF; font-size: 0.86rem; font-weight: 700; letter-spacing: -0.01em; }
+.hv-send-sub { color: rgba(219, 233, 255, 0.62); font-size: 0.72rem; }
+.hv-send-spinner {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 3px solid rgba(10, 132, 255, 0.25);
+    border-top-color: var(--ct-blue);
+    animation: ct-spin 0.8s linear infinite;
+    margin-bottom: 4px;
+}
+@keyframes ct-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.hv-send-bar {
+    width: 100%; height: 5px; border-radius: 99px;
+    background: rgba(120, 170, 255, 0.18);
+    overflow: hidden; margin-top: 8px;
+}
+.hv-send-bar-fill {
+    display: block; height: 100%; width: 4%;
+    background: var(--ct-blue); border-radius: 99px;
+}
+.hv-send.is-active .hv-send-bar-fill { animation: ct-progress 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes ct-progress { from { width: 4%; } to { width: 100%; } }
+.hv-sent {
+    position: absolute; top: 44px; left: 12px; right: 12px;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(10, 17, 34, 0.94);
+    border: 1px solid rgba(48, 209, 88, 0.35);
+    border-radius: 16px;
+    padding: 11px 13px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    opacity: 0; transform: translateY(-10px);
+    transition: opacity 0.6s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.6s var(--ct-spring);
+    pointer-events: none;
+}
+.hv-sent.is-active { opacity: 1; transform: translateY(0); }
+.hv-sent-icon {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(48, 209, 88, 0.18); color: #30D158;
+    display: flex; align-items: center; justify-content: center;
+}
+.hv-sent-icon svg { width: 16px; height: 16px; }
+.hv-sent-text { display: flex; flex-direction: column; gap: 1px; text-align: left; }
+.hv-sent-text strong { color: #FFFFFF; font-size: 0.8rem; font-weight: 700; }
+.hv-sent-text span { color: rgba(219, 233, 255, 0.62); font-size: 0.66rem; line-height: 1.35; }
+
+/* ── Ticker (MetaMask trade-carousel code) ────────────────────────── */
+.ct-ticker {
+    position: relative;
+    overflow: hidden;
+    padding: 6px 0 84px;
+    animation: ct-ticker-in 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+@keyframes ct-ticker-in { from { opacity: 0; } to { opacity: 1; } }
+.ct-ticker::before, .ct-ticker::after {
+    content: ""; position: absolute; top: 0; bottom: 84px; width: 120px; z-index: 2; pointer-events: none;
+}
+.ct-ticker::before { left: 0; background: linear-gradient(to right, var(--ct-field), transparent); }
+.ct-ticker::after { right: 0; background: linear-gradient(to left, var(--ct-field), transparent); }
+.ct-ticker-track {
+    display: flex; width: max-content;
+    animation: ct-ticker-scroll 60s linear infinite;
+}
+.ct-ticker:hover .ct-ticker-track, .ct-ticker:focus-within .ct-ticker-track { animation-play-state: paused; }
+@keyframes ct-ticker-scroll { from { transform: translateZ(0); } to { transform: translate3d(-50%, 0, 0); } }
+.ct-ticker-list {
+    display: flex; gap: 12px; margin: 0 12px 0 0; padding: 0; list-style: none;
+}
+.ct-ticker-item {
+    display: flex; align-items: center;
+    padding: 24px;
+    border-radius: 100px;
+    background: var(--ct-card);
+    border: 1px solid var(--ct-line);
+    color: var(--ct-ink);
+    font-size: 0.95rem; font-weight: 600; white-space: nowrap;
+}
+
+/* ── Values row: dark cards ───────────────────────────────────────── */
+.ph-values { padding-bottom: 88px; }
+.phantom-home .value-item {
+    background: var(--ct-card);
+    border: 1px solid var(--ct-line);
+    border-radius: 24px;
+    box-shadow: none;
+    padding: 24px;
+}
+.phantom-home .value-item strong {
+    color: var(--ct-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+}
+.phantom-home .value-item span { color: var(--ct-ink-66); }
+
+/* ── Carousel sections (Phantom card code) ─────────────────────────── */
+.ph-section { padding: 6px 0 120px; }
+.ph-label { color: var(--ct-ink-54); font-size: 1rem; font-weight: 600; }
+.ph-section-head { margin-bottom: 34px; }
+.ph-section h2, .ph-room h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5.6vw, 5rem); /* MM display-ml 80px */
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+}
+.ph-nav { gap: 10px; }
+.ph-nav button {
+    width: 52px; height: 52px; /* Phantom _1anyiet0: 52px circle */
+    border: 1px solid var(--ct-line);
+    background: var(--ct-card);
+    color: var(--ct-ink);
+    transition: background-color 0.3s ease, transform 0.4s var(--ct-expo);
+}
+.ph-nav button:hover { background: var(--ct-card-2); transform: translateY(-2px); }
+.ph-carousel { gap: 24px; padding-bottom: 30px; }
+.ph-card {
+    flex: 0 0 min(430px, 85vw);
+    height: 575px; /* 430 / .747 — Phantom card aspect-ratio, exact */
+    border-radius: 24px;
+    padding: 48px;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+    transition: transform 0.4s var(--ct-expo);
+}
+.ph-card:hover { transform: translateY(-4px); }
+.ph-card h3 {
+    font-size: 2rem; /* Phantom 32px card-title class */
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+}
+.ph-card p { font-size: 1.05rem; line-height: 1.5; max-width: 330px; }
+.ph-card-badge { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; }
+.ph-card--cream  { background: var(--ct-card-2); color: var(--ct-ink); }
+.ph-card--lav    { background: #0A2A57; color: var(--ct-ink); }
+.ph-card--yellow { background: #12315E; color: var(--ct-ink); }
+.ph-card--pink   { background: var(--ct-card); color: var(--ct-ink); }
+.ph-card--black  { background: #02040A; color: var(--ct-ink); }
+.ph-card--cream p, .ph-card--lav p, .ph-card--yellow p, .ph-card--pink p, .ph-card--black p {
+    color: var(--ct-ink-78);
+}
+.ph-device {
+    background: #02040A;
+    border-color: rgba(120, 170, 255, 0.22);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+}
+.ph-big-icon {
+    background: rgba(10, 132, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 24px 48px rgba(0, 0, 0, 0.35);
+    color: var(--ct-blue-hi);
+}
+.ph-card--black .ph-big-icon { background: rgba(10, 132, 255, 0.16); color: var(--ct-blue-hi); }
+
+/* ── Security room: deep blue room (Phantom room, re-toned) ───────── */
+.ph-room { padding: 120px 0; margin-bottom: 104px; }
+.ph-room::before {
+    background:
+        radial-gradient(900px 480px at 50% -6%, rgba(10, 132, 255, 0.28), transparent 62%),
+        radial-gradient(760px 440px at 94% 88%, rgba(2, 6, 16, 0.6), transparent 66%),
+        linear-gradient(180deg, #0A2148 0%, #071A38 26%, #050F22 78%, #040B1A 100%);
+}
+.ph-room .ph-label { color: var(--ct-ink-54); }
+.ph-room .ph-nav button { background: rgba(10, 132, 255, 0.12); border-color: var(--ct-line); color: var(--ct-ink); }
+.ph-room .ph-nav button:hover { background: rgba(10, 132, 255, 0.24); }
+.ph-room .proof-links a { background: rgba(10, 22, 40, 0.7); border-color: var(--ct-line); color: var(--ct-ink); }
+.ph-room .proof-links a:hover { background: rgba(10, 132, 255, 0.18); border-color: rgba(120, 170, 255, 0.4); color: #FFFFFF; }
+.ph-room .section-heading.centered p { color: var(--ct-ink-78); }
+.ph-room .section-heading.centered p em { color: var(--ct-blue-hi); }
+.ph-room .eyebrow {
+    background: rgba(10, 132, 255, 0.14);
+    border-color: rgba(10, 132, 255, 0.4);
+    color: var(--ct-blue-hi);
+}
+.phantom-home .pc-flow-box {
+    background: var(--ct-card-2);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.phantom-home .pc-flow-box svg { color: var(--ct-blue-hi); }
+.phantom-home .pc-flow-box strong { color: var(--ct-ink); }
+.phantom-home .pc-flow-box span { color: var(--ct-ink-66); }
+.phantom-home .pc-flow-arrow { background: linear-gradient(90deg, rgba(10, 132, 255, 0.15), var(--ct-blue)); }
+.phantom-home .pc-flow-arrow::after { border-left-color: var(--ct-blue); }
+.phantom-home .pc-card {
+    background: var(--ct-card-2);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.phantom-home .pc-card:hover { box-shadow: 0 24px 52px rgba(0, 0, 0, 0.55); }
+.phantom-home .pc-card h3 { color: var(--ct-ink); }
+.phantom-home .pc-card p { color: var(--ct-ink-66); }
+.phantom-home .pc-card .feature-icon-wrap { background: rgba(10, 132, 255, 0.16); color: var(--ct-blue-hi); }
+.phantom-home .pc-tag {
+    border-color: rgba(10, 132, 255, 0.4);
+    background: rgba(10, 132, 255, 0.12);
+    color: var(--ct-blue-hi);
+}
+.ph-room .pc-note { color: var(--ct-ink-78); }
+.ph-warning {
+    background: #2A1F05;
+    border: 1px solid rgba(255, 159, 10, 0.35);
+    border-radius: 24px;
+}
+.ph-warning h3 { color: #FFD60A; }
+.ph-warning p { color: rgba(255, 224, 138, 0.85); }
+.ph-warning .warning-icon-wrap { background: rgba(255, 159, 10, 0.16); color: #FF9F0A; }
+
+/* ── Light sections become dark sections ──────────────────────────── */
+.phantom-home .section-heading h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.2vw, 2.625rem); /* MM heading-l 42px */
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+}
+.phantom-home .step-card, .phantom-home .pipeline-step {
+    background: var(--ct-card);
+    border: 1px solid var(--ct-line);
+    box-shadow: none;
+}
+.phantom-home .step-card:hover, .phantom-home .pipeline-step:hover {
+    border-color: rgba(10, 132, 255, 0.5);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+}
+.phantom-home .step-card h3, .phantom-home .pipeline-step h3 { color: var(--ct-ink); }
+.phantom-home .step-num-big { color: rgba(120, 170, 255, 0.07); }
+.phantom-home .step-num { color: var(--ct-blue-hi); }
+.phantom-home .pipeline-arrow::after { background: linear-gradient(90deg, transparent, var(--ct-blue), transparent); }
+.phantom-home .feature-icon-wrap { background: rgba(10, 132, 255, 0.16); color: var(--ct-blue-hi); }
+.phantom-home .faq-item { background: var(--ct-card); border: 1px solid var(--ct-line); box-shadow: none; }
+.phantom-home .faq-item.open { border-color: rgba(10, 132, 255, 0.55); }
+.phantom-home .faq-summary { color: var(--ct-ink); }
+.phantom-home .faq-summary svg { color: var(--ct-ink-54); }
+.phantom-home .faq-item.open .faq-summary { color: var(--ct-blue-hi); }
+.phantom-home .faq-item.open .faq-summary svg { color: var(--ct-blue-hi); }
+.phantom-home .faq-body { border-top-color: var(--ct-line); color: var(--ct-ink-66); }
+
+/* ── Trust strip (MetaMask quantified format) ─────────────────────── */
+.ph-trust { padding: 6px 0 104px; }
+.ct-trust-strip {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 24px 56px;
+    border-top: 1px solid var(--ct-line);
+    border-bottom: 1px solid var(--ct-line);
+    padding: 36px 12px;
+}
+.ct-trust-stat { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.ct-trust-stat strong {
+    font-family: var(--font-display);
+    font-size: 2.6rem; font-weight: 600; line-height: 1;
+    color: var(--ct-ink); text-transform: uppercase; letter-spacing: 0.01em;
+}
+.ct-trust-stat span { font-size: 0.85rem; color: var(--ct-ink-54); font-weight: 500; }
+
+/* ── Closing: saturated Octra blue (Phantom closing rhythm) ───────── */
+.ph-closing-card {
+    background: linear-gradient(165deg, #2B93FF 0%, var(--ct-blue) 55%, #0066D6 100%);
+    border-radius: 24px;
+    padding: 80px 32px 72px;
+    box-shadow: 0 36px 80px rgba(10, 132, 255, 0.30);
+}
+.ph-closing-card h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.7rem, 6vw, 5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+}
+.ph-cta--white { background: #FFFFFF; color: #0057B8; }
+.ph-cta--white:hover { background: #EAF4FF; box-shadow: 0 16px 40px rgba(0, 40, 90, 0.35); }
+.ph-closing-note { color: rgba(255, 255, 255, 0.88) !important; }
+
+/* ── Beta card ────────────────────────────────────────────────────── */
+.ph-beta-card {
+    background: var(--ct-card);
+    border: 1px solid var(--ct-line);
+    border-radius: 24px;
+    box-shadow: none;
+}
+.ph-beta-copy h2 {
+    font-family: var(--font-display);
+    font-weight: 600; text-transform: uppercase; line-height: 1;
+    letter-spacing: 0.005em;
+}
+.ph-beta-copy strong { color: var(--ct-ink); }
+.ph-beta-note { color: var(--ct-ink-54); }
+
+/* ── Code-theme responsive ────────────────────────────────────────── */
+@media (max-width: 720px) {
+    body:has(main.phantom-home) .topbar { min-height: 76px; padding-top: 14px; }
+    .ph-beta-actions { min-width: 0; width: 100%; }
+    .ph-beta-actions .button { white-space: normal; text-align: center; max-width: 100%; }
+    .ph-beta-note { max-width: 100%; }
+    /* phone-width topbar: owl tile + CTA + menu (wordmark would clip) */
+    body:has(main.phantom-home) .brand span { display: none; }
+    body:has(main.phantom-home) .topbar > .nav-cta { padding: 8px 12px; font-size: 0.85rem; }
+    .ph-hero { padding-top: 4px; }
+    .ph-hero-card { border-radius: 24px; padding: 60px 20px 0; }
+    .ph-hero h1 { font-size: clamp(2.9rem, 13.5vw, 4rem); }
+    .ph-eyebrow { font-size: 1.05rem; }
+    .ph-card { flex-basis: min(340px, 85vw); height: 455px; padding: 24px; border-radius: 16px; }
+    .ph-card h3 { font-size: 1.55rem; }
+    .ph-room { padding: 76px 0 80px; margin-bottom: 76px; }
+    .ph-section { padding-bottom: 84px; }
+    .ct-ticker { padding-bottom: 60px; }
+    .ct-ticker::before, .ct-ticker::after { bottom: 60px; width: 64px; }
+    .ct-ticker-item { padding: 18px 20px; font-size: 0.88rem; }
+    .ct-trust-strip { gap: 20px 32px; }
+    .ct-trust-stat strong { font-size: 2rem; }
+    .ph-closing-card { border-radius: 24px; padding: 64px 20px 56px; }
+    .ph-warning { border-radius: 24px; }
+    .phantom-home .pc-flow-arrow { background: linear-gradient(180deg, rgba(10, 132, 255, 0.15), var(--ct-blue)); }
+    .phantom-home .pc-flow-arrow::after { border-left: 4.5px solid transparent; border-top: 7px solid var(--ct-blue); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ph-drift-1, .ph-drift-2, .ph-drift-3,
+    .h-line, .ph-eyebrow, .ph-hero-actions, .ph-hero-meta,
+    .ct-ticker, .ct-ticker-track, .hv-send-bar-fill, .hv-send-spinner {
+        animation: none !important;
+    }
+    .h-line { clip-path: none; }
+    .ct-ticker-track { flex-wrap: wrap; width: auto; }
 }

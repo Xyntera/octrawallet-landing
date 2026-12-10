@@ -1,50 +1,73 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { KeyRound, Lock, ShieldCheck, TrendingUp } from 'lucide-react';
+import { Check, Cpu, Lock, Send, ShieldCheck } from 'lucide-react';
 
 /**
- * Homepage hero visual — purpose-built for the web (replaces the film
- * port). A CSS phone with the app's real screenshots cycling through
- * the product story (Home → Private Send → Portfolio → Wallets),
- * floating glass feature chips that light up in sync with the screen
- * they belong to, a soft blue glow, and a gentle mouse parallax —
- * all frameless, directly on the hero's textured blue backdrop.
+ * Homepage hero visual — OUR OWN sending story, built from the Octra
+ * Wallet app's real UI (per Abdurahman's direction: our UI/UX, our
+ * animation — not Phantom's or MetaMask's imagery). A CSS phone loops
+ * a private send in four beats, all from the app's real screenshots:
  *
- * Responsive by construction (real CSS, no scaled stage). Reduced
- * motion gets a static composition: Home screen, every chip lit, no
- * float / parallax / cycling. Cycling pauses off-screen and in
- * hidden tabs. Decorative — the headline carries the message.
+ *   1. Home          — ss-home.jpg: public + PVAC-private balances
+ *   2. Private Send  — ss-private-send.jpg: the stealth send sheet
+ *   3. Sending       — ss-private-send.jpg + an app-styled overlay
+ *                      drawn in the app's own visual language (dark
+ *                      sheet, blue action colour): spinner ring,
+ *                      "Generating PVAC proof" and a progress bar —
+ *                      the proof-generating state, our creation
+ *   4. Sent          — ss-history.jpg + a "Sent privately" toast in
+ *                      the app's style: the transfer in history
+ *
+ * Floating chips sync to the active beat. Timings follow the motion
+ * language extracted from Phantom/MetaMask code (see
+ * landing-work-notes): crossfade .6s (MetaMask ticker fade curve),
+ * each beat 2.6s, spinner on Phantom's rotate keyframe. Pure CSS/JS
+ * on the page — no video files. Reduced motion gets a static Home
+ * composition with every chip lit. Cycling pauses off-screen (the
+ * .is-inview gate) and in hidden tabs. Mouse parallax kept from the
+ * previous hero (lerped rAF, fine pointers only). Decorative — the
+ * headline carries the message.
  */
 
-const SCREENS = [
-  '/assets/ss-home.jpg',
-  '/assets/ss-private-send.jpg',
-  '/assets/ss-portfolio.jpg',
-  '/assets/ss-wallets.jpg',
+type Beat = {
+  screen: string;
+  chip: { Icon: typeof Lock; title: string; sub: string; accent: 'blue' | 'green' };
+};
+
+const BEATS: Beat[] = [
+  {
+    screen: '/assets/ss-home.jpg',
+    chip: { Icon: Lock, title: 'Private balance', sub: '137 OCT · PVAC encrypted', accent: 'blue' },
+  },
+  {
+    screen: '/assets/ss-private-send.jpg',
+    chip: { Icon: Send, title: 'Private Send', sub: 'Stealth · recipient only', accent: 'blue' },
+  },
+  {
+    screen: '/assets/ss-private-send.jpg',
+    chip: { Icon: Cpu, title: 'Generating proof', sub: 'PVAC · on your device', accent: 'blue' },
+  },
+  {
+    screen: '/assets/ss-history.jpg',
+    chip: { Icon: ShieldCheck, title: 'Sent privately', sub: 'Only they can find it', accent: 'green' },
+  },
 ];
 
-const CHIPS = [
-  { Icon: Lock, title: 'Private balance', sub: '137 OCT · PVAC encrypted', accent: 'blue', depth: 16 },
-  { Icon: ShieldCheck, title: 'Sent privately', sub: 'Stealth transfer · on-device', accent: 'green', depth: 23 },
-  { Icon: TrendingUp, title: '+34.48%', sub: 'Portfolio · last 24h', accent: 'green', depth: 20 },
-  { Icon: KeyRound, title: 'Encryption key active', sub: 'Generated on-device', accent: 'blue', depth: 14 },
-] as const;
-
-const CYCLE_MS = 4200;
+const BEAT_MS = 2600;
 
 export default function HeroVisual() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const [inView, setInView] = useState(true);
 
-  /* screen cycling — paused off-screen, in hidden tabs, and for
+  /* beat cycling — paused off-screen, in hidden tabs, and for
      reduced-motion visitors (static Home composition) */
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setInterval(() => {
-      if (!document.hidden) setIndex((i) => (i + 1) % SCREENS.length);
-    }, CYCLE_MS);
+      if (!document.hidden) setIndex((i) => (i + 1) % BEATS.length);
+    }, BEAT_MS);
     return () => window.clearInterval(id);
   }, []);
 
@@ -128,16 +151,43 @@ export default function HeroVisual() {
           <div className="hv-float">
             <div className="hv-phone">
               <div className="hv-screen">
-                {SCREENS.map((src, i) => (
+                {BEATS.map((beat, i) => (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    key={src}
+                    key={`${beat.screen}-${i}`}
                     className={`hv-shot${i === index ? ' is-active' : ''}`}
-                    src={src}
+                    src={beat.screen}
                     alt=""
                     draggable={false}
                   />
                 ))}
+
+                {/* Beat 3 — the sending state: an overlay drawn in the
+                    app's own visual style (dark sheet, blue accent,
+                    the app's type) over the Private Send screen */}
+                <div className={`hv-send${index === 2 ? ' is-active' : ''}`}>
+                  <div className="hv-send-card">
+                    <span className="hv-send-spinner" />
+                    <strong>Generating PVAC proof</strong>
+                    <span className="hv-send-sub">Encrypting on your device…</span>
+                    <span className="hv-send-bar">
+                      <span className="hv-send-bar-fill" />
+                    </span>
+                  </div>
+                </div>
+
+                {/* Beat 4 — sent: a toast in the app's style over the
+                    history screen */}
+                <div className={`hv-sent${index === 3 ? ' is-active' : ''}`}>
+                  <span className="hv-sent-icon">
+                    <Check aria-hidden="true" />
+                  </span>
+                  <span className="hv-sent-text">
+                    <strong>Sent privately</strong>
+                    <span>Stealth transfer · only the recipient can find it</span>
+                  </span>
+                </div>
+
                 <div className="hv-camera" />
               </div>
             </div>
@@ -146,16 +196,16 @@ export default function HeroVisual() {
         </div>
       </div>
 
-      {CHIPS.map(({ Icon, title, sub, accent, depth }, i) => (
-        <div key={title} className={`hv-chip-pos hv-chip-pos--${i}`}>
-          <div className="hv-depth" style={{ ['--hv-depth' as string]: depth }}>
+      {BEATS.map(({ chip }, i) => (
+        <div key={chip.title} className={`hv-chip-pos hv-chip-pos--${i}`}>
+          <div className="hv-depth" style={{ ['--hv-depth' as string]: 14 + i * 3 }}>
             <div className={`hv-chip${i === index ? ' is-active' : ''}`}>
-              <span className={`hv-chip-icon hv-chip-icon--${accent}`}>
-                <Icon aria-hidden="true" />
+              <span className={`hv-chip-icon hv-chip-icon--${chip.accent}`}>
+                <chip.Icon aria-hidden="true" />
               </span>
               <span className="hv-chip-text">
-                <span className="hv-chip-title">{title}</span>
-                <span className="hv-chip-sub">{sub}</span>
+                <span className="hv-chip-title">{chip.title}</span>
+                <span className="hv-chip-sub">{chip.sub}</span>
               </span>
             </div>
           </div>
@@ -163,8 +213,8 @@ export default function HeroVisual() {
       ))}
 
       <div className="hv-dots">
-        {SCREENS.map((src, i) => (
-          <span key={src} className={`hv-dot${i === index ? ' is-active' : ''}`} />
+        {BEATS.map((beat, i) => (
+          <span key={beat.chip.title} className={`hv-dot${i === index ? ' is-active' : ''}`} />
         ))}
       </div>
     </div>

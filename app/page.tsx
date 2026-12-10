@@ -253,9 +253,9 @@ export default function HomePage() {
             <div className="ph-hero-copy">
               <span className="ph-eyebrow">Where your money stays private</span>
               <h1 id="hero-heading">
-                Your home for private<br />
-                balances, transfers,<br />
-                and computation.
+                <span className="h-mask"><span className="h-line">Your home for private</span></span>
+                <span className="h-mask"><span className="h-line">balances, transfers,</span></span>
+                <span className="h-mask"><span className="h-line">and computation.</span></span>
               </h1>
               <div className="ph-hero-actions">
                 <a className="ph-cta" href={APK_URL} target="_blank" rel="noreferrer noopener"
@@ -272,6 +272,24 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* ── Ticker: MetaMask-code marquee (60s linear, duplicated
+               list, edge fades, pauses on hover/focus) ── */}
+        <div className="ct-ticker" aria-label="Octra Wallet facts">
+          <div className="ct-ticker-track">
+            {[0, 1].map((copy) => (
+              <ul className="ct-ticker-list" key={copy} aria-hidden={copy === 1}>
+                {[
+                  'PVAC proofs on-device', 'Stealth transfers', 'Encrypted balances',
+                  'Privacy computations', 'Circles viewer', 'No wallet server',
+                  'Open source · GPL-2.0', 'Mainnet + devnet', 'Live portfolio',
+                ].map((fact) => (
+                  <li className="ct-ticker-item" key={fact}>{fact}</li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
 
         {/* ── Values: the one-word row ── */}
         <section className="ph-values section-shell reveal" aria-label="What Octra Wallet stands for">
@@ -452,13 +470,22 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── Trust: one quiet line, after the product ── */}
+        {/* ── Trust: MetaMask-format quantified strip, after the product ── */}
         <section className="ph-trust section-shell reveal" aria-label="Verifiable facts">
-          <p>
-            Open source under GPL-2.0 · Every release built in public CI ·{' '}
-            100% of PVAC proofs computed on your device · Android 6.0 and up ·{' '}
-            No wallet server, ever.
-          </p>
+          <div className="ct-trust-strip">
+            {[
+              { n: '0', l: 'servers hold your keys' },
+              { n: '100%', l: 'of PVAC proofs on-device' },
+              { n: 'GPL-2.0', l: 'open-source licence' },
+              { n: 'CI-built', l: 'every release, in public' },
+              { n: '6.0+', l: 'Android supported' },
+            ].map(({ n, l }) => (
+              <div className="ct-trust-stat" key={l}>
+                <strong>{n}</strong>
+                <span>{l}</span>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* ── FAQ ── */}

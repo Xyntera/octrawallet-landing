@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Outfit, IBM_Plex_Mono } from 'next/font/google';
+import { Inter, Oswald, JetBrains_Mono } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import RevealObserver from '@/components/RevealObserver';
@@ -7,13 +7,27 @@ import Script from 'next/script';
 import JsonLd from '@/components/JsonLd';
 import './globals.css';
 
-const outfit = Outfit({
+/* Type system rebuilt from the Phantom + MetaMask code (Dec 2026):
+   Phantom's UI font in their served CSS is Inter (self-hosted, weights
+   400–800); MetaMask's headline face GrotzecCondensed is proprietary,
+   and MetaMask's own token chain falls back to Oswald — so Oswald is
+   the documented metric substitute for the condensed display face.
+   MetaMask's mono is JetBrains Mono. All three are open fonts loaded
+   via Google Fonts. */
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-outfit',
+  variable: '--font-inter',
   display: 'swap',
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const oswald = Oswald({
+  weight: ['500', '600', '700'],
+  subsets: ['latin'],
+  variable: '--font-oswald',
+  display: 'swap',
+});
+
+const jetBrainsMono = JetBrains_Mono({
   weight: ['400', '500', '600'],
   subsets: ['latin'],
   variable: '--font-mono',
@@ -89,7 +103,7 @@ const siteGraph = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${oswald.variable} ${jetBrainsMono.variable}`}>
       <head>
         <meta name="theme-color" content="#000000" />
       </head>
