@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import { Download, Github, Menu, X, BookOpen, PenLine, Clock, Hammer, ArrowLeftRight } from 'lucide-react';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -24,38 +26,48 @@ export default function Header() {
       }
     };
     document.addEventListener('click', handler);
-    return () => document.removeEventListener('click', handler);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && open) {
+        setOpen(false);
+        document.getElementById('menuBtn')?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('click', handler);
+      document.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
   return (
     <nav className={`topbar${scrolled ? ' scrolled' : ''}`} aria-label="Main navigation">
       <Link className="brand" href="/" aria-label="Octra Wallet home">
-        <Image src="/assets/owl-logo.png" alt="Octra Wallet logo" className="brand-mark" width={34} height={34} />
+        <Image src="/assets/owl-logo.png" alt="" className="brand-mark" width={34} height={34} />
         <span>Octra Wallet</span>
       </Link>
 
-      <div className={`nav-links${open ? ' open' : ''}`} id="navLinks" role="menubar">
-        <Link href="/studio" role="menuitem" onClick={() => setOpen(false)}>
+      <div className={`nav-links${open ? ' open' : ''}`} id="navLinks">
+        <Link href="/studio" aria-current={pathname === '/studio' ? 'page' : undefined} onClick={() => setOpen(false)}>
           <Hammer className="icon-sm" aria-hidden="true" />
           Studio
         </Link>
-        <Link href="/bridge" role="menuitem" onClick={() => setOpen(false)}>
+        <Link href="/bridge" aria-current={pathname === '/bridge' ? 'page' : undefined} onClick={() => setOpen(false)}>
           <ArrowLeftRight className="icon-sm" aria-hidden="true" />
           Bridge
         </Link>
-        <Link href="/blog" role="menuitem" onClick={() => setOpen(false)}>
+        <Link href="/blog" aria-current={pathname === '/blog' ? 'page' : undefined} onClick={() => setOpen(false)}>
           <PenLine className="icon-sm" aria-hidden="true" />
           Blog
         </Link>
-        <Link href="/docs" role="menuitem" onClick={() => setOpen(false)}>
+        <Link href="/docs" aria-current={pathname === '/docs' ? 'page' : undefined} onClick={() => setOpen(false)}>
           <BookOpen className="icon-sm" aria-hidden="true" />
           Docs
         </Link>
-        <Link href="/changelog" role="menuitem" onClick={() => setOpen(false)}>
+        <Link href="/changelog" aria-current={pathname === '/changelog' ? 'page' : undefined} onClick={() => setOpen(false)}>
           <Clock className="icon-sm" aria-hidden="true" />
           Changelog
         </Link>
-        <a href="https://github.com/Xyntera/Octra-Wallet" target="_blank" rel="noreferrer noopener" role="menuitem" onClick={() => setOpen(false)}>
+        <a href="https://github.com/Xyntera/Octra-Wallet" target="_blank" rel="noreferrer noopener" onClick={() => setOpen(false)}>
           <Github className="icon-sm" aria-hidden="true" />
           GitHub
         </a>

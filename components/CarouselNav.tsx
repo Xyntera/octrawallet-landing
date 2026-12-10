@@ -15,7 +15,8 @@ export default function CarouselNav({ targetId, label }: { targetId: string; lab
     if (!el) return;
     const card = el.querySelector<HTMLElement>(':scope > *');
     const step = card ? card.offsetWidth + 20 : 640;
-    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: dir * step, behavior: reduced ? 'auto' : 'smooth' });
   };
 
   return (

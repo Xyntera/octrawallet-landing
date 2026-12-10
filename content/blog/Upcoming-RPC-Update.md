@@ -14,7 +14,7 @@ tags:
   - octrawallet
 ---
 
-# Upcoming RPC Update: Migrate to `octra_tokensByAddress`
+## Upcoming RPC Update: Migrate to `octra_tokensByAddress`
 
 The Octra developer team has introduced a new RPC call named `octra_tokensByAddress`, designed to dramatically improve token retrieval performance across applications and wallets.
 

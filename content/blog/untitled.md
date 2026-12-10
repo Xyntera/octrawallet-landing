@@ -7,7 +7,7 @@ tags: [release, desktop]
 ---
 ---
 
-# Octra Wallet v1.2.0: Desktop Arrives with Production-Ready Signing
+## Octra Wallet v1.2.0: Desktop Arrives with Production-Ready Signing
 
 **June 18, 2026** — We're excited to announce Octra Wallet v1.2.0, a major milestone that brings the non-custodial privacy wallet to Windows, macOS, and Linux with proper production builds.
 

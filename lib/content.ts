@@ -133,7 +133,14 @@ export function getAllChangelog(): ChangelogEntry[] {
       };
     })
     .sort((a, b) => {
-      const n = (v: string) => v.replace(/^v/, '').split('.').map(Number).reduce((s, x, i) => s + x * Math.pow(1000, 2 - i), 0);
-      return n(b.version) - n(a.version);
+      const key = (v: string) => {
+        const m = v.replace(/^v/, '').match(/^(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?/);
+        if (!m) return 0;
+        const [, maj, min, pat, beta] = m;
+        // beta of X.Y.Z ranks above X.Y.Z stable (it is the next release
+        // in progress) and below the following stable.
+        return Number(maj) * 1e9 + Number(min) * 1e6 + Number(pat) * 1e3 + (beta ? 500 + Number(beta) : 0);
+      };
+      return key(b.version) - key(a.version);
     });
 }

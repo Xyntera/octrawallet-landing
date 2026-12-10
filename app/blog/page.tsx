@@ -44,7 +44,7 @@ export default async function BlogPage() {
                     <Clock aria-hidden="true" /> {post.readingTime} min read
                   </span>
                 </div>
-                <h3>{post.title}</h3>
+                <h2>{post.title}</h2>
                 <p>{post.description}</p>
                 <div className="blog-card-footer">
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' as const }}>

@@ -1,220 +1,256 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Check, Cpu, Lock, Send, ShieldCheck } from 'lucide-react';
+import {
+  ArrowUpRight, BarChart3, Check, Clock, Cpu, FileDown, Globe, History,
+  Home, LayoutList, Lock, LockKeyhole, LockOpen, Menu, Send, ShieldCheck, Users,
+} from 'lucide-react';
 
 /**
- * Homepage hero visual — OUR OWN sending story, built from the Octra
- * Wallet app's real UI (per Abdurahman's direction: our UI/UX, our
- * animation — not Phantom's or MetaMask's imagery). A CSS phone loops
- * a private send in four beats, all from the app's real screenshots:
+ * Homepage hero visual — a fully CODE-BUILT Octra Wallet phone.
+ * No screenshots, no video file: the app's home UI is recreated in
+ * HTML/CSS from the real app (black field, blue Public Balance card,
+ * green Private Balance card, action circles, bottom tab bar) and a
+ * timed choreography — the "video builder" trick — plays a private
+ * send inside it, beat by beat:
  *
- *   1. Home          — ss-home.jpg: public + PVAC-private balances
- *   2. Private Send  — ss-private-send.jpg: the stealth send sheet
- *   3. Sending       — ss-private-send.jpg + an app-styled overlay
- *                      drawn in the app's own visual language (dark
- *                      sheet, blue action colour): spinner ring,
- *                      "Generating PVAC proof" and a progress bar —
- *                      the proof-generating state, our creation
- *   4. Sent          — ss-history.jpg + a "Sent privately" toast in
- *                      the app's style: the transfer in history
+ *   0 Home idle        balances + actions, PVAC core active
+ *   1 Tap              Private Send button press state + ripple
+ *   2 Sheet + typing   Private Send sheet rises, recipient types in
+ *   3 Amount + tap     amount types in, "Send Privately" presses
+ *   4 Proof            Generating PVAC proof: spinner, steps tick,
+ *                      progress bar — all on-device
+ *   5 Sent             check draw, "Sent privately", private
+ *                      balance counts down 137.04625 → 112.04625 OCT
  *
- * Floating chips sync to the active beat. Timings follow the motion
- * language extracted from Phantom/MetaMask code (see
- * landing-work-notes): crossfade .6s (MetaMask ticker fade curve),
- * each beat 2.6s, spinner on Phantom's rotate keyframe. Pure CSS/JS
- * on the page — no video files. Reduced motion gets a static Home
- * composition with every chip lit. Cycling pauses off-screen (the
- * .is-inview gate) and in hidden tabs. Mouse parallax kept from the
- * previous hero (lerped rAF, fine pointers only). Decorative — the
- * headline carries the message.
+ * One synced glass chip per beat. Chips sit OUTSIDE the phone
+ * silhouette on desktop and in a reserved slot below the phone on
+ * mobile — they can never overlap phone content (the collision in
+ * Abdurahman's phone screenshot is fixed by design). Pauses
+ * off-screen / hidden tab; reduced motion gets the static premium
+ * phone. Decorative — the headline carries the message.
  */
 
-type Beat = {
-  screen: string;
-  chip: { Icon: typeof Lock; title: string; sub: string; accent: 'blue' | 'green' };
-};
+const BEATS = [
+  { chip: { Icon: Lock, title: 'Private balance', sub: '137 OCT · PVAC encrypted', accent: 'blue' } },
+  { chip: { Icon: Send, title: 'Private Send', sub: 'Stealth · recipient only', accent: 'blue' } },
+  { chip: { Icon: Send, title: 'Private Send', sub: 'Stealth · recipient only', accent: 'blue' } },
+  { chip: { Icon: Send, title: 'Private Send', sub: 'Stealth · recipient only', accent: 'blue' } },
+  { chip: { Icon: Cpu, title: 'Generating proof', sub: 'PVAC · on your device', accent: 'blue' } },
+  { chip: { Icon: ShieldCheck, title: 'Sent privately', sub: 'Only they can find it', accent: 'green' } },
+] as const;
 
-const BEATS: Beat[] = [
-  {
-    screen: '/assets/ss-home.jpg',
-    chip: { Icon: Lock, title: 'Private balance', sub: '137 OCT · PVAC encrypted', accent: 'blue' },
-  },
-  {
-    screen: '/assets/ss-private-send.jpg',
-    chip: { Icon: Send, title: 'Private Send', sub: 'Stealth · recipient only', accent: 'blue' },
-  },
-  {
-    screen: '/assets/ss-private-send.jpg',
-    chip: { Icon: Cpu, title: 'Generating proof', sub: 'PVAC · on your device', accent: 'blue' },
-  },
-  {
-    screen: '/assets/ss-history.jpg',
-    chip: { Icon: ShieldCheck, title: 'Sent privately', sub: 'Only they can find it', accent: 'green' },
-  },
-];
+/* timeline (ms) — beat boundaries */
+const CUTS = [0, 2400, 3300, 5200, 6600, 9200, 11600];
+const TOTAL = CUTS[CUTS.length - 1];
 
-const BEAT_MS = 2600;
+const RECIPIENT = 'oct4XJpBgiUY8…aXXP';
+const AMOUNT = '25.000000';
+const BAL_START = 137.04625;
+const BAL_END = 112.04625;
+
+function beatAt(t: number) {
+  for (let i = CUTS.length - 2; i >= 0; i--) if (t >= CUTS[i]) return i;
+  return 0;
+}
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const easeOut = (v: number) => 1 - Math.pow(1 - v, 3);
 
 export default function HeroVisual() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
+  const [t, setT] = useState(0);
   const [inView, setInView] = useState(true);
+  const [reduced, setReduced] = useState(false);
 
-  /* beat cycling — paused off-screen, in hidden tabs, and for
-     reduced-motion visitors (static Home composition) */
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = window.setInterval(() => {
-      if (!document.hidden) setIndex((i) => (i + 1) % BEATS.length);
-    }, BEAT_MS);
-    return () => window.clearInterval(id);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setReduced(true);
+      return;
+    }
+    let raf = 0;
+    let last = performance.now();
+    const loop = (now: number) => {
+      const dt = Math.min(100, now - last);
+      last = now;
+      if (!document.hidden) setT((v) => (v + dt) % TOTAL);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
-      threshold: 0.05,
-    });
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.05 });
     io.observe(root);
     return () => io.disconnect();
   }, []);
 
-  /* gentle mouse parallax — layers drift a few px at different depths.
-     Lerped in rAF for butter-smooth trailing; fine pointers only. */
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-    const zone: HTMLElement = root.closest('section') ?? root;
+  /* freeze the clock while off-screen */
+  const frozen = useRef(0);
+  useEffect(() => { if (!inView) frozen.current = t; }, [inView]); // eslint-disable-line react-hooks/exhaustive-deps
+  const time = reduced ? 0 : inView ? t : frozen.current;
 
-    let tx = 0,
-      ty = 0,
-      cx = 0,
-      cy = 0,
-      raf = 0,
-      live = false,
-      inside = false;
+  const beat = beatAt(time);
+  const beatT = time - CUTS[beat];
+  const beatDur = CUTS[beat + 1] - CUTS[beat];
+  const p = clamp01(beatT / beatDur);
 
-    const loop = () => {
-      cx += (tx - cx) * 0.055;
-      cy += (ty - cy) * 0.055;
-      root.style.setProperty('--hv-px', cx.toFixed(3));
-      root.style.setProperty('--hv-py', cy.toFixed(3));
-      const settled = Math.abs(tx - cx) < 0.002 && Math.abs(ty - cy) < 0.002;
-      if (inside || !settled) {
-        raf = requestAnimationFrame(loop);
-      } else {
-        live = false;
-      }
-    };
-    const kick = () => {
-      if (!live) {
-        live = true;
-        raf = requestAnimationFrame(loop);
-      }
-    };
-    const onMove = (e: PointerEvent) => {
-      const r = zone.getBoundingClientRect();
-      tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
-      ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
-      inside = true;
-      kick();
-    };
-    const onLeave = () => {
-      tx = 0;
-      ty = 0;
-      inside = false;
-      kick();
-    };
-    zone.addEventListener('pointermove', onMove);
-    zone.addEventListener('pointerleave', onLeave);
-    return () => {
-      zone.removeEventListener('pointermove', onMove);
-      zone.removeEventListener('pointerleave', onLeave);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
+  const sheetUp = beat >= 2 && beat <= 5;
+  const recipientChars = beat < 2 ? 0 : beat === 2 ? Math.floor(clamp01((beatT - 500) / 1200) * RECIPIENT.length) : RECIPIENT.length;
+  const amountChars = beat < 3 ? 0 : beat === 3 ? Math.floor(clamp01(beatT / 900) * AMOUNT.length) : AMOUNT.length;
+  const proofP = beat === 4 ? clamp01(beatT / (beatDur - 250)) : beat > 4 ? 1 : 0;
+  const proofStep = proofP < 0.36 ? 0 : proofP < 0.72 ? 1 : 2;
+  const balance = beat < 5 ? BAL_START : BAL_START + (BAL_END - BAL_START) * easeOut(clamp01(beatT / 1100));
+  const chip = BEATS[beat].chip;
+
+  const actions = [
+    { Icon: ArrowUpRight, label: 'Send' },
+    { Icon: FileDown, label: 'Receive' },
+    { Icon: LockKeyhole, label: 'Encrypt' },
+    { Icon: LockOpen, label: 'Decrypt' },
+  ];
+  const actions2 = [
+    { Icon: Send, label: 'Private Send', hot: true },
+    { Icon: History, label: 'Claims' },
+    { Icon: Users, label: 'Bulk' },
+    { Icon: LayoutList, label: 'Wallets' },
+  ];
 
   return (
-    <div
-      className={`hero-visual hv${inView ? ' is-inview' : ''}`}
-      ref={rootRef}
-      aria-hidden="true"
-    >
+    <div className={`hero-visual cp${inView ? ' is-inview' : ''}`} ref={rootRef} aria-hidden="true">
       <div className="hv-glow" />
-
-      <div className="hv-phone-pos">
-        <div className="hv-depth" style={{ ['--hv-depth' as string]: 7 }}>
-          <div className="hv-float">
-            <div className="hv-phone">
-              <div className="hv-screen">
-                {BEATS.map((beat, i) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={`${beat.screen}-${i}`}
-                    className={`hv-shot${i === index ? ' is-active' : ''}`}
-                    src={beat.screen}
-                    alt=""
-                    draggable={false}
-                  />
-                ))}
-
-                {/* Beat 3 — the sending state: an overlay drawn in the
-                    app's own visual style (dark sheet, blue accent,
-                    the app's type) over the Private Send screen */}
-                <div className={`hv-send${index === 2 ? ' is-active' : ''}`}>
-                  <div className="hv-send-card">
-                    <span className="hv-send-spinner" />
-                    <strong>Generating PVAC proof</strong>
-                    <span className="hv-send-sub">Encrypting on your device…</span>
-                    <span className="hv-send-bar">
-                      <span className="hv-send-bar-fill" />
-                    </span>
-                  </div>
-                </div>
-
-                {/* Beat 4 — sent: a toast in the app's style over the
-                    history screen */}
-                <div className={`hv-sent${index === 3 ? ' is-active' : ''}`}>
-                  <span className="hv-sent-icon">
-                    <Check aria-hidden="true" />
-                  </span>
-                  <span className="hv-sent-text">
-                    <strong>Sent privately</strong>
-                    <span>Stealth transfer · only the recipient can find it</span>
-                  </span>
-                </div>
-
-                <div className="hv-camera" />
+      <div className="cp-stage">
+        <div className="cp-float">
+          <div className="cp-phone">
+            <div className="cp-screen">
+              {/* status bar */}
+              <div className="cp-status">
+                <span>9:41</span>
+                <span className="cp-status-icons">
+                  <span className="cp-sig"><i /><i /><i /><i /></span>
+                  <span className="cp-batt"><i /></span>
+                </span>
               </div>
+              {/* app header */}
+              <div className="cp-appbar">
+                <Menu className="cp-appbar-icon" />
+                <LayoutList className="cp-appbar-icon" />
+              </div>
+              <div className="cp-title">Octra</div>
+
+              <div className="cp-card cp-card--public">
+                <span className="cp-card-label"><Globe /> Public Balance</span>
+                <span className="cp-card-amount">1139.674088 <small>OCT</small></span>
+              </div>
+              <div className="cp-card cp-card--private">
+                <span className="cp-card-label"><Lock /> Private Balance</span>
+                <span className="cp-card-amount">{balance.toFixed(5)} <small>OCT</small></span>
+                <span className="cp-card-shine" />
+              </div>
+              <div className="cp-core">Native PVAC core active</div>
+
+              <div className="cp-actions">
+                {actions.map(({ Icon, label }) => (
+                  <span key={label} className="cp-action">
+                    <span className="cp-action-circle"><Icon /></span>
+                    <span className="cp-action-label">{label}</span>
+                  </span>
+                ))}
+              </div>
+              <div className="cp-actions">
+                {actions2.map(({ Icon, label, hot }) => (
+                  <span key={label} className="cp-action">
+                    <span className={`cp-action-circle${hot && beat === 1 ? ' is-pressed' : ''}`}>
+                      <Icon />
+                      {hot && beat === 1 && <span className="cp-ripple" />}
+                    </span>
+                    <span className="cp-action-label">{label}</span>
+                  </span>
+                ))}
+              </div>
+
+              {/* bottom tab bar */}
+              <div className="cp-tabbar">
+                <span className="cp-tab is-active"><Home /><span>Home</span></span>
+                <span className="cp-tab"><BarChart3 /><span>Portfolio</span></span>
+                <span className="cp-tab"><Clock /><span>History</span></span>
+              </div>
+
+              {/* scrim + Private Send sheet */}
+              <div className={`cp-scrim${sheetUp ? ' is-up' : ''}`} />
+              <div className={`cp-sheet${sheetUp ? ' is-up' : ''}`}>
+                <span className="cp-sheet-grab" />
+                {beat <= 3 && (
+                  <>
+                    <strong className="cp-sheet-title">Private Send</strong>
+                    <span className="cp-sheet-desc">
+                      Send from encrypted balance using native stealth transfer preparation.
+                    </span>
+                    <span className={`cp-field${beat === 2 ? ' is-focus' : ''}`}>
+                      {recipientChars > 0
+                        ? <span className="cp-field-value">{RECIPIENT.slice(0, recipientChars)}{beat === 2 && <i className="cp-caret" />}</span>
+                        : <span className="cp-field-ph">Recipient Octra address</span>}
+                    </span>
+                    <span className={`cp-field${beat === 3 ? ' is-focus' : ''}`}>
+                      {amountChars > 0
+                        ? <span className="cp-field-value">{AMOUNT.slice(0, amountChars)} OCT{beat === 3 && p < 0.75 && <i className="cp-caret" />}</span>
+                        : <span className="cp-field-ph">Amount in OCT</span>}
+                    </span>
+                    <span className={`cp-send-btn${beat === 3 && p > 0.78 ? ' is-pressed' : ''}`}>
+                      Send Privately
+                      {beat === 3 && p > 0.78 && <span className="cp-ripple cp-ripple--btn" />}
+                    </span>
+                  </>
+                )}
+                {beat === 4 && (
+                  <div className="cp-proof">
+                    <span className="cp-proof-spinner" />
+                    <strong>Generating PVAC proof</strong>
+                    <span className="cp-proof-sub">Encrypting on your device…</span>
+                    <span className="cp-proof-steps">
+                      {['Encrypt amount', 'Build stealth output', 'Sign locally'].map((s, i) => (
+                        <span key={s} className={`cp-proof-step${i < proofStep || proofP >= 1 ? ' is-done' : i === proofStep ? ' is-now' : ''}`}>
+                          <span className="cp-proof-tick"><Check /></span>{s}
+                        </span>
+                      ))}
+                    </span>
+                    <span className="cp-proof-bar"><span style={{ width: `${Math.round(proofP * 100)}%` }} /></span>
+                  </div>
+                )}
+                {beat === 5 && (
+                  <div className="cp-sent">
+                    <span className="cp-sent-ring">
+                      <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" /><path d="M15 27l7.5 7.5L37 19" /></svg>
+                    </span>
+                    <strong>Sent privately</strong>
+                    <span className="cp-sent-sub">25 OCT · stealth transfer<br />Only the recipient can find it</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="cp-camera" />
             </div>
           </div>
-          <div className="hv-ground" />
+          <div className="cp-ground" />
+        </div>
+
+        {/* synced chip — outside the phone silhouette, never overlapping */}
+        <div className="cp-chip-slot" key={chip.title + beat}>
+          <div className="cp-chip is-active">
+            <span className={`cp-chip-icon cp-chip-icon--${chip.accent}`}><chip.Icon /></span>
+            <span className="cp-chip-text">
+              <span className="cp-chip-title">{chip.title}</span>
+              <span className="cp-chip-sub">{chip.sub}</span>
+            </span>
+          </div>
         </div>
       </div>
 
-      {BEATS.map(({ chip }, i) => (
-        <div key={chip.title} className={`hv-chip-pos hv-chip-pos--${i}`}>
-          <div className="hv-depth" style={{ ['--hv-depth' as string]: 14 + i * 3 }}>
-            <div className={`hv-chip${i === index ? ' is-active' : ''}`}>
-              <span className={`hv-chip-icon hv-chip-icon--${chip.accent}`}>
-                <chip.Icon aria-hidden="true" />
-              </span>
-              <span className="hv-chip-text">
-                <span className="hv-chip-title">{chip.title}</span>
-                <span className="hv-chip-sub">{chip.sub}</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      ))}
-
-      <div className="hv-dots">
-        {BEATS.map((beat, i) => (
-          <span key={beat.chip.title} className={`hv-dot${i === index ? ' is-active' : ''}`} />
+      <div className="cp-dots">
+        {[0, 1, 4, 5].map((b, i) => (
+          <span key={b} className={`cp-dot${(i === 0 && beat === 0) || (i === 1 && beat >= 1 && beat <= 3) || (i === 2 && beat === 4) || (i === 3 && beat === 5) ? ' is-active' : ''}`} />
         ))}
       </div>
     </div>

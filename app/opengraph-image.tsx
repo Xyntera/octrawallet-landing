@@ -43,7 +43,7 @@ export default function OpengraphImage() {
           The PVAC privacy wallet for Octra (OCT) — stealth transfers, live portfolio, and the first mobile Circles viewer.
         </div>
         <div style={{ display: 'flex', gap: 14, marginTop: 48 }}>
-          {['v1.4.0', 'Android', 'Windows', 'macOS', 'Linux'].map((chip) => (
+          {['v1.4.1', 'Android', 'Windows', 'macOS', 'Linux'].map((chip) => (
             <div
               key={chip}
               style={{

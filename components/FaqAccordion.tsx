@@ -19,18 +19,18 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
           className={`faq-item${openIdx === i ? ' open' : ''}`}
           role="listitem"
         >
-          <div
+          <button
+            type="button"
             className="faq-summary"
             onClick={() => setOpenIdx(openIdx === i ? null : i)}
-            role="button"
-            tabIndex={0}
             aria-expanded={openIdx === i}
-            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpenIdx(openIdx === i ? null : i); } }}
+            aria-controls={`faq-panel-${i}`}
+            id={`faq-button-${i}`}
           >
             <span>{q}</span>
             <ChevronDown aria-hidden="true" />
-          </div>
-          {openIdx === i && <p className="faq-body">{a}</p>}
+          </button>
+          <p className="faq-body" id={`faq-panel-${i}`} role="region" aria-labelledby={`faq-button-${i}`} hidden={openIdx !== i}>{a}</p>
         </div>
       ))}
     </div>

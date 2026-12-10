@@ -68,7 +68,7 @@ const schema = {
   '@graph': [
     { '@type': 'WebSite', '@id': 'https://octrawallet.com/#website', url: 'https://octrawallet.com/', name: 'Octra Wallet', publisher: { '@id': 'https://octrawallet.com/#organization' } },
     { '@type': 'Organization', '@id': 'https://octrawallet.com/#organization', name: 'Octra Wallet', url: 'https://octrawallet.com/', sameAs: ['https://github.com/Xyntera/Octra-Wallet'] },
-    { '@type': 'SoftwareApplication', name: 'Octra Wallet', operatingSystem: 'Android 6.0+, Windows 10+, macOS 11+, Linux', applicationCategory: 'FinanceApplication', softwareVersion: '1.4.1', downloadUrl: APK_URL, url: 'https://octrawallet.com/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '5', ratingCount: '1', bestRating: '5' } },
+    { '@type': 'SoftwareApplication', name: 'Octra Wallet', operatingSystem: 'Android 6.0+, Windows 10+, macOS 11+, Linux', applicationCategory: 'FinanceApplication', softwareVersion: '1.4.1', downloadUrl: APK_URL, url: 'https://octrawallet.com/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ],
 };
@@ -128,7 +128,7 @@ function CarouselSection({
           <CarouselNav targetId={carId} label={label} />
         </div>
       </div>
-      <div className="ph-carousel" id={carId}>
+      <div className="ph-carousel" id={carId} tabIndex={0} role="region" aria-label={`${label} carousel`}>
         {slides.map((s) => <SlideCard key={s.title} {...s} />)}
       </div>
     </section>
@@ -265,6 +265,7 @@ export default function HomePage() {
                 </a>
               </div>
               <p className="ph-hero-meta">v1.4.1 · Free · Android &amp; Desktop</p>
+              <p className="ph-hero-alt"><a href="#download">On iPhone or desktop? See all downloads ↓</a></p>
             </div>
 
             <div className="ph-hero-visual">
@@ -332,7 +333,7 @@ export default function HomePage() {
               <CarouselNav targetId="security-carousel" label="Your security" />
             </div>
           </div>
-          <div className="ph-carousel" id="security-carousel">
+          <div className="ph-carousel" id="security-carousel" tabIndex={0} role="region" aria-label="Security carousel">
             {SECURITY_SLIDES.map((s) => <SlideCard key={s.title} {...s} />)}
           </div>
 

@@ -105,16 +105,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${oswald.variable} ${jetBrainsMono.variable}`}>
       <head>
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#03060E" />
       </head>
       <body>
         <Script id="reveal-arm" strategy="beforeInteractive">
           {`document.documentElement.classList.add('js')`}
         </Script>
         <JsonLd schema={siteGraph} />
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Header />
         <RevealObserver />
-        {children}
+        <div id="main-content">{children}</div>
         <Footer />
       </body>
     </html>

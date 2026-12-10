@@ -20,7 +20,7 @@ export default function RevealObserver() {
           }
         });
       },
-      { threshold: 0.05, rootMargin: '0px 0px -16px 0px' }
+      { threshold: 0, rootMargin: '0px 0px -8px 0px' }
     );
 
     const watch = (root: ParentNode) => {
@@ -57,10 +57,11 @@ export default function RevealObserver() {
     // unrevealed shortly after mount (observer edge cases, tall
     // elements, bfcache restores), reveal everything.
     const safety = window.setTimeout(() => {
-      document
-        .querySelectorAll('.reveal:not(.visible)')
-        .forEach((el) => reveal(el));
-    }, 1600);
+      document.querySelectorAll('.reveal:not(.visible)').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight + 240) reveal(el);
+      });
+    }, 1200);
 
     return () => {
       observer.disconnect();

@@ -12,7 +12,7 @@ export default function PrivacyPage() {
       <div className="section-shell">
         <div className="tx-top reveal" style={{ maxWidth: 760, margin: '0 auto', padding: '72px 0 96px' }}>
           <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', marginBottom: '2rem' }}>Privacy Policy</h1>
-          <p style={{ color: 'var(--muted-2)', fontSize: '0.85rem', marginBottom: '2.5rem', fontFamily: 'var(--mono)' }}>Last updated: May 2026</p>
+          <p style={{ color: 'var(--muted-2)', fontSize: '0.85rem', marginBottom: '2.5rem', fontFamily: 'var(--mono)' }}>Last updated: December 2026</p>
 
           <section style={{ marginBottom: '2.5rem' }}>
             <h2 style={{ fontSize: '1.3rem', marginBottom: '1rem' }}>1. No data collection</h2>
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
 
           <section style={{ marginBottom: '2.5rem' }}>
             <h2 style={{ fontSize: '1.3rem', marginBottom: '1rem' }}>2. Network requests</h2>
-            <p>The app communicates directly with the Octra network RPC endpoint (<span className="mono">octra.network</span>) to fetch balances, submit transactions, and retrieve transaction history. No intermediary server is used. The Portfolio tab fetches OCT/USD price data from the CoinGecko public API.</p>
+            <p>The app communicates directly with the Octra network RPC endpoint (<span className="mono">octra.network</span>) to fetch balances, submit transactions, and retrieve transaction history. No intermediary server is used. The Portfolio tab fetches OCT/USD price data from the CoinGecko public API. Bridge features talk directly to public Ethereum RPC endpoints to verify wOCT claims and bridge-back burns. Circles and OctraStudio features connect to the Octra node you select (mainnet or devnet).</p>
           </section>
 
           <section style={{ marginBottom: '2.5rem' }}>
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
 
           <section style={{ marginBottom: '2.5rem' }}>
             <h2 style={{ fontSize: '1.3rem', marginBottom: '1rem' }}>4. This website</h2>
-            <p>This website (<span className="mono">octrawallet.com</span>) is a static informational site hosted on Vercel. Vercel may collect standard web server logs (IP addresses, user agents, referrers) as part of its hosting service. We do not use analytics, tracking pixels, or cookies beyond what Vercel provides.</p>
+            <p>This website (<span className="mono">octrawallet.com</span>) is a static informational site hosted on Vercel. Vercel may collect standard web server logs (IP addresses, user agents, referrers) as part of its hosting service. We do not use analytics, tracking pixels, or cookies beyond what Vercel provides. The bridge page on this site saves the transfers you choose to track in your own browser's local storage only — that list never leaves your device and you can remove entries at any time.</p>
           </section>
 
           <section style={{ marginBottom: '2.5rem' }}>
