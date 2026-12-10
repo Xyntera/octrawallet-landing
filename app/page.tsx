@@ -101,7 +101,7 @@ function SlideCard({ title, desc, variant, img, Icon, badge }: Slide) {
         <div className="ph-card-media">
           <div className="ph-device">
             <div className="ph-device-notch" aria-hidden="true" />
-            <Image src={img.src} alt={img.alt} loading="lazy" width={200} height={422} />
+            <Image src={img.src} alt={img.alt} loading="lazy" width={200} height={422} sizes="200px" />
           </div>
         </div>
       ) : Icon ? (

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Oswald, JetBrains_Mono } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -33,6 +33,16 @@ const jetBrainsMono = JetBrains_Mono({
   variable: '--font-mono',
   display: 'swap',
 });
+
+/* Mobile-first viewport: most customers arrive on a phone.
+   viewport-fit=cover lets the sticky nav and footer use the
+   notch / home-indicator safe areas instead of letterboxing. */
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#03060E',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://octrawallet.com'),

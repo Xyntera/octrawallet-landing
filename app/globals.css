@@ -4936,3 +4936,144 @@ svg.lucide{ stroke-width:2; flex:none; }
   .docs-sidebar-title{ display:none; }
   .docs-sidebar-link{ flex:none; background:rgba(18,42,79,0.55); border:1px solid rgba(168,205,255,0.18); }
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   MOBILE-FIRST PASS (Dec 10) — most customers are on a phone.
+   Fixes from the 320/360/390/412/430 audit, worst first:
+   1. Home forced a 373px layout width (H1 min size made the word
+      "COMPUTATION." wider than a 320/360 phone) — browsers zoomed
+      the whole page out. Hero type now scales with the phone.
+   2. Footer links ran together inline ("OctraStudioBridge Claim")
+      — a late layer had set .footer-col a to inline-flex. Each
+      link is its own 44px row again, real columns with gaps.
+   3. Topbar was position:relative on mobile — the Download CTA
+      scrolled away. Sticky everywhere now (overflow-x:clip keeps
+      sticky alive where overflow-x:hidden kills it).
+   4. Mobile menu shrink-wrapped to a narrow column
+      (justify-self:end) — full-width sheet now.
+   ══════════════════════════════════════════════════════════════════ */
+html, body { overflow-x: clip; }
+body { overscroll-behavior-y: none; }
+.topbar {
+    position: sticky;
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    z-index: 120;
+}
+@media (max-width: 1080px) {
+    .nav-links.open {
+        left: 0; right: 0; width: auto;
+        justify-self: stretch;
+        max-height: calc(100dvh - 110px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+    .nav-links.open a { display: flex; align-items: center; }
+    .nav-links.open a:active { background: rgba(10,132,255,0.30); }
+}
+
+/* footer: real columns, own-row links, socials, safe area */
+.footer { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+.footer-inner { padding: 56px 40px 32px; }
+.footer-brand-block { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 340px; }
+.footer-brand-row { display: flex; align-items: center; gap: 14px; }
+.footer-tagline { margin: 0; font-size: 0.98rem; line-height: 1.6; color: rgba(201,218,244,0.78); }
+.footer-socials { display: flex; gap: 12px; }
+.footer-social {
+    width: 44px; height: 44px; border-radius: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #EAF3FF; background: linear-gradient(180deg, rgba(28,52,92,0.62), rgba(10,24,48,0.58));
+    border: 1px solid rgba(168,205,255,0.22);
+    box-shadow: inset 0 1px 0 rgba(214,232,255,0.14);
+    transition: transform 0.3s var(--ease), border-color 0.3s ease, background-color 0.3s ease;
+}
+.footer-social svg { width: 19px; height: 19px; }
+.footer-social:hover { border-color: rgba(108,182,255,0.55); transform: translateY(-2px); }
+.footer-social:active { transform: scale(0.95); }
+.footer-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3.5rem; }
+.footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.footer-col li { display: block; }
+.footer-col a {
+    display: flex; align-items: center;
+    min-height: 44px; padding: 4px 0;
+    color: rgba(220,234,255,0.86); font-size: 0.98rem; font-weight: 600;
+}
+.footer-col a:active { color: #6CB6FF; }
+.footer-bottom {
+    display: flex; flex-wrap: wrap; gap: 6px 24px;
+    align-items: center; justify-content: space-between;
+    font-size: 0.92rem; color: rgba(201,218,244,0.78);
+}
+.footer-version { font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) {
+    .footer-inner { padding: 40px 24px 28px; }
+    .footer-top { flex-direction: column; gap: 2.4rem; }
+    .footer-brand-block { max-width: none; }
+    .footer-cols { grid-template-columns: 1fr 1fr; gap: 1.8rem 1.5rem; width: 100%; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 380px) {
+    .footer-cols { grid-template-columns: 1fr 1fr; gap: 1.6rem 1rem; }
+    .footer-inner { padding: 36px 20px 26px; }
+}
+
+/* touch: every remaining sub-44px target raised on touch widths */
+@media (max-width: 900px) {
+    .ph-link, .studio-dl-alt, .back-link, .breadcrumb a,
+    .ph-beta-note a, .proof-links a {
+        display: inline-flex; align-items: center;
+        min-height: 44px; padding-top: 6px; padding-bottom: 6px;
+    }
+    .breadcrumb { flex-wrap: wrap; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    .ph-carousel { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+    .docs-sidebar { overscroll-behavior-x: contain; }
+}
+
+/* readability: body copy never below 16px on a phone */
+@media (max-width: 720px) {
+    .prose, .faq-body, .changelog-content { font-size: 1.0625rem; line-height: 1.75; }
+    .page-hero p, .bridge-hero p, .post-header p { font-size: 1.08rem; line-height: 1.65; }
+    .phantom-home p { font-size: max(1rem, 1em); }
+    .ph-card p { font-size: 1.02rem; }
+    .docs-card p, .blog-card p { font-size: 1rem; line-height: 1.65; }
+    .ct-trust-stat strong { white-space: nowrap; }
+}
+
+/* hero: type scales with the phone, CTA above the fold, phone
+   fully legible — no forced 373px layout on 320/360 devices */
+@media (max-width: 720px) {
+    .ph-hero-card { padding: 44px 18px 42px; }
+    .ph-hero h1 { font-size: clamp(2.3rem, 11.6vw, 4rem); margin: 16px 0 28px; overflow-wrap: break-word; }
+    .ph-eyebrow { font-size: 1rem; }
+    .ph-cta { min-height: 60px; padding: 16px 30px; max-width: 100%; }
+    .ph-hero-visual { margin-top: 34px; }
+    .cp-phone { width: min(302px, 88vw); }
+    .cp-chip { max-width: calc(100vw - 48px); white-space: normal; text-align: left; }
+}
+@media (max-width: 380px) {
+    .ph-hero-card { padding: 38px 14px 38px; }
+    .ph-cta { padding: 15px 24px; font-size: 1rem; }
+    .cp-card-amount { font-size: 21px; }
+    .topbar > .nav-cta { padding: 8px 12px; font-size: 0.84rem; }
+}
+/* landscape phones: hero must not swallow the whole screen */
+@media (max-height: 500px) and (orientation: landscape) {
+    .ph-hero-card { padding-top: 32px; }
+    .ph-hero h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); margin: 12px 0 20px; }
+    .topbar { top: 6px; }
+}
+
+/* mobile pass round 2: menu specificity + carousel head fit */
+@media (max-width: 1080px) {
+    body:has(main.phantom-home) .nav-links.open,
+    .nav-links.open {
+        left: 0; right: 0; width: auto; justify-self: stretch;
+    }
+}
+@media (max-width: 720px) {
+    .ph-section-head { flex-wrap: wrap; gap: 14px; }
+    .ph-nav button { width: 44px; height: 44px; }
+    .ph-link { display: inline-flex; align-items: center; min-height: 44px; }
+}
+.ph-link { display: inline-flex; align-items: center; min-height: 44px; }
+.phantom-home .ph-link { min-height: 44px !important; padding: 6px 2px; }

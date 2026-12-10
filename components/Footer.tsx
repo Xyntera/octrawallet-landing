@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { Github } from 'lucide-react';
 
-/* Footer — rebuilt on the immersive system: a textured deep-blue
-   band with grain, grouped link columns (the site's existing links,
-   regrouped only), a giant soft wordmark, and the existing brand
-   line in the bottom row. */
+/* Footer — premium dark card on every page: brand + short line,
+   social icon buttons (X + GitHub, the two real accounts),
+   organised link columns, giant soft wordmark, and the credit
+   line. Every link is its own row with a 44px+ tap height. */
 
 const COLUMNS: {
   title: string;
@@ -14,7 +15,7 @@ const COLUMNS: {
     title: 'Product',
     links: [
       { label: 'OctraStudio', href: '/studio' },
-      { label: 'Bridge Claim', href: '/bridge' },
+      { label: 'Bridge', href: '/bridge' },
       { label: 'Changelog', href: '/changelog' },
       {
         label: 'Releases',
@@ -33,8 +34,9 @@ const COLUMNS: {
     ],
   },
   {
-    title: 'Ecosystem',
+    title: 'Community',
     links: [
+      { label: 'X (Twitter)', href: 'https://x.com/octrawallet', external: true },
       {
         label: 'GitHub',
         href: 'https://github.com/Xyntera/Octra-Wallet',
@@ -45,6 +47,14 @@ const COLUMNS: {
   },
 ];
 
+function XIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="footer" role="contentinfo">
@@ -52,37 +62,60 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-top">
           <div className="footer-brand-block">
-            <Image
-              src="/assets/owl-logo.png"
-              alt="Octra Wallet"
-              className="footer-owl"
-              width={46}
-              height={46}
-              loading="lazy"
-            />
-            <strong>Octra Wallet</strong>
+            <div className="footer-brand-row">
+              <Image
+                src="/assets/owl-logo.png"
+                alt="Octra Wallet"
+                className="footer-owl"
+                width={46}
+                height={46}
+                loading="lazy"
+              />
+              <strong>Octra Wallet</strong>
+            </div>
+            <p className="footer-tagline">
+              The free, open-source PVAC privacy wallet for Octra (OCT) —
+              Android &amp; desktop, keys and amounts on your device.
+            </p>
+            <div className="footer-socials">
+              <a
+                className="footer-social"
+                href="https://x.com/octrawallet"
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="Octra Wallet on X"
+              >
+                <XIcon />
+              </a>
+              <a
+                className="footer-social"
+                href="https://github.com/Xyntera/Octra-Wallet"
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="Octra Wallet on GitHub"
+              >
+                <Github aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <nav className="footer-cols" aria-label="Footer navigation">
             {COLUMNS.map((col) => (
               <div className="footer-col" key={col.title}>
                 <h4>{col.title}</h4>
-                {col.links.map((l) =>
-                  l.external ? (
-                    <a
-                      key={l.label}
-                      href={l.href}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      {l.label}
-                    </a>
-                  ) : (
-                    <Link key={l.label} href={l.href}>
-                      {l.label}
-                    </Link>
-                  ),
-                )}
+                <ul>
+                  {col.links.map((l) => (
+                    <li key={l.label}>
+                      {l.external ? (
+                        <a href={l.href} target="_blank" rel="noreferrer noopener">
+                          {l.label}
+                        </a>
+                      ) : (
+                        <Link href={l.href}>{l.label}</Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </nav>
@@ -93,7 +126,8 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>octrawallet.com · By Glaqz</span>
+          <span>© 2026 Octra Wallet · By Glaqz</span>
+          <span className="footer-version">v1.4.1 · Android &amp; Desktop · octrawallet.com</span>
         </div>
       </div>
     </footer>
