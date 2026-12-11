@@ -33,6 +33,7 @@ export default function DocsIndexPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {sectionPages.map(p => (
               <Link
+                className="docs-index-link"
                 key={p.slugPath.join('/')}
                 href={`/docs/${p.slugPath.join('/')}`}
                 style={{

@@ -6189,3 +6189,120 @@ input:focus,select:focus,textarea:focus{ border-color:var(--accent) !important; 
   border:1px solid rgba(95,178,232,.35) !important; border-radius:12px !important;
   overflow-x:auto !important; max-width:100% !important; }
 .prose pre code,.markdown-content pre code,.docs-content pre code{ color:inherit !important; background:none !important; }
+
+/* ══════════════════════════════════════════════════════════════════
+   COLOUR DEFECT FIX (2026-12-11) — root cause: the surf-field
+   layers set global field foregrounds (h1–h4 #fff, p/li ice,
+   main a #fff) while later layers flipped many surfaces to
+   white/tint without flipping their foregrounds, and only an
+   enumerated subset of light-card text was re-asserted. Anything
+   not enumerated (proof pills, warning, bridge-send, changelog
+   headings, docs links, studio download, beta eyebrow, phone
+   chip) rendered white/ice on white. Fix is a foreground
+   CONTRACT: every light surface forces ink headings, secondary
+   body, accent links; field/dark surfaces keep white/ice.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* 1 ── Light-surface foreground contract (system level) */
+:is(.ph-card,.value-item,.step-card,.pipeline-step,.pc-card,.pc-panel,
+  .blog-card,.feature-card,.metric-card,.direction-card,.bridge-panel,
+  .bridge-send,.faq-item,.ct-trust-strip,.ph-beta-card,.docs-sidebar,
+  .changelog-item,.empty-state,.studio-dl-card,.template-chip,.claim-card,
+  .download-inner,.pm-download,.ct-ticker-item,.cp-chip,.hv-chip)
+  :is(h1,h2,h3,h4,strong){ color:var(--ink) !important; }
+:is(.ph-card,.value-item,.step-card,.pipeline-step,.pc-card,.pc-panel,
+  .blog-card,.feature-card,.metric-card,.direction-card,.bridge-panel,
+  .bridge-send,.faq-item,.ct-trust-strip,.ph-beta-card,.docs-sidebar,
+  .changelog-item,.empty-state,.studio-dl-card,.template-chip,.claim-card,
+  .download-inner,.pm-download)
+  :is(p,li){ color:var(--secondary) !important; }
+:is(.ph-card,.value-item,.step-card,.pipeline-step,.pc-card,.pc-panel,
+  .blog-card,.feature-card,.metric-card,.direction-card,.bridge-panel,
+  .bridge-send,.faq-item,.ph-beta-card,.docs-sidebar,.changelog-item,
+  .empty-state,.studio-dl-card,.template-chip,.claim-card,.download-inner)
+  a:not(.button):not(.ph-cta):not(.pm-download-row){ color:var(--accent) !important; }
+:is(.blog-card,.feature-card,.bridge-panel,.bridge-send,.faq-item,
+  .ph-beta-card,.changelog-item,.download-inner)
+  a:not(.button):not(.ph-cta):hover{ color:var(--ink) !important; }
+:is(.ph-beta-card,.download-inner,.bridge-panel,.bridge-send,.feature-card,
+  .metric-card,.direction-card,.claim-card,.studio-dl-card) .eyebrow{
+  color:var(--accent) !important; background:none !important; border:none !important; }
+/* nested dark/accent elements inside light surfaces keep their colours */
+.ph-card-badge,.pm-download-version{ color:#fff !important; }
+.pc-panel-status{ color:var(--green-deep) !important; }
+.pc-flow-box strong{ color:var(--ink) !important; }
+.pc-flow-box span{ color:var(--secondary) !important; }
+.docs-sidebar-link{ color:var(--secondary) !important; }
+.docs-sidebar-link.active{ background:var(--ice) !important; color:var(--ink) !important; }
+.faq-item.open .faq-summary{ color:var(--accent) !important; }
+.changelog-item pre,.changelog-item pre code{ color:var(--ice) !important; }
+.changelog-item blockquote p{ color:var(--secondary) !important; }
+
+/* 2 ── Surfaces that were white with field-coloured text */
+.bridge-send,.download-inner{ background:#fff !important; border:1px solid var(--border2) !important;
+  border-radius:8px !important; box-shadow:0 18px 40px -12px rgba(4,30,58,.28) !important; color:var(--ink) !important; }
+.bridge-send .button-ghost,.download-inner .button-ghost{
+  background:#fff !important; color:var(--ink) !important; border:1px solid #C8CEDA !important; }
+.bridge-send .button-ghost:hover,.download-inner .button-ghost:hover{
+  background:var(--ink) !important; color:#fff !important; }
+.download-note{ color:var(--ice) !important; }
+
+/* 3 ── Proof pills + warning inside the dark security room */
+.mm-home .proof-links a{ background:transparent !important; color:#fff !important;
+  border:1px solid rgba(220,239,251,.55) !important; text-decoration:none !important; }
+.mm-home .proof-links a:hover,.mm-home .proof-links a:focus-visible{
+  background:#fff !important; color:var(--ink) !important; }
+.mm-home .ph-warning{ background:rgba(255,255,255,.10) !important;
+  border:1px solid rgba(255,217,122,.45) !important; }
+.mm-home .ph-warning h3{ color:#FFD97A !important; }
+.mm-home .ph-warning p{ color:#FFF3D6 !important; }
+.mm-home .ph-warning .warning-icon-wrap{ color:#FFD97A !important; }
+
+/* 4 ── Field links / eyebrows that were accent-on-surf */
+.faq-section .ph-link,.ph-link{ color:#fff !important; text-decoration:underline !important;
+  text-underline-offset:3px; }
+.faq-section .ph-link:hover,.ph-link:hover{ color:var(--ice) !important; }
+.privacy-content a,.tx-top a{ color:#fff !important; text-decoration:underline; text-underline-offset:3px; }
+.privacy-content a:hover,.tx-top a:hover{ color:var(--ice) !important; }
+.tx-top>p:first-of-type{ color:var(--ice) !important; }
+
+/* 5 ── Code phone: chip on white, sheet field, send button */
+.cp-chip-title{ color:var(--ink) !important; }
+.cp-chip-sub{ color:var(--muted2) !important; }
+.cp-chip-icon--blue{ color:var(--accent) !important; background:var(--tint-blue) !important;
+  border:1px solid var(--border2) !important; }
+.cp-chip-icon--green{ color:var(--green-deep) !important; background:var(--tint-green) !important;
+  border:1px solid var(--border2) !important; }
+.cp-field{ background:rgba(255,255,255,.07) !important; }
+.cp-field-value{ color:#fff !important; }
+.cp-field-ph{ color:rgba(235,240,255,.72) !important; }
+.cp-send-btn{ background:linear-gradient(180deg,#0071E3,#0057C2) !important; color:#fff !important; }
+
+/* 6 ── Decorative numerals / wordmark: subtle but ≥3:1 on white */
+.step-num-big{ color:#6E97BE !important; }
+html body .footer-wordmark{ color:#7A90AC !important; }
+
+/* 7 ── Sticky header: fully opaque, no ghosting while scrolling */
+html body .topbar{ background:#fff !important; backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important; }
+html body .topbar.scrolled{ background:#fff !important;
+  box-shadow:0 16px 36px -12px rgba(4,30,58,.35) !important; }
+
+/* 8 ── Orphan cards / dead space */
+@media (min-width:900px){
+  .mm-card-grid .ph-card:last-child:nth-child(odd){ grid-column:1 / -1; }
+  .mm-card-grid .ph-card:last-child:nth-child(odd) .ph-card-media,
+  .mm-card-grid .ph-card:last-child:nth-child(odd) .ph-card-visual{ padding-top:8px; }
+  .mm-card-grid .ph-card:last-child:nth-child(odd) p{ max-width:72ch; }
+}
+.pc-flow{ width:100% !important; }
+.pc-flow-item:last-child{ flex:1 1 0; }
+
+/* colour fix round 2: docs index links + studio download note */
+.docs-index-link{ background:#fff !important; border:1px solid var(--border2) !important;
+  color:var(--ink) !important; text-decoration:none !important; }
+.docs-index-link strong{ color:var(--ink) !important; }
+.docs-index-link span{ color:var(--muted2) !important; }
+.docs-index-link:hover{ background:var(--tint-blue) !important; }
+.download-section .download-note{ color:var(--muted2) !important; }
+.pc-flow{ max-width:none !important; margin-left:0 !important; margin-right:0 !important; }
