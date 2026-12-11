@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   Hammer, Code, Layers, FolderOpen, Wrench, Globe, ShieldCheck,
-  Download, Github, CheckCircle2, FileCode, Lock, ArrowRight,
+  Download, Github, Lock, ArrowRight,
   Terminal, Boxes, KeyRound,
 } from 'lucide-react';
 import JsonLd from '@/components/JsonLd';
 import FaqAccordion from '@/components/FaqAccordion';
+import StudioVisual from '@/components/StudioVisual';
 
 export const metadata: Metadata = {
   title: 'OctraStudio — Developer Studio for the Octra Network',
@@ -135,7 +136,7 @@ export default function StudioPage() {
           </p>
           <div className="hero-actions">
             <a className="button button-primary button-xl" href={DOWNLOADS[0].primary.url} target="_blank" rel="noreferrer noopener">
-              <Download aria-hidden="true" /> Download for Windows
+              <Download aria-hidden="true" /> <span className="cta-label-desktop">Download for Windows</span><span className="cta-label-mobile">Download OctraStudio</span>
             </a>
             <a className="button button-ghost button-xl" href="#download">
               All platforms
@@ -146,45 +147,13 @@ export default function StudioPage() {
           </p>
         </div>
 
-        {/* CSS IDE mock — the product, drawn in markup */}
-        <div className="ide-mock reveal" aria-hidden="true">
-          <div className="ide-titlebar">
-            <span className="ide-dot" /><span className="ide-dot" /><span className="ide-dot" />
-            <span className="ide-title">OctraStudio — token project</span>
-            <span className="ide-net">devnet</span>
-          </div>
-          <div className="ide-body">
-            <div className="ide-side">
-              <div className="ide-file active"><FileCode className="icon-sm" /> main.aml</div>
-              <div className="ide-file"><FileCode className="icon-sm" /> interfaces/IOCS01.aml</div>
-              <div className="ide-side-label">Templates</div>
-              <div className="ide-file dim">vault · escrow · multisig</div>
-              <div className="ide-file dim">amm · empty</div>
-            </div>
-            <pre className="ide-code"><code>
-              <span className="tok-kw">Program</span> <span className="tok-type">Token</span> {'{'}{'\n'}
-              {'  '}<span className="tok-kw">state</span> {'{'} total_supply: <span className="tok-type">u64</span>,{'\n'}
-              {'          '}balances: <span className="tok-type">map</span>&lt;<span className="tok-type">address</span>, <span className="tok-type">u64</span>&gt; {'}'}{'\n'}
-              {'  '}<span className="tok-kw">constructor</span>(supply: <span className="tok-type">u64</span>) {'{'}{'\n'}
-              {'    '}self.total_supply = supply{'\n'}
-              {'    '}self.balances[caller] = supply{'\n'}
-              {'  }'}{'\n'}
-              {'  '}<span className="tok-kw">pub fn</span> <span className="tok-fn">transfer</span>(to: <span className="tok-type">address</span>, amt: <span className="tok-type">u64</span>) {'{'}{'\n'}
-              {'    '}<span className="tok-cm">// balances move; nothing leaves the device unsigned</span>{'\n'}
-              {'  }'}{'\n'}
-              {'}'}
-            </code></pre>
-          </div>
-          <div className="ide-status">
-            <span className="ide-ok"><CheckCircle2 className="icon-sm" /> Compiled on node · 3,912 bytes · deploy payload ready</span>
-            <span className="ide-deploy">Deploy — 0.204 OCT</span>
-          </div>
-        </div>
+        {/* Animated code-built IDE — write → compile → deploy → live */}
+        <StudioVisual />
       </section>
 
       {/* ── Metrics ── */}
       <section className="section-shell" style={{ paddingBottom: 72 }}>
-        <div className="metrics reveal">
+        <div className="metrics reveal mg-stagger">
           <div className="metric-card">
             <Code className="metric-icon" aria-hidden="true" />
             <strong>Node-compiled AML</strong>
@@ -215,7 +184,7 @@ export default function StudioPage() {
           <h2>One studio, the whole workflow.</h2>
           <p>From the first line of AML to a published circle — without leaving the app, and without your keys ever leaving the device.</p>
         </div>
-        <div className="feature-grid reveal">
+        <div className="feature-grid reveal mg-stagger">
           <div className="feature-card">
             <div className="feature-icon-wrap blue"><Code aria-hidden="true" /></div>
             <h3>Programs IDE</h3>
@@ -255,7 +224,7 @@ export default function StudioPage() {
           <span className="eyebrow">How it works</span>
           <h2>Write. Compile on the node. Deploy.</h2>
         </div>
-        <div className="feature-grid reveal">
+        <div className="feature-grid reveal mg-stagger">
           <div className="feature-card">
             <div className="step-num-big" aria-hidden="true">1</div>
             <h3>Start from a template</h3>
@@ -272,7 +241,7 @@ export default function StudioPage() {
             <p>One signed transaction deploys the program. Circles publish the same way — and open immediately in the built-in circle browser, sealed ones decrypted locally.</p>
           </div>
         </div>
-        <div className="studio-templates reveal">
+        <div className="studio-templates reveal mg-stagger">
           {TEMPLATES.map((t) => (
             <div key={t.name} className="template-chip">
               <span className="mono">{t.name}</span>
@@ -295,7 +264,7 @@ export default function StudioPage() {
               </a>
             </p>
           </div>
-          <div className="studio-dl-grid">
+          <div className="studio-dl-grid mg-stagger">
             {DOWNLOADS.map((d) => (
               <div key={d.platform} className="studio-dl-card">
                 <strong>{d.platform}</strong>

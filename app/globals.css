@@ -6306,3 +6306,231 @@ html body .topbar.scrolled{ background:#fff !important;
 .docs-index-link:hover{ background:var(--tint-blue) !important; }
 .download-section .download-note{ color:var(--muted2) !important; }
 .pc-flow{ max-width:none !important; margin-left:0 !important; margin-right:0 !important; }
+
+/* ══════════════════════════════════════════════════════════════════
+   MOTION GRAPHICS UPGRADE (2026-12-11)
+   Customer friction test first (see CUSTOMER_TESTING_REPORT.md):
+   whole-section fade-from-invisible hurt fast scrollers, studio
+   IDE was a static picture, cards looked tappable but gave no
+   feedback, PC flow/trust numerals were static. This layer adds
+   choreographed motion in MetaMask curves — transform/opacity
+   only, pauses off-screen where JS-driven, reduced-motion safe.
+   Colour contract (145a9630) untouched: no text/background
+   colour changes except studio headline gradient-text → solid
+   ice (gradient text was a standing defect).
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --mg-spring:cubic-bezier(0.4,1.35,0.5,0.97);
+  --mg-reveal:cubic-bezier(0.39,0.575,0.565,1);
+  --mg-fade:cubic-bezier(0.215,0.61,0.355,1);
+  --mg-out:cubic-bezier(0.22,1,0.36,1);
+}
+
+/* 1 ── Reveal: shorter travel, earlier trigger (observer rootMargin
+        +14%), never a long invisible stretch on fast scroll */
+.phantom-home .reveal.visible,.reveal.visible{
+  animation:mg-reveal .8s var(--mg-reveal) backwards;
+}
+@keyframes mg-reveal{
+  from{opacity:0;transform:translateY(26px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* 2 ── Stagger: children rise in sequence inside revealed grids */
+.reveal.visible .mg-stagger>*,
+.mg-stagger.reveal.visible>*{
+  animation:mg-rise .7s var(--mg-out) backwards;
+}
+.reveal.visible .mg-stagger>*:nth-child(2),.mg-stagger.reveal.visible>*:nth-child(2){animation-delay:.07s}
+.reveal.visible .mg-stagger>*:nth-child(3),.mg-stagger.reveal.visible>*:nth-child(3){animation-delay:.14s}
+.reveal.visible .mg-stagger>*:nth-child(4),.mg-stagger.reveal.visible>*:nth-child(4){animation-delay:.21s}
+.reveal.visible .mg-stagger>*:nth-child(5),.mg-stagger.reveal.visible>*:nth-child(5){animation-delay:.28s}
+.reveal.visible .mg-stagger>*:nth-child(6),.mg-stagger.reveal.visible>*:nth-child(6){animation-delay:.35s}
+@keyframes mg-rise{
+  from{opacity:0;transform:translateY(22px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* 3 ── Cards: sheen sweep + lift on hover, press feedback on tap.
+        Inert cards now answer the finger; links keep their states. */
+.ph-card,.feature-card,.metric-card,.template-chip,.blog-card,.step-card,.pc-card{
+  position:relative;overflow:hidden;
+  transition:transform .35s var(--mg-out),box-shadow .35s var(--mg-out),border-color .35s var(--mg-out);
+}
+.ph-card::after,.feature-card::after,.metric-card::after,.template-chip::after,
+.blog-card::after,.step-card::after,.pc-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.34) 50%,transparent 58%);
+  transform:translateX(-130%);
+}
+@media (hover:hover){
+  .ph-card:hover,.feature-card:hover,.metric-card:hover,.template-chip:hover,
+  .step-card:hover,.pc-card:hover{transform:translateY(-4px)}
+  .ph-card:hover::after,.feature-card:hover::after,.metric-card:hover::after,
+  .template-chip:hover::after,.blog-card:hover::after,.step-card:hover::after,
+  .pc-card:hover::after{transition:transform .8s var(--mg-out);transform:translateX(130%)}
+  .ph-card:hover .ph-big-icon{transform:translateY(-3px) scale(1.04)}
+  .ph-card:hover .ph-device{transform:translateY(-4px)}
+}
+.ph-big-icon,.ph-device{transition:transform .45s var(--mg-spring)}
+.ph-card:active,.feature-card:active,.metric-card:active,.template-chip:active,
+.step-card:active,.pc-card:active{transform:scale(.99)}
+
+/* 4 ── Buttons & download rows: press physics + icon travel */
+.button,.ph-cta,.nav-cta,.pm-download-row,.studio-dl-card .button{
+  transition:transform .275s var(--mg-spring),background-color .275s var(--mg-fade),
+    color .275s var(--mg-fade),border-color .275s var(--mg-fade),box-shadow .275s var(--mg-fade);
+}
+.button:active,.ph-cta:active,.nav-cta:active{transform:scale(.965)}
+.button svg,.ph-cta svg,.pm-download-row>svg:last-child{
+  transition:transform .275s var(--mg-spring)}
+@media (hover:hover){
+  .button:hover svg,.ph-cta:hover svg{transform:translateY(1.5px)}
+  .pm-download-row:hover{transform:translateY(-2px)}
+  .pm-download-row:hover>svg:last-child{transform:translateY(2px)}
+}
+.pm-download-row:active{transform:scale(.99)}
+
+/* 5 ── Hero: meta/alt/chip entrance + glow synced to film beats */
+.ph-hero-meta{animation:mg-rise .8s var(--mg-out) .85s backwards}
+.ph-hero-alt{animation:mg-rise .8s var(--mg-out) 1s backwards}
+.cp .hv-glow{transition:opacity .8s var(--mg-fade),filter .8s var(--mg-fade)}
+.cp.beat-4 .hv-glow{opacity:1;filter:hue-rotate(-12deg) brightness(1.18)}
+.cp.beat-5 .hv-glow{opacity:.95;filter:hue-rotate(38deg) brightness(1.1)}
+.cp-dot{transition:transform .35s var(--mg-spring),opacity .35s var(--mg-fade)}
+.cp-dot.is-active{transform:scale(1.35)}
+
+/* 6 ── Ticker: true edge fade via mask (no colour seam on the
+        gradient field), GPU track */
+.ct-ticker{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
+.ct-ticker::before,.ct-ticker::after{display:none !important}
+.ct-ticker-track{will-change:transform}
+
+/* 7 ── Privacy Computations: steps light in sequence on view,
+        checks pop, arrows carry a travelling pulse */
+.ph-room.visible .pc-flow-item .pc-flow-box{
+  animation:mg-pc-light .7s var(--mg-out) backwards;
+}
+.ph-room.visible .pc-flow-item:nth-child(2) .pc-flow-box{animation-delay:.45s}
+.ph-room.visible .pc-flow-item:nth-child(3) .pc-flow-box{animation-delay:.9s}
+.ph-room.visible .pc-flow-item:nth-child(4) .pc-flow-box{animation-delay:1.35s}
+@keyframes mg-pc-light{
+  0%{opacity:.35;transform:translateY(10px) scale(.97);
+     box-shadow:0 0 0 0 rgba(95,178,232,0)}
+  55%{opacity:1;transform:translateY(-2px) scale(1.015);
+     box-shadow:0 14px 34px -10px rgba(0,87,194,.45),0 0 0 2px rgba(95,178,232,.55)}
+  100%{opacity:1;transform:translateY(0) scale(1);
+     box-shadow:0 10px 26px -12px rgba(4,30,58,.28),0 0 0 0 rgba(95,178,232,0)}
+}
+.ph-room.visible .pc-flow-check{animation:mg-pop .5s var(--mg-spring) backwards}
+.ph-room.visible .pc-flow-item:nth-child(1) .pc-flow-check{animation-delay:.35s}
+.ph-room.visible .pc-flow-item:nth-child(2) .pc-flow-check{animation-delay:.8s}
+.ph-room.visible .pc-flow-item:nth-child(3) .pc-flow-check{animation-delay:1.25s}
+.ph-room.visible .pc-flow-item:nth-child(4) .pc-flow-check{animation-delay:1.7s}
+@keyframes mg-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.pc-panel-status i{animation:mg-pulse-dot 2.2s var(--mg-fade) infinite}
+@keyframes mg-pulse-dot{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.45;transform:scale(.78)}
+}
+
+/* 8 ── Trust numerals: count-up component, tabular, pop on land */
+.ct-trust-stat strong{font-variant-numeric:tabular-nums}
+.reveal.visible .ct-trust-stat strong{animation:mg-pop .6s var(--mg-spring) backwards}
+.reveal.visible .ct-trust-stat:nth-child(2) strong{animation-delay:.12s}
+.reveal.visible .ct-trust-stat:nth-child(3) strong{animation-delay:.24s}
+.reveal.visible .ct-trust-stat:nth-child(4) strong{animation-delay:.36s}
+.reveal.visible .ct-trust-stat:nth-child(5) strong{animation-delay:.48s}
+
+/* 9 ── Studio: solid headline (no gradient text), entrance stagger,
+        platform-honest CTA label on phones */
+.studio-grad{background:none !important;-webkit-background-clip:initial;
+  background-clip:initial;color:var(--ice) !important}
+.studio-hero-copy>*{animation:mg-rise .8s var(--mg-out) backwards}
+.studio-hero-copy>*:nth-child(2){animation-delay:.08s}
+.studio-hero-copy>*:nth-child(3){animation-delay:.16s}
+.studio-hero-copy>*:nth-child(4){animation-delay:.24s}
+.studio-hero-copy>*:nth-child(5){animation-delay:.32s}
+.cta-label-mobile{display:none}
+@media (max-width:720px){
+  .cta-label-desktop{display:none}
+  .cta-label-mobile{display:inline}
+}
+
+/* 10 ── Animated IDE (StudioVisual): typing, compile, deploy, live */
+.mg-ide{position:relative;margin-top:54px}
+.ide-editor{position:relative;min-width:0;display:flex;flex-direction:column}
+.ide-line{display:block;animation:mg-line-in .32s var(--mg-out) backwards}
+@keyframes mg-line-in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.ide-lineno{display:inline-block;width:2ch;margin-right:14px;text-align:right;
+  color:#5A7CA6;user-select:none}
+.ide-caret{display:inline-block;width:8px;height:1.05em;margin-left:3px;
+  vertical-align:text-bottom;background:#7ED3A8;animation:cp-blink 1s steps(1) infinite}
+.ide-step{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;
+  font-size:.8rem;font-family:var(--mono);color:#8FA8C8;
+  transition:color .35s var(--mg-fade),background-color .35s var(--mg-fade)}
+.ide-step-dot{width:8px;height:8px;border-radius:50%;background:#33507A;flex:none;
+  transition:background-color .35s var(--mg-fade),transform .35s var(--mg-spring)}
+.ide-step.is-now{color:#fff;background:rgba(95,178,232,.16)}
+.ide-step.is-now .ide-step-dot{background:#5FB2E8;transform:scale(1.35);
+  animation:mg-pulse-dot 1.4s var(--mg-fade) infinite}
+.ide-step.is-done{color:#7ED3A8}
+.ide-step.is-done .ide-step-dot{background:#0E7A52}
+.ide-console{margin:0 20px 18px;padding:12px 14px;border-radius:10px;
+  background:rgba(4,30,58,.72);border:1px solid rgba(95,178,232,.35);
+  display:flex;flex-direction:column;gap:8px;
+  animation:mg-rise .5s var(--mg-out) backwards}
+.ide-console-head{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;color:#8FA8C8}
+.ide-console-bar{display:block;height:6px;border-radius:99px;overflow:hidden;
+  background:rgba(95,178,232,.18)}
+.ide-console-bar>span{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#1783C4,#7ED3A8);transform-origin:left}
+.ide-console-line{font-family:var(--mono);font-size:.78rem;color:#DCEFFB}
+.ide-live-chip{position:absolute;right:16px;bottom:64px;display:inline-flex;
+  align-items:center;gap:7px;padding:9px 14px;border-radius:999px;
+  background:#0A5C3F;color:#fff;font-size:.8rem;font-weight:700;
+  box-shadow:0 16px 36px -10px rgba(4,30,58,.5);
+  animation:mg-pop .55s var(--mg-spring) backwards}
+.ide-spin{animation:cp-spin .9s linear infinite}
+.ide-deploy{transition:transform .275s var(--mg-spring),background-color .275s var(--mg-fade)}
+.ide-deploy.is-pressed{transform:scale(.94)}
+.ide-deploy.is-done{background:#0A5C3F !important}
+.ide-progress{height:3px;background:rgba(95,178,232,.16)}
+.ide-progress>span{display:block;height:100%;transform-origin:left;
+  background:linear-gradient(90deg,#1783C4,#7ED3A8)}
+.mg-ide:not(.is-inview) .ide-spin,
+.mg-ide:not(.is-inview) .ide-caret,
+.mg-ide:not(.is-inview) .ide-step.is-now .ide-step-dot{animation-play-state:paused}
+@media (max-width:720px){
+  .ide-live-chip{right:10px;bottom:58px;font-size:.72rem;padding:7px 11px}
+  .ide-console{margin:0 12px 14px}
+  .ide-lineno{margin-right:8px}
+}
+
+/* 11 ── Tap targets found in friction test: brand + breadcrumbs +
+        beta inline links ≥44px in both dimensions */
+.brand{min-width:44px;min-height:44px}
+.breadcrumb a,.back-link{display:inline-flex;align-items:center;
+  min-height:44px;min-width:44px;padding-inline:8px;justify-content:center}
+.ph-beta-note .ph-link{display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;padding-inline:8px !important}
+
+/* 12 ── Reduced motion: everything above rests at final state */
+@media (prefers-reduced-motion:reduce){
+  .reveal.visible .mg-stagger>*,.mg-stagger.reveal.visible>*,
+  .ph-room.visible .pc-flow-item .pc-flow-box,
+  .ph-room.visible .pc-flow-check,
+  .reveal.visible .ct-trust-stat strong,
+  .studio-hero-copy>*,.ph-hero-meta,.ph-hero-alt,
+  .ide-line,.ide-console,.ide-live-chip{animation:none !important}
+  .pc-panel-status i,.ide-spin,.ide-caret,
+  .ide-step.is-now .ide-step-dot{animation:none !important}
+  .ph-card::after,.feature-card::after,.metric-card::after,
+  .template-chip::after,.blog-card::after,.step-card::after,
+  .pc-card::after{display:none}
+  .cp.beat-4 .hv-glow,.cp.beat-5 .hv-glow{filter:none}
+}

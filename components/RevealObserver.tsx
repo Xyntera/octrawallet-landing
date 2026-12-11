@@ -20,7 +20,7 @@ export default function RevealObserver() {
           }
         });
       },
-      { threshold: 0, rootMargin: '0px 0px -8px 0px' }
+      { threshold: 0, rootMargin: '0px 0px 14% 0px' }
     );
 
     const watch = (root: ParentNode) => {

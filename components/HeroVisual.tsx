@@ -119,7 +119,7 @@ export default function HeroVisual() {
   ];
 
   return (
-    <div className={`hero-visual cp${inView ? ' is-inview' : ''}`} ref={rootRef} aria-hidden="true">
+    <div className={`hero-visual cp beat-${beat}${inView ? ' is-inview' : ''}`} ref={rootRef} aria-hidden="true">
       <div className="hv-glow" />
       <div className="cp-stage">
         <div className="cp-float">
