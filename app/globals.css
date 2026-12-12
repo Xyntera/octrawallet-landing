@@ -7441,3 +7441,30 @@ html body #main-content .ct-ticker-item{
     background:#fff !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
   html body .topbar.topbar::before{ display:none !important; }
 }
+
+/* ===== V8 INBUILT MOTION GRAPHICS (native components, no SVG images) ===== */
+.sig-motion svg{width:100%;height:100%;display:block}
+.sig-motion.is-offscreen svg *{animation-play-state:paused !important}
+@keyframes sigFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes sigFloatB{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+@keyframes sigFlow{to{stroke-dashoffset:-72}}
+@keyframes sigPulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes sigDraw{0%{stroke-dasharray:0 700}55%{stroke-dasharray:700 0}100%{stroke-dasharray:700 0}}
+@keyframes sigSpin{to{transform:rotate(360deg)}}
+@keyframes sigTravel{0%,100%{transform:translate(-150px,52px)}50%{transform:translate(150px,52px)}}
+@keyframes sigRow{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes sigOrbit{0%,100%{opacity:.9}50%{opacity:.4}}
+.sig-float{animation:sigFloat 5.6s cubic-bezier(.37,0,.63,1) infinite}
+.sig-float-b{animation:sigFloatB 6.4s cubic-bezier(.37,0,.63,1) infinite}
+.sig-flow{animation:sigFlow 2.6s linear infinite}
+.sig-pulse{animation:sigPulse 2.4s ease-in-out infinite}
+.sig-draw{animation:sigDraw 6s cubic-bezier(.37,0,.63,1) infinite}
+.sig-spin-slow{animation:sigSpin 26s linear infinite;transform-origin:center;transform-box:fill-box}
+.sig-travel{animation:sigTravel 5s cubic-bezier(.37,0,.63,1) infinite}
+.sig-row{animation:sigRow 4.4s ease-in-out infinite}
+.sig-orbit{animation:sigOrbit 7s ease-in-out infinite}
+.sig-orbit--b{animation-delay:1.4s}
+.sig-brand-ring{animation:sigPulse 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  .sig-motion svg *{animation:none !important}
+}
