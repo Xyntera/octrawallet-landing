@@ -41,7 +41,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#041E3A',
+  themeColor: '#ffffff',
 };
 
 export const metadata: Metadata = {
@@ -115,7 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${oswald.variable} ${jetBrainsMono.variable}`}>
       <head>
-        <meta name="theme-color" content="#041E3A" />
+        <meta name="theme-color" content="#ffffff" />
       </head>
       <body>
         <Script id="reveal-arm" strategy="beforeInteractive">
