@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Github } from 'lucide-react';
+import SignatureMotion from './SignatureMotion';
 
 /* Footer — premium dark card on every page: brand + short line,
    social icon buttons (X + GitHub, the two real accounts),
@@ -73,6 +74,8 @@ export default function Footer() {
               />
               <strong>Octra Wallet</strong>
             </div>
+            <SignatureMotion file="13-brand.svg" className="footer-brand-motion"
+              alt="Animated Octra brand mark: the OCT ring in motion" />
             <p className="footer-tagline">
               The free, open-source PVAC privacy wallet for Octra (OCT) —
               Android &amp; desktop, keys and amounts on your device.

@@ -15,6 +15,7 @@ import RevealObserver from '@/components/RevealObserver';
 import CountUp from '@/components/CountUp';
 import JsonLd from '@/components/JsonLd';
 import SignatureMotion from '@/components/SignatureMotion';
+import LivePrice from '@/components/LivePrice';
 
 export const metadata: Metadata = {
   title: 'Octra Wallet — Download | Native PVAC Crypto Wallet for Octra Network',
@@ -270,6 +271,7 @@ export default function HomePage() {
                 </a>
               </div>
               <p className="ph-hero-meta">v1.4.1 · Free · Android &amp; Desktop</p>
+              <LivePrice />
               <p className="ph-hero-alt"><a href="#download">On iPhone or desktop? See all downloads ↓</a></p>
             </div>
 

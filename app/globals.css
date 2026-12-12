@@ -7329,3 +7329,115 @@ html body #main-content .cp-card--private{ background:linear-gradient(130deg,#0E
 .oct-logo{ flex:none; }
 .oct-logo--oncolor circle{ stroke:#fff; }
 .cp-owl{ border-radius:9px; }
+
+/* ══ V6 iOS FROSTED NAV (2026-12-12) — intentional blur, proven.
+   Before: opaque #f5f5f5 pill floating with a gap; hero field and
+   headline fragments peeked hard-edged above the bar mid-scroll.
+   Now: translucent white pill, backdrop blur+saturate, hairline,
+   soft shadow, and a frosted top scrim covering the gap so content
+   dissolves under the bar like iOS. z-index above hero visual. ══ */
+html body .topbar.topbar{
+  background:rgba(255,255,255,.72) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.8) !important;
+  backdrop-filter:blur(22px) saturate(1.8) !important;
+  border:1px solid rgba(255,255,255,.65) !important;
+  box-shadow:0 12px 40px -12px rgba(10,10,10,.22),inset 0 1px 0 rgba(255,255,255,.8) !important;
+  z-index:200 !important;
+}
+html body .topbar.topbar.scrolled{
+  background:rgba(255,255,255,.78) !important;
+  box-shadow:0 18px 48px -14px rgba(10,10,10,.28),inset 0 1px 0 rgba(255,255,255,.85) !important;
+}
+/* frosted scrim: covers viewport-top gap + fade below the pill */
+html body .topbar.topbar::before{
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  left:-50vw; right:-50vw; top:calc(-1 * var(--mm-page-pad,16px) - 2px);
+  height:calc(100% + var(--mm-page-pad,16px) + 34px);
+  background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.55) 62%,rgba(255,255,255,0) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);
+  backdrop-filter:blur(18px) saturate(1.6);
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 55%,transparent 100%);
+}
+html body .nav-links.nav-links.open{
+  background:rgba(255,255,255,.88) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(1.8) !important;
+  backdrop-filter:blur(24px) saturate(1.8) !important;
+}
+/* hero spacing: headline clears the bar at load */
+html body #main-content .ph-hero-card{ padding-top:56px !important; }
+@media (max-width:900px){
+  html body #main-content .ph-hero-card{ padding-top:40px !important; }
+}
+/* owl mark on dark phone header needs its blue tile */
+.cp-owl{ background:linear-gradient(160deg,#2B93FF,#0066D6); padding:4px; box-sizing:border-box; }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html body .topbar.topbar{ background:rgba(255,255,255,.96) !important; }
+}
+/* live price + brand motion */
+.live-price{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px;
+  font-size:.95rem; color:#393d46 !important; font-variant-numeric:tabular-nums; min-height:28px; }
+.live-price strong{ color:#0a0a0a !important; letter-spacing:.04em; }
+.live-price-usd{ font-weight:800; color:#0a0a0a !important; }
+.live-up{ color:#0A5C3F !important; font-weight:700; }
+.live-down{ color:#B42318 !important; font-weight:700; }
+.live-src{ font-size:.8rem; color:#6b7280 !important; }
+.live-spark{ width:72px; height:24px; }
+.live-spark polyline{ stroke:#0066D6; }
+.footer-brand-motion{ width:220px; max-width:100%; }
+.footer-brand-motion img{ border-radius:16px; }
+
+/* ══ V7 LIQUID GLASS (2026-12-12) — iOS material on floating /
+   interactive surfaces only. Page stays MetaMask white. Bounded
+   blur areas, specular edge, refraction-like gradient border,
+   inner highlight, soft shadow. Opaque fallback without
+   backdrop-filter; reduced-transparency respected. ══ */
+html body .topbar.topbar{
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.62)) !important;
+  border:1px solid rgba(255,255,255,.75) !important;
+  box-shadow:0 16px 44px -14px rgba(10,10,10,.28),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35) !important;
+}
+.hv-sticker{
+  background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.66)) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.8); backdrop-filter:blur(18px) saturate(1.8);
+  border:1px solid rgba(255,255,255,.8) !important;
+  box-shadow:0 28px 56px -20px rgba(4,30,58,.5),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4) !important;
+}
+.hv-stealth{
+  background:linear-gradient(160deg,rgba(20,20,24,.88),rgba(10,10,10,.78)) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.6); backdrop-filter:blur(14px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 20px 40px -14px rgba(10,10,10,.55),inset 0 1px 0 rgba(255,255,255,.45);
+}
+html body #main-content .pm-download{
+  background:linear-gradient(165deg,rgba(255,255,255,.9),rgba(245,245,245,.72)) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7);
+  border:1px solid rgba(255,255,255,.8) !important;
+  box-shadow:0 32px 64px -28px rgba(10,10,10,.35),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+html body .nav-links.nav-links.open{
+  background:linear-gradient(170deg,rgba(255,255,255,.92),rgba(255,255,255,.78)) !important;
+  border:1px solid rgba(255,255,255,.8) !important;
+  box-shadow:0 32px 64px -24px rgba(10,10,10,.4),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+html body .nav-cta.nav-cta,html body #main-content .ph-cta{
+  box-shadow:0 14px 32px -12px rgba(10,10,10,.5),inset 0 1px 0 rgba(255,255,255,.35) !important;
+}
+html body #main-content .ct-ticker-item{
+  background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(245,245,245,.65)) !important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.5); backdrop-filter:blur(10px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.75) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px -14px rgba(10,10,10,.3) !important;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html body .topbar.topbar,.hv-sticker,html body #main-content .pm-download,
+  html body .nav-links.nav-links.open,html body #main-content .ct-ticker-item{
+    background:#fff !important; }
+  .hv-stealth{ background:#0a0a0a !important; }
+}
+@media (prefers-reduced-transparency:reduce){
+  html body .topbar.topbar,.hv-sticker,html body #main-content .pm-download,
+  html body .nav-links.nav-links.open,html body #main-content .ct-ticker-item{
+    background:#fff !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  html body .topbar.topbar::before{ display:none !important; }
+}

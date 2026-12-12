@@ -238,7 +238,7 @@ export default function HeroVisual() {
         <div className="hv-sticker hv-sticker--balance">
           <span className="hv-sticker-kicker"><OctLogo size={15} /> Private · PVAC</span>
           <strong>{balance.toFixed(5)} OCT</strong>
-          <span className="hv-sticker-sub">encrypted · only you</span>
+          <span className="hv-sticker-sub">encrypted · only you · demo</span>
         </div>
         <div className={`hv-sticker hv-sticker--proof${beat>=4?' is-on':''}`}>
           <span className="hv-sticker-kicker hv-sticker-kicker--green"><ShieldCheck /> Zero-knowledge</span>
