@@ -8,6 +8,7 @@ import {
 import JsonLd from '@/components/JsonLd';
 import FaqAccordion from '@/components/FaqAccordion';
 import StudioVisual from '@/components/StudioVisual';
+import SignatureMotion from '@/components/SignatureMotion';
 
 export const metadata: Metadata = {
   title: 'OctraStudio — Developer Studio for the Octra Network',
@@ -191,7 +192,8 @@ export default function StudioPage() {
             <p>Multi-file AML projects with the official template set built in. Compile through the node&apos;s own compiler, inspect bytecode, ABI and verification, then deploy with the standard fee rule — the contract address is computed before you sign.</p>
           </div>
           <div className="feature-card">
-            <div className="feature-icon-wrap blue"><Layers aria-hidden="true" /></div>
+            <SignatureMotion file="09-circles.svg" className="studio-sig"
+              alt="Animated illustration of exploring Circles private programs and their objects" />
             <h3>Circle Studio</h3>
             <p>Create a circle — public or sealed — and publish its files in one flow. Sealed files are encrypted on your device; every publish starts with an itemized dry-run of sizes, chunking and fees.</p>
           </div>

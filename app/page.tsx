@@ -14,6 +14,7 @@ import HeroVisual from '@/components/HeroVisual';
 import RevealObserver from '@/components/RevealObserver';
 import CountUp from '@/components/CountUp';
 import JsonLd from '@/components/JsonLd';
+import SignatureMotion from '@/components/SignatureMotion';
 
 export const metadata: Metadata = {
   title: 'Octra Wallet — Download | Native PVAC Crypto Wallet for Octra Network',
@@ -85,11 +86,12 @@ type Slide = {
   desc: string;
   variant: 'cream' | 'yellow' | 'pink' | 'lav' | 'black';
   img?: { src: string; alt: string };
+  motion?: { file: string; alt: string };
   Icon?: LucideIcon;
   badge?: string;
 };
 
-function SlideCard({ title, desc, variant, img, Icon, badge }: Slide) {
+function SlideCard({ title, desc, variant, img, motion, Icon, badge }: Slide) {
   return (
     <article className={`ph-card ph-card--${variant}`}>
       <h3>
@@ -97,7 +99,11 @@ function SlideCard({ title, desc, variant, img, Icon, badge }: Slide) {
         {badge && <span className="ph-card-badge">{badge}</span>}
       </h3>
       <p>{desc}</p>
-      {img ? (
+      {motion ? (
+        <div className="ph-card-sig">
+          <SignatureMotion file={motion.file} alt={motion.alt} />
+        </div>
+      ) : img ? (
         <div className="ph-card-media">
           <div className="ph-device">
             <div className="ph-device-notch" aria-hidden="true" />
@@ -144,25 +150,25 @@ const WALLET_SLIDES: Slide[] = [
     title: 'A portfolio that keeps up.',
     desc: 'Live OCT/USD price from CoinGecko, an interactive 7-day chart, a 24h change indicator, and a per-wallet dollar breakdown on every refresh.',
     variant: 'lav',
-    img: { src: '/assets/ss-portfolio.jpg', alt: 'Portfolio tab: $89.14 total value, +34.48% 24h change, 7-day OCT/USD price chart, wallet breakdown' },
+    motion: { file: '03-portfolio.svg', alt: 'Animated illustration of a live portfolio with price chart and wallet breakdown' },
   },
   {
     title: 'History you can actually read.',
     desc: 'OctraScan-backed history scoped to the active wallet — transfers in and out, stealth claims, encrypt and decrypt operations, with one-tap explorer links.',
     variant: 'yellow',
-    img: { src: '/assets/ss-history.jpg', alt: 'Transaction history: OCT transfers, stealth claims, decrypt operations with amounts' },
+    motion: { file: '11-history.svg', alt: 'Animated illustration of clear transaction history with public and private activity' },
   },
   {
     title: 'Every wallet, one tap away.',
     desc: 'HD wallets with derived accounts, watch-only addresses, names and colours. Create, import, export and switch instantly — data stays scoped to the active wallet.',
     variant: 'pink',
-    img: { src: '/assets/ss-wallets.jpg', alt: 'Multi-wallet selector: Wallet 1 and Wallet 2 with add wallet option' },
+    motion: { file: '04-wallets.svg', alt: 'Animated illustration of switching between wallets, including watch-only accounts' },
   },
   {
     title: 'Send without showing.',
     desc: 'Stealth transfers composed and proven on your phone. The recipient is the only one who can find them.',
     variant: 'black',
-    img: { src: '/assets/ss-private-send.jpg', alt: 'Private Send sheet: stealth transfer with recipient address and OCT amount fields' },
+    motion: { file: '02-stealth.svg', alt: 'Animated illustration of a stealth transfer from sender to recipient, sent privately' },
   },
 ];
 
@@ -171,20 +177,20 @@ const MOVE_SLIDES: Slide[] = [
     title: 'Send to one, or five at once.',
     desc: 'Sign and submit OCT transfers directly from the app. Batch up to 5 recipients with correct sequential nonces in one flow.',
     variant: 'lav',
-    Icon: Send,
+    motion: { file: '12-bulk.svg', alt: 'Animated illustration of batch sending to multiple recipients in one flow' },
   },
   {
     title: 'Swap without leaving.',
     desc: 'Swap OCT on the integrated DEX with live quotes and price-impact checks — and a contacts address book for the sends you repeat.',
     variant: 'cream',
-    Icon: ArrowLeftRight,
+    motion: { file: '05-swap.svg', alt: 'Animated illustration of exchanging OCT in one swap flow with a quote' },
     badge: 'New in v1.3.0',
   },
   {
     title: 'Bridge to wOCT, and back.',
     desc: 'Bridge OCT to wrapped OCT (wOCT) without leaving the wallet, and bridge back when you are ready.',
     variant: 'yellow',
-    Icon: Repeat,
+    motion: { file: '06-bridge.svg', alt: 'Animated illustration of bridging OCT to wrapped OCT and back' },
   },
   {
     title: 'Any token, by address.',
@@ -205,7 +211,7 @@ const SECURITY_SLIDES: Slide[] = [
     title: 'Privacy operations, on-device.',
     desc: 'Register your PVAC key, encrypt public OCT to a private balance, decrypt back, send stealth transfers, scan outputs and claim — all on-device. A dual-profile core keeps privacy working on both mainnet and devnet.',
     variant: 'cream',
-    Icon: LockKeyhole,
+    motion: { file: '07-pvac.svg', alt: 'Animated illustration of the native PVAC core generating a proof on-device' },
   },
   {
     title: 'Locked to you alone.',
@@ -217,14 +223,14 @@ const SECURITY_SLIDES: Slide[] = [
     title: 'Circles, on mobile first.',
     desc: 'Paste or scan a circle id or oct:// URI to inspect a circle\'s public identity, program info and objects — read-only, straight from the node.',
     variant: 'yellow',
-    Icon: Hexagon,
+    motion: { file: '09-circles.svg', alt: 'Animated illustration of exploring Circles private programs and their objects' },
     badge: 'New in v1.4.0',
   },
   {
     title: 'Self-custodial means you control your funds.',
     desc: 'Your private keys and seed phrase never leave your device. They are stored in encrypted secure storage — we never have access.',
     variant: 'lav',
-    Icon: ShieldCheck,
+    motion: { file: '10-custody.svg', alt: 'Animated illustration of self-custody: only you hold the keys' },
   },
   {
     title: 'Inspect every line of code.',
@@ -385,6 +391,9 @@ export default function HomePage() {
               </div>
               </div>
 
+              <div className="pc-sig reveal">
+                <SignatureMotion file="08-encrypted-compute.svg" alt="Animated illustration of computation on encrypted values: use it without revealing it" />
+              </div>
               <div className="pc-grid mg-stagger">
                 {[
                   { Icon: Cpu, tag: 'On-device', title: 'Proofs computed on your phone', desc: 'Every PVAC proof is generated by the native library inside the app — one to five seconds on a modern phone, with no server round-trip and no key ever leaving the device.' },

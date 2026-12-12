@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import SignatureMotion from './SignatureMotion';
+import OctLogo from './OctLogo';
+import Image from 'next/image';
 import {
   ArrowUpRight, BarChart3, Check, Clock, Cpu, FileDown, Globe, History,
   Home, LayoutList, Lock, LockKeyhole, LockOpen, Menu, Send, ShieldCheck, Users,
@@ -112,6 +115,8 @@ export default function HeroVisual() {
   return (
     <div className={`hero-visual cp beat-${beat}${inView ? ' is-inview' : ''}`} ref={rootRef} aria-hidden="true">
       <div className="hv-field" />
+      <SignatureMotion file="01-balances.svg" eager className="hv-signature"
+        alt="Animated illustration of public and PVAC-encrypted private balances side by side" />
       <div className="hv-particles">{Array.from({length:10}).map((_,i)=>(<span key={i} className={`hv-particle hv-particle--${i}`} />))}</div>
       <svg className="hv-ring" viewBox="0 0 200 200"><circle className="hv-ring-track" cx="100" cy="100" r="92"/><circle className="hv-ring-arc" cx="100" cy="100" r="92"/></svg>
       <div className="cp-stage">
@@ -129,12 +134,13 @@ export default function HeroVisual() {
               {/* app header */}
               <div className="cp-appbar">
                 <Menu className="cp-appbar-icon" />
+                <Image src="/assets/owl-logo.png" alt="" width={30} height={30} className="cp-owl" />
                 <LayoutList className="cp-appbar-icon" />
               </div>
               <div className="cp-title">Octra</div>
 
               <div className="cp-card cp-card--public">
-                <span className="cp-card-label"><Globe /> Public Balance</span>
+                <span className="cp-card-label"><OctLogo size={17} className="oct-logo--oncolor" /> Public Balance</span>
                 <span className="cp-card-amount">1139.674088 <small>OCT</small></span>
               </div>
               <div className="cp-card cp-card--private">
@@ -230,7 +236,7 @@ export default function HeroVisual() {
         </div>
 
         <div className="hv-sticker hv-sticker--balance">
-          <span className="hv-sticker-kicker"><Lock /> Private · PVAC</span>
+          <span className="hv-sticker-kicker"><OctLogo size={15} /> Private · PVAC</span>
           <strong>{balance.toFixed(5)} OCT</strong>
           <span className="hv-sticker-sub">encrypted · only you</span>
         </div>

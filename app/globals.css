@@ -7298,3 +7298,34 @@ html body #main-content .cp-card--private{ background:linear-gradient(130deg,#0E
 @media (max-width:1080px){ .hv-ring{ width:190px; height:190px; right:0; top:6px; } .hv-stealth{ right:6px; } }
 .hv-sticker--proof{ right:10px; bottom:150px; }
 @media (max-width:1080px){ .hv-sticker--proof{ right:2px; bottom:34px; } }
+
+/* ══ V5 SIGNATURE MOTION (2026-12-12) — original animated SVG
+   illustrations as card media, MetaMask colour-inside-cards.
+   Mapping: hero 01 balances · wallet 03/11/04/02 · move 12/05/06 ·
+   security 07/09/10 · PC 08 · studio 09 reuse. Posters serve
+   under prefers-reduced-motion via <picture>. ══ */
+.sig-motion{ display:block; }
+.sig-motion img{ display:block; width:100%; height:auto; aspect-ratio:800/560;
+  border-radius:24px; object-fit:cover; }
+.ph-card-sig{ margin-top:auto; padding-top:22px; }
+.ph-card-sig .sig-motion img{ border-radius:16px; box-shadow:0 24px 48px -24px rgba(10,10,10,.35);
+  transition:transform .6s cubic-bezier(.22,1,.36,1); }
+@media (hover:hover){ .ph-card:hover .ph-card-sig .sig-motion img{ transform:translateY(-4px) scale(1.015); } }
+.pc-sig{ max-width:880px; margin:36px auto 8px; }
+.pc-sig .sig-motion img{ box-shadow:0 36px 72px -32px rgba(10,10,10,.35); }
+.studio-sig{ margin-bottom:18px; }
+.studio-sig img{ border-radius:16px; }
+/* hero: balances illustration as backdrop media card behind phone */
+.hv-signature{ position:absolute; z-index:1; width:460px; left:-150px; bottom:56px;
+  transform:rotate(-4deg); pointer-events:none;
+  animation:hv-sig-in 1.1s cubic-bezier(.34,1.56,.64,1) .35s both; }
+.hv-signature img{ border-radius:24px; box-shadow:0 44px 88px -32px rgba(4,30,58,.55); }
+@keyframes hv-sig-in{ from{opacity:0; transform:translateY(36px) rotate(-8deg) scale(.94)} to{opacity:1; transform:rotate(-4deg)} }
+@media (max-width:1080px){
+  .hv-signature{ width:min(300px,72vw); left:-24px; bottom:auto; top:96px; opacity:.96; }
+}
+@media (prefers-reduced-motion:reduce){ .hv-signature{ animation:none !important; } }
+/* OCT ring on colour cards: faithful geometry, white ring for contrast on blue/green */
+.oct-logo{ flex:none; }
+.oct-logo--oncolor circle{ stroke:#fff; }
+.cp-owl{ border-radius:9px; }
