@@ -252,7 +252,7 @@ export default function HomePage() {
               <span className="ph-eyebrow">Where your money stays private</span>
               <h1 id="hero-heading">
                 <span className="h-mask"><span className="h-line">Your home for</span></span>
-                <span className="h-mask"><span className="h-line">private balances,</span></span>
+                <span className="h-mask"><span className="h-line"><em className="kinetic">private</em> balances,</span></span>
                 <span className="h-mask"><span className="h-line">transfers, and</span></span>
                 <span className="h-mask"><span className="h-line">computation.</span></span>
               </h1>

@@ -31,14 +31,6 @@ import {
  * phone. Decorative — the headline carries the message.
  */
 
-const BEATS = [
-  { chip: { Icon: Lock, title: 'Private balance', sub: '137 OCT · PVAC encrypted', accent: 'blue' } },
-  { chip: { Icon: Send, title: 'Private Send', sub: 'Stealth · recipient only', accent: 'blue' } },
-  { chip: { Icon: Send, title: 'Private Send', sub: 'Stealth · recipient only', accent: 'blue' } },
-  { chip: { Icon: Send, title: 'Private Send', sub: 'Stealth · recipient only', accent: 'blue' } },
-  { chip: { Icon: Cpu, title: 'Generating proof', sub: 'PVAC · on your device', accent: 'blue' } },
-  { chip: { Icon: ShieldCheck, title: 'Sent privately', sub: 'Only they can find it', accent: 'green' } },
-] as const;
 
 /* timeline (ms) — beat boundaries */
 const CUTS = [0, 2400, 3300, 5200, 6600, 9200, 11600];
@@ -103,7 +95,6 @@ export default function HeroVisual() {
   const proofP = beat === 4 ? clamp01(beatT / (beatDur - 250)) : beat > 4 ? 1 : 0;
   const proofStep = proofP < 0.36 ? 0 : proofP < 0.72 ? 1 : 2;
   const balance = beat < 5 ? BAL_START : BAL_START + (BAL_END - BAL_START) * easeOut(clamp01(beatT / 1100));
-  const chip = BEATS[beat].chip;
 
   const actions = [
     { Icon: ArrowUpRight, label: 'Send' },
@@ -120,7 +111,9 @@ export default function HeroVisual() {
 
   return (
     <div className={`hero-visual cp beat-${beat}${inView ? ' is-inview' : ''}`} ref={rootRef} aria-hidden="true">
-      <div className="hv-glow" />
+      <div className="hv-field" />
+      <div className="hv-particles">{Array.from({length:10}).map((_,i)=>(<span key={i} className={`hv-particle hv-particle--${i}`} />))}</div>
+      <svg className="hv-ring" viewBox="0 0 200 200"><circle className="hv-ring-track" cx="100" cy="100" r="92"/><circle className="hv-ring-arc" cx="100" cy="100" r="92"/></svg>
       <div className="cp-stage">
         <div className="cp-float">
           <div className="cp-phone">
@@ -236,22 +229,18 @@ export default function HeroVisual() {
           <div className="cp-ground" />
         </div>
 
-        {/* synced chip — outside the phone silhouette, never overlapping */}
-        <div className="cp-chip-slot" key={chip.title + beat}>
-          <div className="cp-chip is-active">
-            <span className={`cp-chip-icon cp-chip-icon--${chip.accent}`}><chip.Icon /></span>
-            <span className="cp-chip-text">
-              <span className="cp-chip-title">{chip.title}</span>
-              <span className="cp-chip-sub">{chip.sub}</span>
-            </span>
-          </div>
+        <div className="hv-sticker hv-sticker--balance">
+          <span className="hv-sticker-kicker"><Lock /> Private · PVAC</span>
+          <strong>{balance.toFixed(5)} OCT</strong>
+          <span className="hv-sticker-sub">encrypted · only you</span>
         </div>
-      </div>
-
-      <div className="cp-dots">
-        {[0, 1, 4, 5].map((b, i) => (
-          <span key={b} className={`cp-dot${(i === 0 && beat === 0) || (i === 1 && beat >= 1 && beat <= 3) || (i === 2 && beat === 4) || (i === 3 && beat === 5) ? ' is-active' : ''}`} />
-        ))}
+        <div className={`hv-sticker hv-sticker--proof${beat>=4?' is-on':''}`}>
+          <span className="hv-sticker-kicker hv-sticker-kicker--green"><ShieldCheck /> Zero-knowledge</span>
+          <strong>{beat===5?'Sent privately ✓':'Proof generating…'}</strong>
+          <span className="hv-sticker-sub">{beat===5?'only they can find it':'on your device'}</span>
+        </div>
+        <div className={`hv-stealth${beat>=1&&beat<=3?' is-on':''}`}>STEALTH SEND ↗</div>
+        <div className={`hv-burst${beat===5?' is-on':''}`}>{Array.from({length:12}).map((_,i)=>(<span key={i} style={{transform:`rotate(${i*30}deg)`}} />))}</div>
       </div>
     </div>
   );
