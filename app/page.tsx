@@ -20,7 +20,7 @@ import LivePrice from '@/components/LivePrice';
 export const metadata: Metadata = {
   title: 'Octra Wallet — Download | Native PVAC Crypto Wallet for Octra Network',
   description:
-    'Download Octra Wallet — the free, open-source wallet for Octra (OCT) cryptocurrency on Android, Windows, macOS and Linux. Native PVAC privacy operations and privacy computations, live portfolio tracking, multi-wallet support, encrypted balances, and the first mobile Circles viewer.',
+    'Download Octra Wallet, the free open-source wallet for Octra (OCT) on Android, Windows, macOS and Linux. Private balances and stealth transfers run on your device — no wallet server.',
   alternates: { canonical: 'https://octrawallet.com/' },
 };
 

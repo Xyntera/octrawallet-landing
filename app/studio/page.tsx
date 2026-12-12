@@ -11,21 +11,25 @@ import StudioVisual from '@/components/StudioVisual';
 import SignatureMotion from '@/components/SignatureMotion';
 
 export const metadata: Metadata = {
-  title: 'OctraStudio — Developer Studio for the Octra Network',
+  title: 'OctraStudio — Octra IDE for AML Programs & Circles',
   description:
-    'OctraStudio is the desktop developer studio for Octra: a programs IDE that compiles AML on the node itself, Circle Studio and Circle Manager for building circle apps, and dev tools — sharing one vault with Octra Wallet. Free beta for Windows, macOS and Linux.',
+    'Download OctraStudio, the free desktop IDE for Octra developers. Write AML, compile on the node, deploy programs and publish Circles on Windows, macOS and Linux.',
+  keywords: [
+    'OctraStudio', 'Octra IDE', 'Octra developer tools', 'AML programming',
+    'deploy Octra program', 'Octra Circles', 'Circle Studio', 'build on Octra',
+  ],
   alternates: { canonical: 'https://octrawallet.com/studio' },
   openGraph: {
-    title: 'OctraStudio — Developer Studio for the Octra Network',
+    title: 'OctraStudio — Octra IDE for AML Programs & Circles',
     description:
-      'Write AML, compile it on the node, deploy programs and publish circles — the desktop studio for Octra builders. Free beta for Windows, macOS and Linux.',
+      'Write AML, compile on the node, deploy programs and publish Circles. Free, open-source desktop IDE for Windows, macOS and Linux.',
     url: 'https://octrawallet.com/studio',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'OctraStudio — Developer Studio for Octra',
-    description: 'Programs IDE, Circle Studio and dev tools for the Octra Network. One vault with Octra Wallet.',
+    title: 'OctraStudio — Octra IDE for AML Programs & Circles',
+    description: 'AML editor, node compiler, Circle tools and dev tools in one desktop app. Free beta, open source.',
   },
 };
 
@@ -66,11 +70,11 @@ const TEMPLATES = [
 const FAQS = [
   {
     q: 'What is OctraStudio?',
-    a: 'OctraStudio is the desktop developer studio for the Octra Network, released as its own app alongside Octra Wallet. It bundles a programs IDE, Circle Studio and Circle Manager, and a dev-tools suite (program console, transaction inspector, PVAC migration checker, node panel) into one native desktop application for Windows, macOS and Linux.',
+    a: 'OctraStudio is a desktop IDE for building on the Octra Network. It has an AML editor, a compiler that runs on the node, tools to deploy programs and publish Circles, and a dev-tools suite: program console, transaction inspector, PVAC migration checker and node panel. It runs on Windows, macOS and Linux.',
   },
   {
     q: 'Do I need a separate wallet for OctraStudio?',
-    a: 'No. OctraStudio shares the Octra Wallet vault on the same machine — same wallets, same passcode, same networks. If you already use Octra Wallet on that computer, OctraStudio unlocks the same vault and signs with the same keys, which never leave your device.',
+    a: 'No. OctraStudio uses the same vault as Octra Wallet on that computer: same wallets, same passcode, same networks. Your keys stay on your machine and sign locally.',
   },
   {
     q: 'How does compiling work without a local toolchain?',
@@ -83,6 +87,10 @@ const FAQS = [
   {
     q: 'Is OctraStudio free and open source?',
     a: 'Yes. OctraStudio is part of the Octra Wallet project on GitHub (GPL-2.0), built by the same public CI pipeline, with checksums published for every file. The current release is a beta (v1.1.0-beta.3) — devnet is recommended while you build.',
+  },
+  {
+    q: 'Can an AI assistant work inside OctraStudio?',
+    a: 'Yes. Studio Bridge is a local API that lets an AI assistant read and write project files and run compiles on your machine. Deploying is never exposed through it — every deploy and publish still needs your signature in the app.',
   },
   {
     q: 'Which networks does it support?',
@@ -99,6 +107,17 @@ const appSchema = {
   softwareVersion: '1.1.0-beta.3',
   downloadUrl: RELEASE_PAGE,
   url: 'https://octrawallet.com/studio',
+  isAccessibleForFree: true,
+  license: 'https://www.gnu.org/licenses/gpl-2.0.html',
+  featureList: [
+    'AML editor for Octra programs',
+    'Compile AML on the Octra node (octra_compileAml)',
+    'Deploy standalone Octra programs',
+    'Create, publish and manage Circles',
+    'Program console and transaction inspector',
+    'PVAC migration checker',
+    'Studio Bridge local API for AI assistants',
+  ],
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   publisher: { '@type': 'Organization', name: 'Octra Wallet', url: 'https://octrawallet.com/' },
 };
@@ -123,17 +142,17 @@ export default function StudioPage() {
       <section className="studio-hero section-shell">
         <div className="studio-hero-copy reveal">
           <span className="eyebrow studio-eyebrow">
-            <Hammer className="icon-sm" aria-hidden="true" /> OctraStudio · Beta
+            <Hammer className="icon-sm" aria-hidden="true" /> OctraStudio · Desktop IDE · Beta
           </span>
           <h1 className="studio-title">
             Build on Octra.<br />
             <span className="studio-grad">Ship from your desktop.</span>
           </h1>
           <p className="studio-lede">
-            The developer studio for the Octra Network — a programs IDE that compiles
-            AML <strong>on the node itself</strong>, Circle Studio and Circle Manager for
-            building circle apps, and a full dev-tools suite. One vault with Octra Wallet,
-            keys always on your machine.
+            The desktop IDE for Octra developers. Write AML in a VS Code-style
+            workbench, compile it <strong>on the node</strong>, deploy programs and
+            publish Circles — with the same vault as Octra Wallet. Your keys never
+            leave your computer.
           </p>
           <div className="hero-actions">
             <a className="button button-primary button-xl" href={DOWNLOADS[0].primary.url} target="_blank" rel="noreferrer noopener">
@@ -158,7 +177,7 @@ export default function StudioPage() {
           <div className="metric-card">
             <Code className="metric-icon" aria-hidden="true" />
             <strong>Node-compiled AML</strong>
-            <p>No local toolchain — the network builds your program</p>
+            <p>No local toolchain to install. The node compiles your AML.</p>
           </div>
           <div className="metric-card">
             <Boxes className="metric-icon" aria-hidden="true" />
@@ -172,8 +191,8 @@ export default function StudioPage() {
           </div>
           <div className="metric-card">
             <Terminal className="metric-icon" aria-hidden="true" />
-            <strong>Full dev tools</strong>
-            <p>Console, tx inspector, migration checker, node panel</p>
+            <strong>Dev tools included</strong>
+            <p>Program console, tx inspector, migration checker, node panel</p>
           </div>
         </div>
       </section>
@@ -181,41 +200,41 @@ export default function StudioPage() {
       {/* ── Features (bento) ── */}
       <section className="section-shell" style={{ paddingBottom: 72 }}>
         <div className="section-heading reveal">
-          <span className="eyebrow">Everything a builder needs</span>
-          <h2>One studio, the whole workflow.</h2>
-          <p>From the first line of AML to a published circle — without leaving the app, and without your keys ever leaving the device.</p>
+          <span className="eyebrow">Octra developer tools</span>
+          <h2>Write AML. Deploy programs. Publish Circles.</h2>
+          <p>Editor, compiler, deploy flow, Circle tools and a wallet in one desktop app. Nothing to set up before your first compile.</p>
         </div>
         <div className="feature-grid reveal mg-stagger">
           <div className="feature-card">
             <div className="feature-icon-wrap blue"><Code aria-hidden="true" /></div>
-            <h3>Programs IDE</h3>
-            <p>Multi-file AML projects with the official template set built in. Compile through the node&apos;s own compiler, inspect bytecode, ABI and verification, then deploy with the standard fee rule — the contract address is computed before you sign.</p>
+            <h3>AML programs IDE</h3>
+            <p>Multi-file AML projects with six official templates built in. Compile through the node&apos;s compiler, check the bytecode and ABI, then deploy. You see the program address and the fee before you sign.</p>
           </div>
           <div className="feature-card">
             <SignatureMotion file="09-circles.svg" className="studio-sig"
-              alt="Animated illustration of exploring Circles private programs and their objects" />
+              alt="OctraStudio Circle Studio: creating and publishing a Circle program on the Octra Network" />
             <h3>Circle Studio</h3>
-            <p>Create a circle — public or sealed — and publish its files in one flow. Sealed files are encrypted on your device; every publish starts with an itemized dry-run of sizes, chunking and fees.</p>
+            <p>Create a public or sealed Circle and publish its files in one flow. Sealed files are encrypted on your device first. Every publish starts with a dry-run that lists sizes, chunks and fees.</p>
           </div>
           <div className="feature-card">
             <div className="feature-icon-wrap blue"><FolderOpen aria-hidden="true" /></div>
             <h3>Circle Manager</h3>
-            <p>Keep building after day one: open circles that already exist, fetch and preview their assets, and replace them from text or binary files — again with the fees itemized before anything is signed.</p>
+            <p>Open a Circle that already exists, preview its assets, and replace them from text or binary files. Fees are listed before you sign anything.</p>
           </div>
           <div className="feature-card">
             <div className="feature-icon-wrap blue"><Wrench aria-hidden="true" /></div>
-            <h3>Dev Tools</h3>
-            <p>A program console for view/call on any circle or standalone program, a transaction inspector, and a PVAC migration checker that explains any account&apos;s route in plain language.</p>
+            <h3>Developer tools</h3>
+            <p>Call any Circle or standalone program from the console, inspect transactions, and check an account&apos;s PVAC migration route in plain language. Studio Bridge also lets an AI assistant edit and compile your project locally — deploys always need your signature.</p>
           </div>
           <div className="feature-card">
             <div className="feature-icon-wrap blue"><Globe aria-hidden="true" /></div>
             <h3>Node panel</h3>
-            <p>Point the studio at any Octra node — a gateway or your own node address — with per-endpoint health checks and latency, and one-tap switching. Networks that heal themselves instead of showing raw node errors.</p>
+            <p>Use a public gateway or your own Octra node. The panel shows health and latency per endpoint and switches in one tap. Errors come back in plain language, not raw node output.</p>
           </div>
           <div className="feature-card">
             <div className="feature-icon-wrap blue"><ShieldCheck aria-hidden="true" /></div>
             <h3>The wallet, built in</h3>
-            <p>OctraStudio carries the full Octra Wallet — balances, private transfers, the circle browser — so testing what you built happens in the same window, with the same vault.</p>
+            <p>The full Octra Wallet is inside: balances, private transfers and the Circle browser. Test what you built in the same window, with the same vault.</p>
           </div>
         </div>
       </section>
@@ -224,23 +243,23 @@ export default function StudioPage() {
       <section className="section-shell" style={{ paddingBottom: 72 }}>
         <div className="section-heading reveal">
           <span className="eyebrow">How it works</span>
-          <h2>Write. Compile on the node. Deploy.</h2>
+          <h2>How OctraStudio works</h2>
         </div>
         <div className="feature-grid reveal mg-stagger">
           <div className="feature-card">
             <div className="step-num-big" aria-hidden="true">1</div>
             <h3>Start from a template</h3>
-            <p>Pick token, vault, escrow, multisig, AMM or empty — or open a project from disk. Projects save as plain JSON under <span className="mono">~/OctraStudioProjects</span>.</p>
+            <p>Start with token, vault, escrow, multisig, AMM or empty — or open a project from disk. Projects are plain JSON in <span className="mono">~/OctraStudioProjects</span>.</p>
           </div>
           <div className="feature-card">
             <div className="step-num-big" aria-hidden="true">2</div>
             <h3>Compile through the network</h3>
-            <p>Your AML goes to the node&apos;s compiler — the same one the official client uses — and comes back as bytecode with an ABI and deploy payload. No SDK, no local build chain.</p>
+            <p>Your AML goes to the node&apos;s compiler (<span className="mono">octra_compileAml</span>), the same RPC the official web client uses. Bytecode, ABI and deploy payload come back. No SDK, no local build chain.</p>
           </div>
           <div className="feature-card">
             <div className="step-num-big" aria-hidden="true">3</div>
             <h3>Deploy and open it</h3>
-            <p>One signed transaction deploys the program. Circles publish the same way — and open immediately in the built-in circle browser, sealed ones decrypted locally.</p>
+            <p>One signed transaction deploys the program. Circles publish the same way and open straight away in the built-in Circle browser. Sealed Circles decrypt on your device.</p>
           </div>
         </div>
         <div className="studio-templates reveal mg-stagger">
@@ -258,11 +277,11 @@ export default function StudioPage() {
         <div className="download-inner">
           <div className="download-copy">
             <span className="eyebrow">Free download · Beta</span>
-            <h2 id="studio-download-heading">Get OctraStudio.</h2>
-            <p>Desktop only — Windows, macOS (Apple Silicon) and Linux. Built by public CI with checksums for every file. It shares the Octra Wallet vault on the same machine.</p>
+            <h2 id="studio-download-heading">Download OctraStudio</h2>
+            <p>Free beta for Windows, macOS (Apple Silicon) and Linux. Built by public CI, checksums published for every file. It uses your existing Octra Wallet vault on the same machine.</p>
             <p style={{ marginTop: 12 }}>
               <a href={RELEASE_PAGE} target="_blank" rel="noreferrer noopener" style={{ color: 'var(--blue)', fontWeight: 700 }}>
-                Beta release page — all files + SHA256SUMS <ArrowRight className="icon-sm" aria-hidden="true" style={{ verticalAlign: '-3px' }} />
+                All beta downloads and SHA256SUMS on GitHub <ArrowRight className="icon-sm" aria-hidden="true" style={{ verticalAlign: '-3px' }} />
               </a>
             </p>
           </div>
@@ -280,8 +299,10 @@ export default function StudioPage() {
           </div>
         </div>
         <p className="download-note" style={{ marginTop: 18 }}>
-          Beta software — build on devnet first. The stable wallet lives on the{' '}
-          <Link href="/" style={{ color: 'var(--blue)', fontWeight: 700 }}>Octra Wallet homepage</Link>.
+          Beta software — build on devnet first. New to Octra? Start with the{' '}
+          <Link href="/" style={{ color: 'var(--blue)', fontWeight: 700 }}>Octra Wallet download</Link>,
+          read the <Link href="/docs" style={{ color: 'var(--blue)', fontWeight: 700 }}>Octra documentation</Link>,
+          or see what changed in the <Link href="/blog" style={{ color: 'var(--blue)', fontWeight: 700 }}>Octra Wallet blog</Link>.
         </p>
       </section>
 
@@ -289,7 +310,7 @@ export default function StudioPage() {
       <section className="section-shell" style={{ paddingBottom: 84 }}>
         <div className="section-heading reveal">
           <span className="eyebrow"><Lock className="icon-sm" aria-hidden="true" /> Questions</span>
-          <h2>OctraStudio FAQ</h2>
+          <h2>OctraStudio questions, answered</h2>
         </div>
         <div className="faq-page-list reveal">
           <FaqAccordion items={FAQS} />
@@ -299,7 +320,10 @@ export default function StudioPage() {
             <Github aria-hidden="true" /> Source on GitHub
           </a>
           <Link className="button button-ghost" href="/changelog">
-            Changelog
+            OctraStudio changelog
+          </Link>
+          <Link className="button button-ghost" href="/docs">
+            Read the docs
           </Link>
         </div>
       </section>

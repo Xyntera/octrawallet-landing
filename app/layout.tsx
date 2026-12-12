@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     template: '%s | Octra Wallet',
   },
   description:
-    'Download Octra Wallet — the free, open-source, non-custodial wallet for Octra (OCT) on Android, Windows, macOS and Linux. Native PVAC privacy operations, stealth transfers, live portfolio tracking, multi-wallet support, built-in Exchange and the first mobile Circles viewer. No wallet server needed.',
+    'Octra Wallet is a free, open-source wallet for Octra (OCT) on Android, Windows, macOS and Linux. Private balances and stealth transfers run on your device. No wallet server, keys stay with you.',
   keywords: [
     'Octra wallet', 'OCT wallet', 'Octra wallet download', 'PVAC wallet', 'privacy crypto wallet',
     'non-custodial wallet', 'stealth transfers', 'Octra Network', 'OCT cryptocurrency', 'Circles viewer',
@@ -75,13 +75,13 @@ export const metadata: Metadata = {
     url: 'https://octrawallet.com',
     title: 'Octra Wallet — Free PVAC Privacy Wallet for Octra (OCT)',
     description:
-      'Free, open-source, non-custodial Octra (OCT) wallet for Android & desktop. Native PVAC privacy, stealth transfers, live portfolio, built-in Exchange and Circles viewer.',
+      'Free, open-source Octra (OCT) wallet for Android and desktop. Private balances, stealth transfers and Circles — keys stay on your device.',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Octra Wallet — Free PVAC Privacy Wallet for Octra (OCT)',
     description:
-      'Free, open-source Octra (OCT) wallet for Android & desktop with native PVAC privacy, stealth transfers, live portfolio, and the first mobile Circles viewer.',
+      'Free, open-source Octra (OCT) wallet for Android and desktop. Private balances and stealth transfers, keys on your device.',
   },
   icons: {
     icon: [{ url: '/assets/favicon.png', sizes: '32x32', type: 'image/png' }],
@@ -98,7 +98,7 @@ const siteGraph = {
       name: 'Octra Wallet',
       url: 'https://octrawallet.com',
       logo: 'https://octrawallet.com/assets/favicon.png',
-      sameAs: ['https://github.com/Xyntera/Octra-Wallet'],
+      sameAs: ['https://github.com/Xyntera/Octra-Wallet', 'https://x.com/octrawallet'],
     },
     {
       '@type': 'WebSite',
