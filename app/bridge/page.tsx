@@ -11,12 +11,13 @@ import ClaimOnEthereum from './ClaimOnEthereum';
 import { EthWalletProvider } from './EthWallet';
 
 export const metadata: Metadata = {
-  title: 'Bridge — Ethereum ↔ Octra',
+  title: { absolute: 'OCT Bridge — Bridge OCT to wOCT and Back | Octra Wallet' },
   description:
-    'Bridge between Ethereum and Octra in both directions: burn wOCT to bridge back (the OCT unlock is automatic), and claim wOCT on Ethereum after locking OCT in the wallet. Plus live transfer status for every burn.',
+    'Bridge OCT to wOCT on Ethereum and bridge back to Octra. Burning wOCT unlocks OCT automatically; locking OCT ends with a claim on Ethereum. Track every transfer here.',
   alternates: { canonical: 'https://octrawallet.com/bridge' },
+  keywords: ['OCT bridge', 'bridge OCT to wOCT', 'wOCT', 'Octra Ethereum bridge', 'claim wOCT'],
   openGraph: {
-    title: 'Bridge — Ethereum ↔ Octra | Octra Wallet',
+    title: 'OCT Bridge — Bridge OCT to wOCT and Back | Octra Wallet',
     description:
       'Burn wOCT and the OCT unlocks on Octra automatically. Locked OCT the other way? Claim the wOCT on Ethereum here. Track every transfer by its burn hash.',
     url: 'https://octrawallet.com/bridge',
@@ -24,8 +25,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bridge — Ethereum ↔ Octra',
-    description: 'Bridge back with an automatic unlock, claim wOCT on Ethereum after a lock, and track transfers live.',
+    title: 'OCT Bridge — Bridge OCT to wOCT and Back',
+    description: 'Burn wOCT and OCT unlocks on Octra. Lock OCT and claim wOCT on Ethereum. Track each transfer by hash.',
   },
 };
 
@@ -103,7 +104,7 @@ export default function BridgePage() {
         <section className="section-shell" style={{ paddingBottom: 72 }}>
           <div className="section-heading reveal">
             <span className="eyebrow">Ethereum → Octra</span>
-            <h2>Bridge back to Octra</h2>
+            <h2>Bridge wOCT back to Octra</h2>
             <p>
               Burn wOCT on Ethereum and name the Octra recipient. The burn is the
               whole trip — the bridge unlocks the OCT automatically, usually within
@@ -117,7 +118,7 @@ export default function BridgePage() {
         <section className="section-shell" style={{ paddingBottom: 72 }}>
           <div className="section-heading reveal">
             <span className="eyebrow">Octra → Ethereum</span>
-            <h2>Bridge to Ethereum</h2>
+            <h2>Bridge OCT to Ethereum</h2>
             <p>
               Locking OCT happens in the Octra Wallet app, where the lock is signed
               with your Octra wallet. The wOCT does not arrive by itself — once the
@@ -135,7 +136,7 @@ export default function BridgePage() {
             </div>
             <div className="bridge-send-actions">
               <Link className="button button-primary" href="/">
-                <Download aria-hidden="true" /> Get Octra Wallet
+                <Download aria-hidden="true" /> Download Octra Wallet
               </Link>
               <a
                 className="button button-ghost"
@@ -143,7 +144,7 @@ export default function BridgePage() {
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                Source on GitHub <ArrowRight className="icon-sm" aria-hidden="true" />
+                Octra Wallet source on GitHub <ArrowRight className="icon-sm" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -154,7 +155,7 @@ export default function BridgePage() {
         <section className="section-shell" style={{ paddingBottom: 72 }}>
           <div className="section-heading reveal">
             <span className="eyebrow">Transfer status</span>
-            <h2>Track a transfer</h2>
+            <h2>Track a bridge transfer</h2>
             <p>
               Bridging back is automatic — the OCT arrives on its own, and there is
               nothing to claim and no action needed. This tracker only shows where
@@ -170,7 +171,7 @@ export default function BridgePage() {
       <section className="section-shell" style={{ paddingBottom: 72 }}>
         <div className="section-heading reveal">
           <span className="eyebrow">How it works</span>
-          <h2>One bridge, two shapes</h2>
+          <h2>How the OCT bridge works</h2>
           <p>The two directions are not symmetric — the return trip is automatic, the way out ends with a claim.</p>
         </div>
         <div className="direction-grid reveal">
@@ -217,7 +218,7 @@ export default function BridgePage() {
       <section className="section-shell" style={{ paddingBottom: 84 }}>
         <div className="section-heading reveal">
           <span className="eyebrow"><Lock className="icon-sm" aria-hidden="true" /> Questions</span>
-          <h2>Bridge FAQ</h2>
+          <h2>OCT bridge questions</h2>
         </div>
         <div className="faq-page-list reveal">
           <FaqAccordion items={FAQS} />

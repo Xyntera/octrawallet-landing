@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-description: Install Octra Wallet and create or import your first wallet.
+title: Getting Started with Octra Wallet
+description: Download Octra Wallet for Android or desktop, create a wallet, back up the seed phrase, or import an existing wallet.
 section: Basics
 order: 1
 ---
@@ -13,7 +13,7 @@ order: 1
 
 ## Install the APK
 
-1. Download `Octra-Wallet-v1.4.0-android.apk` from [GitHub Releases](https://github.com/Xyntera/Octra-Wallet/releases)
+1. Download `Octra-Wallet-v1.4.1-android.apk` from [GitHub Releases](https://github.com/Xyntera/Octra-Wallet/releases)
 2. On Android: **Settings → Apps → Special app access → Install unknown apps** — enable for your browser or Files app
 3. Open the APK file and tap **Install**
 
@@ -34,6 +34,6 @@ Tap **Import Wallet** on the setup screen, then choose:
 
 ## What's Next
 
-- [PVAC Privacy Operations](/docs/privacy-operations) — encrypt, decrypt, and stealth send
-- [Portfolio Tab](/docs/portfolio-tab) — live OCT/USD tracking
-- [Multi-Wallet Management](/docs/multi-wallet) — create and manage multiple wallets
+- [PVAC privacy operations](/docs/privacy-operations) — encrypt, decrypt, stealth send, scan and claim
+- [Portfolio tab](/docs/portfolio-tab) — live OCT/USD price and 7-day chart
+- [Multiple wallets](/docs/multi-wallet) — create, import and switch wallets

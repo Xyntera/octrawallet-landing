@@ -54,9 +54,8 @@ export const metadata: Metadata = {
   description:
     'Octra Wallet is a free, open-source wallet for Octra (OCT) on Android, Windows, macOS and Linux. Private balances and stealth transfers run on your device. No wallet server, keys stay with you.',
   keywords: [
-    'Octra wallet', 'OCT wallet', 'Octra wallet download', 'PVAC wallet', 'privacy crypto wallet',
-    'non-custodial wallet', 'stealth transfers', 'Octra Network', 'OCT cryptocurrency', 'Circles viewer',
-    'oct://', 'Web3 wallet', 'crypto wallet Android', 'crypto wallet desktop', 'open source wallet',
+    'Octra wallet', 'OCT wallet', 'download Octra wallet', 'private crypto wallet',
+    'PVAC', 'stealth transfer', 'encrypted balance', 'Octra Circles', 'OCT bridge',
   ],
   authors: [{ name: 'Xyntera', url: 'https://github.com/Xyntera' }],
   creator: 'Xyntera',

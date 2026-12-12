@@ -1,12 +1,12 @@
 ---
-title: "Understanding PVAC: How Octra's On-Device Privacy Works"
+title: "PVAC Explained: Private Balances and Stealth Transfers on Octra"
 date: "2026-04-20"
-description: "A deep dive into PVAC (Private Value and Computation) — how it encrypts balances, enables stealth transfers, and why running it on-device matters."
+description: "PVAC (Private Value and Computation) encrypts OCT balances and enables stealth transfers. Octra Wallet runs the proofs on your phone, not on a server."
 author: Glaqz
 tags: [privacy, pvac, technical]
 ---
 
-PVAC (Private Value and Computation) is the privacy layer built into the Octra network. Here's how it works and why Octra Wallet runs it natively on your phone.
+PVAC (Private Value and Computation) is the privacy layer built into the Octra network. Here is how it works, and why Octra Wallet runs it on your phone.
 
 ## What PVAC Does
 
@@ -22,13 +22,13 @@ PVAC lets you move value between these two states:
 3. **Stealth send** — transfer private OCT to a recipient without revealing the amount or recipient on-chain
 4. **Scan & claim** — discover stealth outputs sent to you and bring them into your balance
 
-## Why On-Device Matters
+## Why on-device matters
 
 Every PVAC proof involves cryptographic computation that takes 1–5 seconds on a modern phone. **Octra Wallet compiles the PVAC C++ library into the APK** as `liboctra_core.so` and calls it via Dart FFI.
 
 This means:
 - Your private keys never leave the device
-- No PVAC server can be surveilled or seized
+- There is no PVAC server to watch or seize
 - Proofs are generated locally without network round trips
 
 ## The Background Isolate Pattern

@@ -4,11 +4,11 @@ import { getAllBlogPosts } from '@/lib/content';
 import { Calendar, Clock, ArrowRight, PenLine } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Blog',
-  description: 'News, tutorials, and updates about Octra Wallet — PVAC privacy, release notes, and the Octra network.',
+  title: { absolute: 'Octra Wallet Blog — Releases, PVAC Privacy and Octra News' },
+  description: 'Octra Wallet release notes and plain-language posts on PVAC privacy, stealth transfers, Circles and OctraStudio.',
   alternates: { canonical: 'https://octrawallet.com/blog' },
-  openGraph: { title: 'Blog | Octra Wallet', description: 'News, tutorials, and updates about Octra Wallet — PVAC privacy, release notes, and the Octra network.', url: 'https://octrawallet.com/blog', type: 'website' },
-  twitter: { card: 'summary_large_image', title: 'Blog | Octra Wallet', description: 'News, tutorials, and updates about Octra Wallet and the Octra network.' },
+  openGraph: { title: 'Octra Wallet Blog — Releases, PVAC Privacy and Octra News', description: 'Release notes and plain-language posts on PVAC privacy, stealth transfers, Circles and OctraStudio.', url: 'https://octrawallet.com/blog', type: 'website' },
+  twitter: { card: 'summary_large_image', title: 'Octra Wallet Blog', description: 'Release notes, PVAC privacy, stealth transfers, Circles and OctraStudio.' },
 };
 
 function formatDate(d: string) {
@@ -23,8 +23,8 @@ export default async function BlogPage() {
       <div className="section-shell">
         <div className="page-hero reveal">
           <span className="eyebrow"><PenLine className="icon-sm" aria-hidden="true" /> Blog</span>
-          <h1>News &amp; Updates</h1>
-          <p>Release announcements, tutorials, and deep dives on PVAC privacy and the Octra network.</p>
+          <h1>Octra Wallet blog</h1>
+          <p>Release notes and plain-language posts on PVAC privacy, stealth transfers and building on Octra.</p>
         </div>
 
         {posts.length === 0 ? (

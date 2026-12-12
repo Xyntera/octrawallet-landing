@@ -1,11 +1,11 @@
 ---
-title: Portfolio Tab
-description: Live OCT/USD price, 7-day chart, and per-wallet value breakdown.
+title: Portfolio Tab — Live OCT Price in Octra Wallet
+description: "See your OCT in dollars — live CoinGecko price, 7-day OCT/USD chart, 24h change and a per-wallet breakdown."
 section: Features
 order: 3
 ---
 
-The Portfolio tab was added in **v1.0.2** and shows the real-time USD value of your OCT holdings.
+The Portfolio tab was added in **v1.0.2** and shows the USD value of your OCT at the current price.
 
 ## What's Shown
 

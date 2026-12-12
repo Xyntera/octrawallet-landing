@@ -15,11 +15,11 @@ const COLUMNS: {
   {
     title: 'Product',
     links: [
-      { label: 'OctraStudio', href: '/studio' },
-      { label: 'Bridge', href: '/bridge' },
-      { label: 'Changelog', href: '/changelog' },
+      { label: 'OctraStudio IDE', href: '/studio' },
+      { label: 'OCT Bridge', href: '/bridge' },
+      { label: 'Wallet changelog', href: '/changelog' },
       {
-        label: 'Releases',
+        label: 'GitHub releases',
         href: 'https://github.com/Xyntera/Octra-Wallet/releases',
         external: true,
       },
@@ -28,10 +28,10 @@ const COLUMNS: {
   {
     title: 'Resources',
     links: [
-      { label: 'Docs', href: '/docs' },
+      { label: 'Documentation', href: '/docs' },
       { label: 'Blog', href: '/blog' },
-      { label: 'FAQ', href: '/faq' },
-      { label: 'Privacy', href: '/privacy' },
+      { label: 'Wallet FAQ', href: '/faq' },
+      { label: 'Privacy policy', href: '/privacy' },
     ],
   },
   {
@@ -77,8 +77,8 @@ export default function Footer() {
             <SignatureMotion file="13-brand.svg" className="footer-brand-motion"
               alt="Animated Octra brand mark: the OCT ring in motion" />
             <p className="footer-tagline">
-              The free, open-source PVAC privacy wallet for Octra (OCT) —
-              Android &amp; desktop, keys and amounts on your device.
+              Free, open-source wallet for Octra (OCT) on Android and desktop.
+              Private balances and stealth transfers, keys on your device.
             </p>
             <div className="footer-socials">
               <a

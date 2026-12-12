@@ -1,47 +1,44 @@
 ---
-title: "Octra Wallet v1.2.0: Desktop Arrives with Production-Ready Signing"
+title: "Octra Wallet v1.2.0 — Desktop Apps for Windows, macOS and Linux"
 date: "2026-06-18"
-description: "Octra Wallet v1.2.0 brings the non-custodial privacy wallet to Windows, macOS, and Linux with native installers and properly signed production builds."
+description: "Octra Wallet v1.2.0 adds signed desktop builds for Windows, macOS and Linux, with native installers and a signed Android APK."
 author: Glaqz
 tags: [release, desktop]
 ---
----
 
-## Octra Wallet v1.2.0: Desktop Arrives with Production-Ready Signing
-
-**June 18, 2026** — We're excited to announce Octra Wallet v1.2.0, a major milestone that brings the non-custodial privacy wallet to Windows, macOS, and Linux with proper production builds.
+**June 18, 2026** — Octra Wallet v1.2.0 adds desktop builds for Windows, macOS and Linux, with signed installers.
 
 ## What's New
 
-Octra Wallet is now a truly cross-platform wallet. Whether you're on Android, Windows, macOS, or Linux, you can securely manage OCT tokens and privacy operations with the same trusted, open-source codebase.
+The same wallet now runs on Android, Windows, macOS and Linux, from the same open-source code.
 
-### 1. Native Installers for All Desktop Platforms
+### 1. Native installers
 
-**Windows**: Download the NSIS `.exe` installer and get a standard Windows install experience — the app lands in `Program Files`, shortcuts appear in your Start Menu and Desktop, and uninstall works through Settings → Apps like any native app.
+**Windows**: Download the NSIS `.exe` installer and the app installs to `Program Files`, adds Start Menu and Desktop shortcuts, and uninstalls through Settings → Apps.
 
-**macOS**: We've paired the existing `.zip` with a proper `.dmg` disk image. Drag Octra Wallet to your Applications folder the macOS way. Targets Apple Silicon (arm64); Intel users can build locally from source.
+**macOS**: There is a `.dmg` next to the existing `.zip`. Drag Octra Wallet to Applications. Targets Apple Silicon (arm64); Intel users can build locally from source.
 
-**Linux**: Debian/Ubuntu users get a proper `.deb` package. `sudo dpkg -i` and launch from your Applications menu. We've also kept the portable `.tar.gz` for other distributions.
+**Linux**: Debian/Ubuntu users get a `.deb` package. `sudo dpkg -i` and launch from your Applications menu. We've also kept the portable `.tar.gz` for other distributions.
 
-All installers include proper application identities and system integration — no more "just extract and run from a random folder."
+Installers register the app with the system, so it shows up like any other installed program.
 
-### 2. Release APK Now Properly Signed
+### 2. Signed release APK
 
-The Android APK is now signed with a production 4096-bit RSA keystore (stored securely in CI), not debug keys. This is what you need for app store submission and trusted sideloading.
+The Android APK is signed with a 4096-bit RSA keystore held in CI, not debug keys.
 
-Existing Android users: your wallet data is unaffected. The secure storage is keyed by content, not by package metadata, so upgrading is seamless.
+Existing Android users: your wallet data is unaffected. The secure storage is keyed by content, not by package metadata, so your data carries over.
 
 ### 3. Correct Package ID: com.octrawalllet
 
-All platforms now use the proper reverse-domain package identifier: `com.octrawalllet`. We've retired the placeholder `com.example.ouqro_wallet` that shipped in earlier versions.
+All platforms now use the package id `com.octrawalllet`, replacing the placeholder from early builds.
 
 If you were testing v1.0.x or v1.1.x on Android, your wallet data will migrate automatically — it's stored by key material, not by app ID.
 
 ## Who This Is For
 
-If you own OCT tokens and you value control over your keys, Octra Wallet is built for you. The entire wallet core runs on your device — no servers, no key escrow, no hot wallets holding your tokens. All privacy operations (PVAC crypto) execute locally through the native wallet-core bridge.
+If you hold OCT and want control of your keys, this is the wallet. The core runs on your device: no server, no key escrow, PVAC operations local.
 
-Developers building on the Octra Network also benefit: test and interact with the blockchain without relying on web wallets or centralized services.
+Developers can test against the network without a web wallet.
 
 ## Installation
 
@@ -61,18 +58,18 @@ Downloads are available on the [Releases page](https://github.com/Xyntera/Octra-
 
 Octra Wallet continues to use the same proven architecture:
 
-- **Flutter UI** for a smooth, native-feeling 60fps experience across all platforms
+- **Flutter UI** for the interface on all platforms
 - **Native wallet-core** (C++ PVAC backend) compiled as shared libraries and linked via Dart FFI
 - **flutter_secure_storage** for encrypted local key storage
 - **Zero servers** — everything runs on your device
 
-The upgrade from v1.1.x to v1.2.0 doesn't change the core wallet logic, just how the app is packaged and distributed.
+Wallet logic is unchanged from v1.1.x. Packaging and distribution are what changed.
 
 ## Open Source & Community
 
-Octra Wallet is GPL-2.0-or-later with OpenSSL linking permission. [The full source is on GitHub](https://github.com/Xyntera/Octra-Wallet), and we welcome contributions, security reports, and feature requests.
+Octra Wallet is GPL-2.0-or-later with OpenSSL linking permission. [The full source is on GitHub](https://github.com/Xyntera/Octra-Wallet), Contributions and security reports are welcome.
 
-**Security**: If you find a vulnerability, please email [security@octrawalllet.com](mailto:security@octrawalllet.com) or open a report via [SECURITY.md](http://SECURITY.md) on GitHub.
+**Security**: If you find a vulnerability, open a report via [SECURITY.md](https://github.com/Xyntera/Octra-Wallet/blob/main/SECURITY.md) on GitHub.
 
 ## What's Next
 
@@ -83,7 +80,7 @@ We're working on:
 - Advanced privacy operation batching
 - Improved fee estimation
 
-Follow updates on [GitHub](https://github.com/Xyntera/Octra-Wallet) or [@octrawalllet](https://x.com/octrawalllet).
+Follow updates on [GitHub](https://github.com/Xyntera/Octra-Wallet) or [@octrawallet](https://x.com/octrawallet).
 
 ---
 
@@ -91,4 +88,4 @@ Follow updates on [GitHub](https://github.com/Xyntera/Octra-Wallet) or [@octrawa
 
 **Report issues:** [GitHub Issues](https://github.com/Xyntera/Octra-Wallet/issues)
 
-**Learn more:** [octrawalllet.com](http://octrawalllet.com)
+**Learn more:** [octrawallet.com](https://octrawallet.com)

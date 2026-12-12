@@ -1,11 +1,11 @@
 ---
-title: Multi-Wallet Management
-description: Create, import, rename, and manage multiple wallets in one app.
+title: Multiple Wallets in Octra Wallet
+description: Create, import, rename and switch between multiple Octra wallets, including watch-only wallets, in one app.
 section: Features
 order: 4
 ---
 
-Octra Wallet supports multiple wallets in a single app instance. Each wallet has its own address, balance, history, and PVAC state.
+Octra Wallet holds multiple wallets in one app. Each wallet has its own address, balance, history, and PVAC state.
 
 ## Adding a Wallet
 
@@ -17,14 +17,14 @@ Tap the wallet switcher icon (top-right on the Home tab) → **Add Wallet**, the
 
 ## Switching Wallets
 
-Tap the wallet name in the header or use the wallet switcher sheet. Switching is instant — balances and history reload for the selected wallet automatically.
+Tap the wallet name in the header or use the wallet switcher sheet. Switching takes one tap. Balances and history reload for the wallet you picked.
 
 ## Renaming & Colors
 
 In the wallet switcher, long-press a wallet (or tap the edit icon) to:
 
 - **Rename** the wallet
-- **Assign a color** for easy visual identification
+- **Assign a colour** so wallets are easy to tell apart
 
 ## Exporting / Backing Up
 

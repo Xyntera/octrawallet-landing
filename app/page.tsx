@@ -18,10 +18,27 @@ import SignatureMotion from '@/components/SignatureMotion';
 import LivePrice from '@/components/LivePrice';
 
 export const metadata: Metadata = {
-  title: 'Octra Wallet — Download | Native PVAC Crypto Wallet for Octra Network',
+  title: 'Octra Wallet — Download the Private Wallet for Octra (OCT)',
   description:
-    'Download Octra Wallet, the free open-source wallet for Octra (OCT) on Android, Windows, macOS and Linux. Private balances and stealth transfers run on your device — no wallet server.',
+    'Download Octra Wallet free for Android, Windows, macOS and Linux. Hold OCT, encrypt a private balance and send stealth transfers with PVAC proofs made on your device.',
+  keywords: [
+    'Octra wallet', 'download Octra wallet', 'OCT wallet', 'private crypto wallet',
+    'PVAC', 'stealth transfer', 'encrypted balance', 'Octra Circles',
+  ],
   alternates: { canonical: 'https://octrawallet.com/' },
+  openGraph: {
+    title: 'Octra Wallet — Download the Private Wallet for Octra (OCT)',
+    description:
+      'Free, open-source Octra wallet for Android and desktop. Private balances, stealth transfers and Circles, with keys on your device.',
+    url: 'https://octrawallet.com/',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Octra Wallet — Download the Private Wallet for Octra (OCT)',
+    description:
+      'Hold OCT, encrypt a private balance and send stealth transfers. Free for Android and desktop, keys on your device.',
+  },
 };
 
 const APK_URL =
@@ -51,26 +68,26 @@ const BETA_STUDIO_DOWNLOADS = [
 ];
 
 const faqs = [
-  { q: 'What is Octra Wallet?', a: 'Octra Wallet is a free, open-source wallet for the Octra (OCT) cryptocurrency network, on Android and desktop (Windows, macOS, Linux). It bundles native PVAC privacy libraries directly in the app so all privacy operations run locally — no server needed.' },
+  { q: 'What is Octra Wallet?', a: 'Octra Wallet is a free, open-source wallet for the Octra (OCT) cryptocurrency network, on Android and desktop (Windows, macOS, Linux). The PVAC privacy library is built into the app, so privacy operations run on your device. There is no wallet server.' },
   { q: 'How do I install Octra Wallet on Android?', a: 'Download the APK from GitHub Releases. In Settings → Apps → Special app access → Install unknown apps, enable it for your browser or Files app. Open the APK and tap Install. Requires Android 6.0+.' },
-  { q: 'What is PVAC and why does it matter?', a: "PVAC (Private Value and Computation) is Octra's on-chain privacy system. It lets you encrypt OCT into a private shielded balance and send stealth transfers that only the recipient can discover. Octra Wallet runs PVAC proofs natively on your phone — no cloud, no server." },
+  { q: 'What is PVAC and why does it matter?', a: "PVAC (Private Value and Computation) is Octra's on-chain privacy system. It lets you encrypt OCT into a private shielded balance and send stealth transfers that only the recipient can discover. Octra Wallet makes PVAC proofs on your phone. No cloud service sees them." },
   { q: 'What are privacy computations?', a: "Privacy computations are programs working on encrypted values instead of exposed ones. Octra is an HFHE network with public and encrypted state side by side, so a value does not have to be revealed to be used: balances can be checked, transfers validated, and Circles — Octra's HFHE programs — are built to run on private state. In the wallet, every PVAC proof behind those computations is generated on your device by the native library inside the app." },
-  { q: 'Is Octra Wallet safe? Who holds my keys?', a: 'Fully non-custodial. Your private keys and seed phrase never leave your device. They are stored in Android\'s encrypted secure storage. The full source is auditable on GitHub and every APK is built by public CI.' },
-  { q: 'What are Circles?', a: 'Circles are Octra\'s private app spaces (oct:// resources). Octra Wallet v1.4.0 adds the first mobile Circles viewer: paste or scan a circle id to inspect its public identity and program info — read-only, directly from the node.' },
-  { q: 'Does Octra Wallet work on both mainnet and devnet?', a: 'Yes. The wallet ships a dual-profile PVAC core: mainnet and devnet currently run different node generations and need different PVAC key formats, and the app automatically routes each privacy operation to the right profile when you switch networks.' },
-  { q: 'Does Octra Wallet support multiple wallets?', a: 'Yes — create, import, or add watch-only wallets. Each has its own name, colour, and history. Switching is instant and all data is scoped to the active wallet.' },
+  { q: 'Is Octra Wallet safe? Who holds my keys?', a: 'Yes, if you keep your seed phrase safe. Octra Wallet is non-custodial: keys and seed phrase stay in encrypted storage on your device. The source is on GitHub and every APK is built by public CI.' },
+  { q: 'What are Circles?', a: 'Circles are Octra\'s private app spaces (oct:// resources). Since v1.4.0 the wallet has a mobile Circles viewer. Paste or scan a circle id to read its public identity and program info from the node. It is read-only.' },
+  { q: 'Does Octra Wallet work on both mainnet and devnet?', a: 'Yes. Mainnet and devnet use different PVAC key formats, so the wallet carries both profiles and picks the right one for the network you select.' },
+  { q: 'Does Octra Wallet support multiple wallets?', a: 'Yes. Create, import or add watch-only wallets. Each has its own name, colour and history, and switching takes one tap.' },
   { q: 'What is the Portfolio tab?', a: 'Added in v1.2.0. It shows your total OCT holdings in USD at the live CoinGecko price, an interactive 7-day OCT/USD chart, 24h change badge, and individual wallet USD breakdowns.' },
-  { q: 'Which Android versions are supported?', a: 'Android 6.0 (API 23) and above. The APK ships as arm64-v8a + x86_64 fat binary — covering virtually all modern Android phones and tablets.' },
+  { q: 'Which Android versions are supported?', a: 'Android 6.0 (API 23) or newer. The APK covers arm64-v8a and x86_64, so it runs on current Android phones and tablets.' },
   { q: 'How do I back up my wallet?', a: 'Tap the menu icon (top-right) on the Home tab → Export. Copy your private key or 12-word seed phrase and store it offline. There is no recovery option if you lose it.' },
-  { q: 'Will Octra Wallet be on the Google Play Store?', a: 'Play Store distribution is planned. For now, sideload the APK from GitHub Releases. It is signed, CI-built, and production-ready.' },
+  { q: 'Will Octra Wallet be on the Google Play Store?', a: 'Not yet. For now, install the signed APK from GitHub Releases. It is built by public CI.' },
 ];
 
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebSite', '@id': 'https://octrawallet.com/#website', url: 'https://octrawallet.com/', name: 'Octra Wallet', publisher: { '@id': 'https://octrawallet.com/#organization' } },
-    { '@type': 'Organization', '@id': 'https://octrawallet.com/#organization', name: 'Octra Wallet', url: 'https://octrawallet.com/', sameAs: ['https://github.com/Xyntera/Octra-Wallet'] },
-    { '@type': 'SoftwareApplication', name: 'Octra Wallet', operatingSystem: 'Android 6.0+, Windows 10+, macOS 11+, Linux', applicationCategory: 'FinanceApplication', softwareVersion: '1.4.1', downloadUrl: APK_URL, url: 'https://octrawallet.com/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
+    { '@type': 'Organization', '@id': 'https://octrawallet.com/#organization', name: 'Octra Wallet', url: 'https://octrawallet.com/', sameAs: ['https://github.com/Xyntera/Octra-Wallet', 'https://x.com/octrawallet'] },
+    { '@type': 'SoftwareApplication', name: 'Octra Wallet', operatingSystem: 'Android 6.0+, Windows 10+, macOS 11+, Linux', applicationCategory: 'FinanceApplication', softwareVersion: '1.4.1', downloadUrl: APK_URL, url: 'https://octrawallet.com/', isAccessibleForFree: true, license: 'https://www.gnu.org/licenses/gpl-2.0.html', featureList: ['Private PVAC balance', 'Stealth transfers', 'Privacy computations', 'Circles viewer', 'OCT to wOCT bridge', 'Multiple wallets'], offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
     { '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ],
 };
@@ -143,31 +160,31 @@ function CarouselSection({
 const WALLET_SLIDES: Slide[] = [
   {
     title: 'Your money, public and private.',
-    desc: 'Public balance and PVAC-encrypted private balance side by side, with every action one tap away — the Home screen as it really looks.',
+    desc: 'Public balance and PVAC-encrypted private balance on one screen. Send, receive, encrypt and decrypt are one tap away.',
     variant: 'cream',
     img: { src: '/assets/ss-home.jpg', alt: 'Octra Wallet Home screen: 1139 OCT public balance, 137 OCT private balance, Send Receive Encrypt Decrypt action buttons' },
   },
   {
-    title: 'A portfolio that keeps up.',
-    desc: 'Live OCT/USD price from CoinGecko, an interactive 7-day chart, a 24h change indicator, and a per-wallet dollar breakdown on every refresh.',
+    title: 'Your OCT, priced live.',
+    desc: 'Live OCT/USD price from CoinGecko, a 7-day chart, 24h change, and the dollar value of each wallet.',
     variant: 'lav',
     motion: { file: '03-portfolio.svg', alt: 'Animated illustration of a live portfolio with price chart and wallet breakdown' },
   },
   {
     title: 'History you can actually read.',
-    desc: 'OctraScan-backed history scoped to the active wallet — transfers in and out, stealth claims, encrypt and decrypt operations, with one-tap explorer links.',
+    desc: 'History for the active wallet: transfers, stealth claims, encrypt and decrypt, each with a link to OctraScan.',
     variant: 'yellow',
     motion: { file: '11-history.svg', alt: 'Animated illustration of clear transaction history with public and private activity' },
   },
   {
     title: 'Every wallet, one tap away.',
-    desc: 'HD wallets with derived accounts, watch-only addresses, names and colours. Create, import, export and switch instantly — data stays scoped to the active wallet.',
+    desc: 'HD wallets, derived accounts and watch-only addresses, with names and colours. History stays with the wallet you picked.',
     variant: 'pink',
     motion: { file: '04-wallets.svg', alt: 'Animated illustration of switching between wallets, including watch-only accounts' },
   },
   {
     title: 'Send without showing.',
-    desc: 'Stealth transfers composed and proven on your phone. The recipient is the only one who can find them.',
+    desc: 'Stealth transfers are built and proven on your phone. Only the recipient can find the payment.',
     variant: 'black',
     motion: { file: '02-stealth.svg', alt: 'Animated illustration of a stealth transfer from sender to recipient, sent privately' },
   },
@@ -176,32 +193,32 @@ const WALLET_SLIDES: Slide[] = [
 const MOVE_SLIDES: Slide[] = [
   {
     title: 'Send to one, or five at once.',
-    desc: 'Sign and submit OCT transfers directly from the app. Batch up to 5 recipients with correct sequential nonces in one flow.',
+    desc: 'Send OCT from the app, or pay up to 5 recipients in one batch. Nonces are handled for you.',
     variant: 'lav',
     motion: { file: '12-bulk.svg', alt: 'Animated illustration of batch sending to multiple recipients in one flow' },
   },
   {
     title: 'Swap without leaving.',
-    desc: 'Swap OCT on the integrated DEX with live quotes and price-impact checks — and a contacts address book for the sends you repeat.',
+    desc: 'Swap OCT in the built-in DEX. You see the quote and price impact before you confirm.',
     variant: 'cream',
     motion: { file: '05-swap.svg', alt: 'Animated illustration of exchanging OCT in one swap flow with a quote' },
     badge: 'New in v1.3.0',
   },
   {
     title: 'Bridge to wOCT, and back.',
-    desc: 'Bridge OCT to wrapped OCT (wOCT) without leaving the wallet, and bridge back when you are ready.',
+    desc: 'Bridge OCT to wrapped OCT (wOCT) on Ethereum, and bridge back to Octra when you want.',
     variant: 'yellow',
     motion: { file: '06-bridge.svg', alt: 'Animated illustration of bridging OCT to wrapped OCT and back' },
   },
   {
     title: 'Any token, by address.',
-    desc: 'Import any Octra token by contract address, view live balances, send token transfers, and swipe away the ones you no longer need.',
+    desc: 'Add any Octra token by contract address, check its balance and send it. Swipe to remove tokens you are done with.',
     variant: 'pink',
     Icon: Coins,
   },
   {
-    title: 'The right fee, every time.',
-    desc: 'The recommended fee is fetched per operation type before every submit — always paying the right amount, never overpaying.',
+    title: 'Fees checked before you send.',
+    desc: 'The wallet fetches the recommended fee for each operation before you submit, so you do not guess.',
     variant: 'black',
     Icon: Zap,
   },
@@ -210,32 +227,32 @@ const MOVE_SLIDES: Slide[] = [
 const SECURITY_SLIDES: Slide[] = [
   {
     title: 'Privacy operations, on-device.',
-    desc: 'Register your PVAC key, encrypt public OCT to a private balance, decrypt back, send stealth transfers, scan outputs and claim — all on-device. A dual-profile core keeps privacy working on both mainnet and devnet.',
+    desc: 'Register a PVAC key, encrypt OCT, decrypt it, send stealth transfers, scan and claim — all on your device, on mainnet and devnet.',
     variant: 'cream',
     motion: { file: '07-pvac.svg', alt: 'Animated illustration of the native PVAC core generating a proof on-device' },
   },
   {
     title: 'Locked to you alone.',
-    desc: 'A brand-matched lock screen with a 4-digit PIN, optional fingerprint or face unlock, configurable auto-lock, and brute-force lockout with seed-phrase recovery.',
+    desc: '4-digit PIN, fingerprint or face unlock if you want it, auto-lock timing, and lockout after repeated wrong PINs.',
     variant: 'pink',
     Icon: Fingerprint,
   },
   {
     title: 'Circles, on mobile first.',
-    desc: 'Paste or scan a circle id or oct:// URI to inspect a circle\'s public identity, program info and objects — read-only, straight from the node.',
+    desc: 'Paste or scan a circle id or oct:// URI to read its public identity, program info and objects from the node.',
     variant: 'yellow',
     motion: { file: '09-circles.svg', alt: 'Animated illustration of exploring Circles private programs and their objects' },
     badge: 'New in v1.4.0',
   },
   {
-    title: 'Self-custodial means you control your funds.',
-    desc: 'Your private keys and seed phrase never leave your device. They are stored in encrypted secure storage — we never have access.',
+    title: 'Only you hold the keys.',
+    desc: 'Private keys and seed phrase stay in encrypted storage on your device. We never see them and cannot recover them.',
     variant: 'lav',
     motion: { file: '10-custody.svg', alt: 'Animated illustration of self-custody: only you hold the keys' },
   },
   {
-    title: 'Inspect every line of code.',
-    desc: 'The full Flutter source, native C++ bridge and vendored PVAC backend are published on GitHub. Every release APK is produced by a public GitHub Actions workflow — no secret build servers.',
+    title: 'Read the source yourself.',
+    desc: 'Flutter source, native C++ bridge and PVAC backend are on GitHub. Releases are built by public GitHub Actions.',
     variant: 'cream',
     Icon: Shield,
   },
@@ -319,7 +336,7 @@ export default function HomePage() {
         <CarouselSection
           id="features"
           label="Wallet"
-          heading="Everything you need for Octra."
+          heading="Hold, send and hide OCT."
           slides={WALLET_SLIDES}
         />
 
@@ -327,7 +344,7 @@ export default function HomePage() {
         <CarouselSection
           id="move-money"
           label="Move Money"
-          heading="Send, swap, and bridge."
+          heading="Send, swap and bridge OCT."
           slides={MOVE_SLIDES}
         />
 
@@ -336,7 +353,7 @@ export default function HomePage() {
           <div className="section-shell">
             <span className="ph-label">Your security</span>
             <div className="ph-section-head">
-              <h2 id="security-heading">Controlled by you, secured by us.</h2>
+              <h2 id="security-heading">Your keys. Your control.</h2>
             </div>
           </div>
           <div className="section-shell">
@@ -360,9 +377,9 @@ export default function HomePage() {
                 <span className="eyebrow">Privacy Computations</span>
                 <h2 id="pc-heading">Programs that compute on secrets.</h2>
                 <p>
-                  PVAC stands for Private Value <em>and Computation</em>. Most wallets hide a
-                  balance. Octra goes further: values stay encrypted while they are being
-                  used, so a program can check, move and work on them without ever seeing them.
+                  PVAC means Private Value <em>and Computation</em>. A value can stay
+                  encrypted while a program checks it, moves it or computes on it.
+                  The program works on the ciphertext. It never sees the number.
                 </p>
               </div>
 
@@ -398,9 +415,9 @@ export default function HomePage() {
               </div>
               <div className="pc-grid mg-stagger">
                 {[
-                  { Icon: Cpu, tag: 'On-device', title: 'Proofs computed on your phone', desc: 'Every PVAC proof is generated by the native library inside the app — one to five seconds on a modern phone, with no server round-trip and no key ever leaving the device.' },
-                  { Icon: LockKeyhole, tag: 'PVAC', title: 'Encrypted while in use', desc: 'Encrypt, decrypt, stealth send, scan and claim all work on ciphertext. Amounts and recipients are not exposed on-chain for anyone to read while the computation runs.' },
-                  { Icon: Hexagon, tag: 'Circles · HFHE', title: 'Programs on private state', desc: 'Octra is an HFHE network — public and encrypted state side by side. Circles are its programs, built to run on encrypted state. View them on mobile today, and build them with OctraStudio.' },
+                  { Icon: Cpu, tag: 'On-device', title: 'Proofs computed on your phone', desc: 'Proofs are made by the native library in the app, in about one to five seconds on a current phone. No server round-trip. No key leaves the device.' },
+                  { Icon: LockKeyhole, tag: 'PVAC', title: 'Encrypted while in use', desc: 'Encrypt, decrypt, stealth send, scan and claim all work on ciphertext, so amounts are not sitting on-chain in plain text.' },
+                  { Icon: Hexagon, tag: 'Circles · HFHE', title: 'Programs on private state', desc: 'Octra keeps public and encrypted state side by side. Circles are programs built for that encrypted state. View them in the wallet, build them in OctraStudio.' },
                 ].map(({ Icon, tag, title, desc }) => (
                   <article className="pc-card reveal" key={title}>
                     <div className="feature-icon-wrap" aria-hidden="true"><Icon /></div>
@@ -412,8 +429,8 @@ export default function HomePage() {
               </div>
 
               <p className="pc-note">
-                A value does not have to be revealed to be used. That is the whole idea —
-                and it runs on the phone in your pocket, not on a server you have to trust.
+                A value does not have to be revealed to be used. The proof runs on
+                your phone, not on a server you have to trust.
               </p>
             </div>
 
@@ -432,7 +449,7 @@ export default function HomePage() {
           <div className="section-heading centered">
             <span className="eyebrow">Installation guide</span>
             <h2 id="install-heading">Install Octra Wallet in 3 steps.</h2>
-            <p>No app store required. Sideload in under a minute on any Android 6.0+ device.</p>
+            <p>No app store needed. The APK installs on Android 6.0 and newer.</p>
           </div>
           <div className="steps mg-stagger">
             <article className="step-card reveal">
@@ -464,29 +481,29 @@ export default function HomePage() {
         <section className="architecture section-shell reveal" id="architecture" aria-labelledby="arch-heading">
           <div className="section-heading centered">
             <span className="eyebrow">Architecture</span>
-            <h2 id="arch-heading">No server. No custodian. No compromise.</h2>
-            <p>Flutter owns the interface. Native libraries own the crypto. Long PVAC operations run in background isolates so the UI never freezes.</p>
+            <h2 id="arch-heading">No wallet server. No custodian.</h2>
+            <p>Flutter runs the interface. Native code runs the crypto. Long PVAC work runs in the background, so the app stays responsive.</p>
           </div>
           <div className="pipeline mg-stagger">
             <article className="pipeline-step reveal">
               <span className="step-num">01</span>
               <div className="feature-icon-wrap small" aria-hidden="true"><Smartphone /></div>
               <h3>Flutter UI</h3>
-              <p>Wallet state, screens, portfolio, history, QR flows, and all user confirmations.</p>
+              <p>Screens, portfolio, history, QR codes and every confirmation you tap.</p>
             </article>
             <div className="pipeline-arrow" aria-hidden="true" />
             <article className="pipeline-step reveal" style={{ animationDelay: '.1s' }}>
               <span className="step-num">02</span>
               <div className="feature-icon-wrap small" aria-hidden="true"><Cable /></div>
               <h3>Dart FFI bridge</h3>
-              <p>Stable JSON command surface between Dart and native C++. Runs in a serialized background isolate.</p>
+              <p>JSON commands between Dart and native C++, run one at a time in the background.</p>
             </article>
             <div className="pipeline-arrow" aria-hidden="true" />
             <article className="pipeline-step reveal" style={{ animationDelay: '.2s' }}>
               <span className="step-num">03</span>
               <div className="feature-icon-wrap small" aria-hidden="true"><Cpu /></div>
               <h3>Native PVAC</h3>
-              <p>Vendored C++ PVAC backend packaged as <span className="mono">liboctra_core.so</span> — runs 100% on device.</p>
+              <p>The C++ PVAC backend ships as <span className="mono">liboctra_core.so</span> and runs on the device.</p>
             </article>
           </div>
         </section>
@@ -506,12 +523,12 @@ export default function HomePage() {
         <section className="section-shell faq-section reveal" id="faq" aria-labelledby="faq-heading">
           <div className="section-heading centered">
             <span className="eyebrow">FAQ</span>
-            <h2 id="faq-heading">Frequently asked questions.</h2>
+            <h2 id="faq-heading">Octra Wallet questions, answered.</h2>
           </div>
           <FaqAccordion items={faqs} />
           <p style={{ textAlign: 'center', marginTop: '24px' }}>
             <Link href="/faq" className="ph-link" style={{ fontWeight: 700, fontSize: '0.9rem' }}>
-              View all FAQs →
+              Read all Octra Wallet FAQs →
             </Link>
           </p>
         </section>
@@ -555,7 +572,7 @@ export default function HomePage() {
               </div>
               <p className="pm-download-foot">
                 Signed, CI-built releases from GitHub.{' '}
-                <a href="https://github.com/Xyntera/Octra-Wallet/releases/latest" target="_blank" rel="noreferrer noopener">Release notes</a>
+                <a href="https://github.com/Xyntera/Octra-Wallet/releases/latest" target="_blank" rel="noreferrer noopener">Octra Wallet release notes on GitHub</a>
               </p>
             </div>
           </div>
@@ -568,16 +585,13 @@ export default function HomePage() {
               <span className="eyebrow">Beta · Pre-release</span>
               <h2 id="beta-heading">Try the beta — and meet OctraStudio.</h2>
               <p>
-                <strong>Octra Wallet v1.5.0-beta.4</strong> fixes the Windows circle
-                browser and adds the bridge back (wOCT → OCT) with burn tracking, on
-                top of beta.1's Circles finish, passcode vault, watch-only wallets
-                and encrypted backups.{' '}
-                <strong>OctraStudio v1.1.0-beta.3</strong> makes every surface one
-                design: the Wallet tab, Developer Tools, Circle Studio and Circle
-                Manager are rebuilt natively in the workbench language, on top of
-                the fixed editor — plus a 31-tool AI agent with permission gates
-                that can build, publish circles and transact under your approval,
-                and a connection for Muse in your chat.
+                <strong>Octra Wallet v1.5.0-beta.4</strong> adds the bridge back
+                (wOCT → OCT) with burn tracking and fixes the Windows circle
+                browser. <strong>OctraStudio v1.1.0-beta.3</strong>, in the same
+                release, rebuilds the Wallet tab, Developer Tools, Circle Studio
+                and Circle Manager in one workbench design. Its AI agent can build
+                and publish circles only with your approval, and Studio Bridge
+                connects Muse in your chat.
               </p>
             </div>
             <div className="ph-beta-actions">
@@ -604,7 +618,7 @@ export default function HomePage() {
                 Beta release page — all files + checksums
               </a>
               <Link className="button button-ghost" href="/studio">
-                Explore OctraStudio
+                OctraStudio — the Octra IDE
               </Link>
               <p className="ph-beta-note">Beta builds are for testing — devnet recommended. The stable release above remains the official app.</p>
             </div>

@@ -1,12 +1,12 @@
 ---
-title: "Octra Wallet v1.4.0 Released — Circles Viewer, Dual-Profile PVAC, New UI"
+title: "Octra Wallet v1.4.0 — Circles Viewer and Dual-Profile PVAC"
 date: "2026-12-06"
-description: "v1.4.0 brings the first mobile Circles viewer, a dual-profile PVAC core that keeps privacy working on both mainnet and devnet, a full 2026 UI refresh, and everything from the v1.3 line — Exchange, lock-screen security, and the mainnet PVAC fix."
+description: "Octra Wallet v1.4.0 adds the first mobile Circles viewer and a dual-profile PVAC core for mainnet and devnet, plus the v1.3 exchange and lock-screen work."
 author: Glaqz
 tags: [release, circles, pvac, ui]
 ---
 
-We're releasing **Octra Wallet v1.4.0** — the biggest update since v1.2.0, and the first release of the v1.4 line.
+**Octra Wallet v1.4.0** is out. It adds the Circles viewer and carries the v1.3 line with it.
 
 ## What's New
 
@@ -22,7 +22,7 @@ Mainnet and devnet currently run different node generations and accept different
 
 ### 2026 UI refresh (v1.3.4)
 
-A full visual refresh in the same branding: a shared design-token system across every screen, a floating glass tab bar, larger-radius glass cards and sheets, and on-brand legal pages. No behaviour changes — just a more modern, more consistent wallet.
+A visual refresh in the same branding: a shared design-token system across every screen, a floating glass tab bar, larger-radius glass cards and sheets, and on-brand legal pages. No behaviour changes — the same wallet, easier to read.
 
 ### Also in the v1.3 line
 

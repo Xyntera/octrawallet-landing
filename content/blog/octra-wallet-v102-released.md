@@ -1,18 +1,18 @@
 ---
-title: "Octra Wallet v1.0.2 Released — Portfolio Tab, Bug Fixes"
+title: "Octra Wallet v1.0.2 — Portfolio Tab and Bug Fixes"
 date: "2026-05-10"
-description: "Version 1.0.2 brings a live Portfolio tab with OCT/USD price tracking, a 7-day chart, and three production bug fixes."
+description: "Octra Wallet v1.0.2 adds the Portfolio tab: live OCT/USD price, 7-day chart and per-wallet values, plus three bug fixes."
 author: Glaqz
 tags: [release, portfolio, bug-fixes]
 ---
 
-We're releasing **Octra Wallet v1.0.2** with a major new feature and several important fixes.
+**Octra Wallet v1.0.2** adds the Portfolio tab and fixes three bugs.
 
 ## What's New
 
 ### Portfolio Tab
 
-The new **Portfolio** tab shows your entire OCT holdings at a glance:
+The new **Portfolio** tab shows what your OCT is worth:
 
 - **Live OCT/USD price** fetched from CoinGecko on every refresh
 - **7-day interactive chart** — tap any point to inspect the exact price

@@ -11,7 +11,7 @@ import StudioVisual from '@/components/StudioVisual';
 import SignatureMotion from '@/components/SignatureMotion';
 
 export const metadata: Metadata = {
-  title: 'OctraStudio — Octra IDE for AML Programs & Circles',
+  title: { absolute: 'OctraStudio — Octra IDE for AML Programs & Circles' },
   description:
     'Download OctraStudio, the free desktop IDE for Octra developers. Write AML, compile on the node, deploy programs and publish Circles on Windows, macOS and Linux.',
   keywords: [
@@ -86,7 +86,7 @@ const FAQS = [
   },
   {
     q: 'Is OctraStudio free and open source?',
-    a: 'Yes. OctraStudio is part of the Octra Wallet project on GitHub (GPL-2.0), built by the same public CI pipeline, with checksums published for every file. The current release is a beta (v1.1.0-beta.3) — devnet is recommended while you build.',
+    a: 'Yes. OctraStudio is part of the Octra Wallet project on GitHub (GPL-2.0), built by the same public CI pipeline, with checksums published for every file. The current Studio beta is v1.1.0-beta.3, shipped inside the v1.5.0-beta.4 release — build on devnet first.',
   },
   {
     q: 'Can an AI assistant work inside OctraStudio?',
@@ -163,7 +163,7 @@ export default function StudioPage() {
             </a>
           </div>
           <p className="studio-fineprint">
-            v1.1.0-beta.3 · Free &amp; open source · Windows, macOS, Linux · Devnet recommended
+            OctraStudio v1.1.0-beta.3 · in the v1.5.0-beta.4 release · Free &amp; open source
           </p>
         </div>
 

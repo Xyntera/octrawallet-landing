@@ -7468,3 +7468,12 @@ html body #main-content .ct-ticker-item{
 @media (prefers-reduced-motion:reduce){
   .sig-motion svg *{animation:none !important}
 }
+
+/* SEO copy pass: download widget text sits on a known light surface.
+   Near-opaque liquid glass keeps the frosted look while the dark text
+   and link pass AA against every gradient stop over the black card. */
+html body #main-content .pm-download{
+  background-color:#fff !important;
+  background-image:linear-gradient(165deg,rgba(255,255,255,.96),rgba(245,245,245,.94)) !important;
+}
+html body #main-content .pm-download-foot a{ color:#003D7A !important; text-decoration:underline !important; }

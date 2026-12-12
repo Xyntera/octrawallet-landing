@@ -21,6 +21,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: page.title,
     description: page.description,
     alternates: { canonical: `https://octrawallet.com/docs/${slug.join('/')}` },
+    openGraph: {
+      title: `${page.title} | Octra Wallet`,
+      description: page.description,
+      url: `https://octrawallet.com/docs/${slug.join('/')}`,
+      type: 'article',
+    },
+    twitter: { card: 'summary_large_image', title: page.title, description: page.description },
   };
 }
 
@@ -40,7 +47,7 @@ export default async function DocPage({ params }: Props) {
       </nav>
 
       <Link href="/docs" className="back-link">
-        <ArrowLeft aria-hidden="true" /> All Docs
+        <ArrowLeft aria-hidden="true" /> All Octra Wallet docs
       </Link>
 
       <h1 style={{ fontSize: 'clamp(1.6rem, 4vw, 2.4rem)', marginBottom: 8 }}>{page.title}</h1>

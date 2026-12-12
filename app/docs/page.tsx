@@ -4,9 +4,22 @@ import { getAllDocPages } from '@/lib/content';
 import { BookOpen, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Documentation',
-  description: 'Octra Wallet documentation — getting started, PVAC privacy operations, portfolio, multi-wallet management, and more.',
+  title: { absolute: 'Octra Wallet Documentation — Install, PVAC and Portfolio' },
+  description:
+    'Install Octra Wallet, register a PVAC key, encrypt OCT, send stealth transfers, scan and claim, and manage multiple wallets.',
+  keywords: ['Octra Wallet docs', 'install Octra Wallet', 'PVAC privacy operations', 'stealth transfer guide'],
   alternates: { canonical: 'https://octrawallet.com/docs' },
+  openGraph: {
+    title: 'Octra Wallet Documentation — Install, PVAC and Portfolio',
+    description: 'Install the wallet, use PVAC privacy operations, and manage wallets and portfolio.',
+    url: 'https://octrawallet.com/docs',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Octra Wallet Documentation',
+    description: 'Install, PVAC privacy operations, portfolio and multi-wallet guides.',
+  },
 };
 
 export default function DocsIndexPage() {
@@ -23,8 +36,8 @@ export default function DocsIndexPage() {
     <div>
       <div style={{ marginBottom: 40 }}>
         <span className="eyebrow"><BookOpen className="icon-sm" aria-hidden="true" /> Documentation</span>
-        <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', marginBottom: 12 }}>Octra Wallet Docs</h1>
-        <p style={{ maxWidth: 560 }}>Everything you need to use Octra Wallet — from installation to advanced PVAC privacy operations.</p>
+        <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', marginBottom: 12 }}>Octra Wallet documentation</h1>
+        <p style={{ maxWidth: 560 }}>Install the wallet, set up PVAC, send a stealth transfer, and manage your wallets. Short guides, in order.</p>
       </div>
 
       {Object.entries(sections).map(([section, sectionPages]) => (

@@ -1,9 +1,21 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'Octra Wallet privacy policy — how we handle (and do not collect) your data.',
+  title: { absolute: 'Privacy Policy — Octra Wallet Collects No Personal Data' },
+  description:
+    'Octra Wallet collects no personal data. Keys stay on your device; the app talks to the Octra network, CoinGecko prices and public Ethereum RPCs only where a feature needs them.',
   alternates: { canonical: 'https://octrawallet.com/privacy' },
+  openGraph: {
+    title: 'Privacy Policy — Octra Wallet Collects No Personal Data',
+    description: 'No accounts, no analytics in the app, no wallet server. Keys stay on your device.',
+    url: 'https://octrawallet.com/privacy',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Octra Wallet Privacy Policy',
+    description: 'No personal data collected. Keys stay on your device.',
+  },
 };
 
 export default function PrivacyPage() {
@@ -16,7 +28,7 @@ export default function PrivacyPage() {
 
           <section style={{ marginBottom: '2.5rem' }}>
             <h2 style={{ fontSize: '1.3rem', marginBottom: '1rem' }}>1. No data collection</h2>
-            <p>Octra Wallet does not collect, transmit, store, or share any personal data. The app is fully non-custodial and offline-first. Your private keys, seed phrase, PIN, and wallet data never leave your device.</p>
+            <p>Octra Wallet does not collect, transmit, store, or share any personal data. The app is non-custodial. Your private keys, seed phrase, PIN, and wallet data never leave your device.</p>
           </section>
 
           <section style={{ marginBottom: '2.5rem' }}>
@@ -36,7 +48,7 @@ export default function PrivacyPage() {
 
           <section style={{ marginBottom: '2.5rem' }}>
             <h2 style={{ fontSize: '1.3rem', marginBottom: '1rem' }}>5. Open source</h2>
-            <p>The full source code of Octra Wallet is published on <a href="https://github.com/Xyntera/Octra-Wallet" target="_blank" rel="noreferrer noopener" style={{ color: 'var(--blue)' }}>GitHub</a> under GPL-2.0-or-later. You can audit every network request and data handling operation in the codebase.</p>
+            <p>The full source code of Octra Wallet is published on <a href="https://github.com/Xyntera/Octra-Wallet" target="_blank" rel="noreferrer noopener" style={{ color: 'var(--blue)' }}>GitHub</a> under GPL-2.0-or-later. You can read every network request the app makes in the code.</p>
           </section>
 
           <section>

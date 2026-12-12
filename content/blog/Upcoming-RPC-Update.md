@@ -1,9 +1,9 @@
 ---
-title: 'Upcoming RPC Update: Migrate to octra_tokensByAddress'
+title: 'Octra RPC Update: octra_tokensByAddress for Faster Token Balances'
 date: '2026-05-13'
 description: >-
-  An upcoming RPC optimization introducing octra_tokensByAddress for
-  significantly faster token balance retrieval.
+  The new octra_tokensByAddress RPC returns token balances in one call,
+  replacing a sequence that could take up to 30 seconds.
 author: Glaqz
 tags:
   - octra
@@ -14,11 +14,11 @@ tags:
   - octrawallet
 ---
 
-## Upcoming RPC Update: Migrate to `octra_tokensByAddress`
+## Octra RPC update: `octra_tokensByAddress`
 
-The Octra developer team has introduced a new RPC call named `octra_tokensByAddress`, designed to dramatically improve token retrieval performance across applications and wallets.
+Octra has a new RPC call, `octra_tokensByAddress`. It returns an address's token balances in one call.
 
-## Why This Update Matters
+## Why it matters
 
 Previously, fetching token balances required multiple RPC calls in sequence:
 
@@ -29,7 +29,8 @@ Previously, fetching token balances required multiple RPC calls in sequence:
 
 This flow could take **up to 30 seconds** in some cases.
 
-With the new implementation:
+With the new call:
 
 ```bash
 octra_tokensByAddress
+```

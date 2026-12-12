@@ -1,6 +1,6 @@
 ---
-title: PVAC Privacy Operations
-description: How to use encrypt, decrypt, stealth send, and scan in Octra Wallet.
+title: PVAC Privacy Operations — Encrypt, Stealth Send, Scan
+description: Register a PVAC key, encrypt OCT into a private balance, send stealth transfers, scan for payments and claim them.
 section: Features
 order: 2
 ---
@@ -30,7 +30,7 @@ Reveals and moves private OCT back to your public balance.
 
 ## Stealth Send
 
-Sends OCT privately. Only you and the recipient can see the transfer.
+Sends OCT so only the recipient can find and claim it.
 
 1. Home tab → **Private Send**
 2. Enter recipient address and amount
@@ -43,7 +43,7 @@ The recipient must **Scan** to discover outputs sent to them.
 Discovers stealth outputs addressed to you.
 
 1. Home tab → **Scan**
-2. The wallet scans recent blocks for outputs addressed to your PVAC key
+2. The wallet scans for stealth outputs addressed to your PVAC key
 3. Found outputs appear in the Claim list
 4. Tap **Claim** on each output to add it to your private balance
 
