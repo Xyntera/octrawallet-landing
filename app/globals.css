@@ -7477,3 +7477,55 @@ html body #main-content .pm-download{
   background-image:linear-gradient(165deg,rgba(255,255,255,.96),rgba(245,245,245,.94)) !important;
 }
 html body #main-content .pm-download-foot a{ color:#003D7A !important; text-decoration:underline !important; }
+
+/* ══ V9 FOOTER (2026-12-14) — Figma Footer V2 frames 22:6 / 22:33.
+   MetaMask footer anatomy: plain white, hairline top, full 1440
+   container aligned with nav/sections, brand block + 3 columns
+   distributed to the right edge, hairline bottom legal row.
+   Pale brand-motion box and ghost wordmark removed. ══ */
+html body .footer.footer{ background:#fff !important; border-top:1px solid #e9edf6 !important; }
+html body .footer-inner.footer-inner{
+  width:min(1440px,calc(100% - 48px)) !important; margin:0 auto !important;
+  padding:64px 24px 32px !important; background:#fff !important;
+  border:none !important; border-radius:0 !important; box-shadow:none !important;
+}
+html body .footer-top.footer-top{
+  display:grid !important; grid-template-columns:360px 1fr;
+  gap:80px; align-items:start; flex-wrap:nowrap;
+}
+html body .footer-brand-block.footer-brand-block{ max-width:340px; gap:18px; }
+html body .footer-tagline.footer-tagline{ font-size:16px; line-height:1.55; color:#393d46 !important; }
+html body .footer-cols.footer-cols{
+  display:grid !important; grid-template-columns:repeat(3,1fr);
+  gap:24px 48px; width:100%;
+}
+html body .footer-col.footer-col h4{
+  font-family:var(--font-sans,Inter),sans-serif !important; font-size:12px !important;
+  font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+  color:#393d46 !important; margin:4px 0 12px;
+}
+html body .footer-col.footer-col a{
+  display:flex; align-items:center; min-height:44px; font-size:16px;
+  color:#393d46 !important; text-decoration:none !important;
+}
+html body .footer-col.footer-col a:hover{ color:#0066D6 !important; }
+html body .footer-meta{ display:none; }
+html body .footer-bottom.footer-bottom{
+  display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap;
+  margin-top:64px; padding-top:24px; border-top:1px solid #e9edf6 !important;
+  font-size:14px; color:#393d46 !important;
+}
+@media (max-width:900px){
+  html body .footer-top.footer-top{ grid-template-columns:1fr; gap:40px; }
+}
+@media (max-width:720px){
+  html body .footer-inner.footer-inner{ width:100% !important; padding:40px 20px 28px !important; }
+  html body .footer-cols.footer-cols{ grid-template-columns:1fr 1fr; gap:32px 24px; }
+  html body .footer-meta{ display:block; }
+  html body .footer-meta-version{ font-size:16px; font-weight:700; color:#0a0a0a; margin:0; min-height:44px; display:flex; align-items:center; }
+  html body .footer-meta-line{ font-size:14px; color:#393d46; margin:0; }
+  html body .footer-bottom.footer-bottom{ margin-top:40px; }
+  html body .footer-version{ display:none; }
+}
+/* V9 footer width fix: home layer capped .footer at 1160px */
+html body .footer.footer{ width:auto !important; max-width:none !important; margin:0 !important; }

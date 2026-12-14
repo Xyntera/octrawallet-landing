@@ -1,11 +1,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Github } from 'lucide-react';
-import SignatureMotion from './SignatureMotion';
 
-/* Footer — premium dark card on every page: brand + short line,
+/* Footer — MetaMask-exact white footer on every page: brand + short line,
    social icon buttons (X + GitHub, the two real accounts),
-   organised link columns, giant soft wordmark, and the credit
+   organised link columns across the full container, and the credit
    line. Every link is its own row with a 44px+ tap height. */
 
 const COLUMNS: {
@@ -74,8 +73,6 @@ export default function Footer() {
               />
               <strong>Octra Wallet</strong>
             </div>
-            <SignatureMotion file="13-brand.svg" className="footer-brand-motion"
-              alt="Animated Octra brand mark: the OCT ring in motion" />
             <p className="footer-tagline">
               Free, open-source wallet for Octra (OCT) on Android and desktop.
               Private balances and stealth transfers, keys on your device.
@@ -121,11 +118,12 @@ export default function Footer() {
                 </ul>
               </div>
             ))}
+            <div className="footer-col footer-meta">
+              <h4>Version</h4>
+              <p className="footer-meta-version">v1.4.1</p>
+              <p className="footer-meta-line">Android &amp; Desktop</p>
+            </div>
           </nav>
-        </div>
-
-        <div className="footer-wordmark" aria-hidden="true">
-          Octra Wallet
         </div>
 
         <div className="footer-bottom">
