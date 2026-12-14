@@ -7940,3 +7940,4 @@ html body #main-content .cp-field-ph{ color:#595959 !important; }
 html body #main-content .ide-lineno{ color:#93b8dd !important; }
 html body #main-content .release-pill{ min-height:44px; }
 html body .dl-dialog .dl-list a,html body .dl-dialog .dl-list a:hover{ text-decoration:none !important; }
+@media(min-width:1024px){ html body .topbar.topbar{ padding-bottom:14px !important; } html body .topbar .nav-caption{ padding-top:8px; line-height:1.4; } }
