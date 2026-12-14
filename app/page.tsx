@@ -80,7 +80,7 @@ const faqs = [
   { q: 'What are Circles?', a: 'Circles are Octra\'s private app spaces (oct:// resources). Since v1.4.0 the wallet has a mobile Circles viewer. Paste or scan a circle id to read its public identity and program info from the node. It is read-only.' },
   { q: 'Does Octra Wallet work on both mainnet and devnet?', a: 'Yes. Mainnet and devnet use different PVAC key formats, so the wallet carries both profiles and picks the right one for the network you select.' },
   { q: 'Does Octra Wallet support multiple wallets?', a: 'Yes. Create, import or add watch-only wallets. Each has its own name, colour and history, and switching takes one tap.' },
-  { q: 'What is the Portfolio tab?', a: 'Added in v1.2.0. It shows your total OCT holdings in USD at the live CoinGecko price, an interactive 7-day OCT/USD chart, 24h change badge, and individual wallet USD breakdowns.' },
+  { q: 'What is the Portfolio tab?', a: 'Added in v1.0.2. It shows your total OCT holdings in USD at the live CoinGecko price, an interactive 7-day OCT/USD chart, 24h change badge, and individual wallet USD breakdowns.' },
   { q: 'Which Android versions are supported?', a: 'Android 6.0 (API 23) or newer. The APK covers arm64-v8a and x86_64, so it runs on current Android phones and tablets.' },
   { q: 'How do I back up my wallet?', a: 'Tap the menu icon (top-right) on the Home tab → Export. Copy your private key or 12-word seed phrase and store it offline. There is no recovery option if you lose it.' },
   { q: 'Will Octra Wallet be on the Google Play Store?', a: 'Not yet. For now, install the signed APK from GitHub Releases. It is built by public CI.' },
