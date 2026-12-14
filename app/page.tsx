@@ -18,6 +18,8 @@ import SignatureMotion from '@/components/SignatureMotion';
 import LivePrice from '@/components/LivePrice';
 import RotatingWord from '@/components/RotatingWord';
 import OctLogo from '@/components/OctLogo';
+import DecisionGuide from '@/components/DecisionGuide';
+import DownloadPicker from '@/components/DownloadPicker';
 
 export const metadata: Metadata = {
   title: 'Octra Wallet — Download the Private Wallet for Octra (OCT)',
@@ -282,6 +284,7 @@ export default function HomePage() {
               <span className="insp-tile t10"><Repeat /></span>
             </div>
             <div className="ph-hero-copy">
+              <a className="release-pill" href="https://github.com/Xyntera/Octra-Wallet/releases/tag/v1.4.1" target="_blank" rel="noreferrer noopener">v1.4.1 now available</a>
               <span className="ph-eyebrow">Where your money stays private</span>
               <h1 id="hero-heading">
                 <span className="h-line">Your home for private</span>
@@ -294,7 +297,9 @@ export default function HomePage() {
                   <Smartphone aria-hidden="true" />
                   Download Octra Wallet
                 </a>
+                <DownloadPicker />
               </div>
+              <p className="platform-row" aria-label="Available on Android, Windows, macOS and Linux">Android · Windows · macOS · Linux</p>
               <p className="ph-hero-meta">v1.4.1 · Free · Android &amp; Desktop</p>
               <LivePrice />
               <p className="ph-hero-alt"><a href="#download">On iPhone or desktop? See all downloads ↓</a></p>
@@ -323,6 +328,13 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+
+        {/* ── Stats strip (inspicado library-stats pattern, true facts) ── */}
+        <section className="insp-stats section-shell" aria-label="Octra Wallet at a glance">
+          {[['v1.4.1','stable release'],['4','platforms'],['0','wallet servers'],['GPL-2.0','open source']].map(([n,l])=>(
+            <div className="insp-stat" key={l}><strong>{n}</strong><span>{l}</span></div>
+          ))}
+        </section>
 
         {/* ── Values: the one-word row ── */}
         <section className="ph-values section-shell reveal mg-stagger" aria-label="What Octra Wallet stands for">
@@ -525,6 +537,13 @@ export default function HomePage() {
             <div className="ct-trust-stat"><strong>CI-built</strong><span>every release, in public</span></div>
             <div className="ct-trust-stat"><CountUp value={6} suffix=".0+" /><span>Android supported</span></div>
           </div>
+        </section>
+
+        {/* ── Decision + comparison guides (zip pack idea, native) ── */}
+        <section className="section-shell reveal" id="choose" aria-labelledby="choose-heading">
+          <span className="ph-label">Start here</span>
+          <div className="ph-section-head"><h2 id="choose-heading">Wallet or Studio? Public or private?</h2></div>
+          <DecisionGuide />
         </section>
 
         {/* ── FAQ ── */}
