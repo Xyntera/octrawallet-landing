@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
-import { Download, Github, Menu, X, BookOpen, PenLine, Clock, Hammer, ArrowLeftRight } from 'lucide-react';
+import { Download, Github, Menu, X, BookOpen, PenLine, Clock, Hammer, ArrowLeftRight, ShieldCheck } from 'lucide-react';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -47,6 +47,7 @@ export default function Header() {
       </Link>
 
       <div className={`nav-links${open ? ' open' : ''}`} id="navLinks">
+        <span className="nav-group">Product</span>
         <Link href="/studio" aria-current={pathname === '/studio' ? 'page' : undefined} onClick={() => setOpen(false)}>
           <Hammer className="icon-sm" aria-hidden="true" />
           Studio
@@ -55,6 +56,7 @@ export default function Header() {
           <ArrowLeftRight className="icon-sm" aria-hidden="true" />
           Bridge
         </Link>
+        <span className="nav-group">Resources</span>
         <Link href="/blog" aria-current={pathname === '/blog' ? 'page' : undefined} onClick={() => setOpen(false)}>
           <PenLine className="icon-sm" aria-hidden="true" />
           Blog
@@ -67,6 +69,8 @@ export default function Header() {
           <Clock className="icon-sm" aria-hidden="true" />
           Changelog
         </Link>
+        <span className="nav-group">Community</span>
+        <a href="https://x.com/octrawallet" target="_blank" rel="noreferrer noopener" onClick={() => setOpen(false)}><ShieldCheck className="icon-sm" aria-hidden="true" />X (Twitter)</a>
         <a href="https://github.com/Xyntera/Octra-Wallet" target="_blank" rel="noreferrer noopener" onClick={() => setOpen(false)}>
           <Github className="icon-sm" aria-hidden="true" />
           GitHub

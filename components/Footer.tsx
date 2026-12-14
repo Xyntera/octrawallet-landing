@@ -126,6 +126,7 @@ export default function Footer() {
           </nav>
         </div>
 
+        <div className="footer-giant" aria-hidden="true">Octra Wallet</div>
         <div className="footer-bottom">
           <span>© 2026 Octra Wallet · Glaqz</span>
           <span className="footer-version">v1.4.1 · Android &amp; Desktop · octrawallet.com</span>

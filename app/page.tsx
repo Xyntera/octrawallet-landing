@@ -16,6 +16,8 @@ import CountUp from '@/components/CountUp';
 import JsonLd from '@/components/JsonLd';
 import SignatureMotion from '@/components/SignatureMotion';
 import LivePrice from '@/components/LivePrice';
+import RotatingWord from '@/components/RotatingWord';
+import OctLogo from '@/components/OctLogo';
 
 export const metadata: Metadata = {
   title: 'Octra Wallet — Download the Private Wallet for Octra (OCT)',
@@ -267,19 +269,25 @@ export default function HomePage() {
         {/* ── Hero: one near-black poster card on the lavender field ── */}
         <section className="ph-hero section-shell" aria-labelledby="hero-heading">
           <div className="ph-hero-card">
-            <div className="ph-drift" aria-hidden="true">
-              <span className="ph-drift-1" />
-              <span className="ph-drift-2" />
-              <span className="ph-drift-3" />
+            <div className="insp-orbit" aria-hidden="true">
+              <span className="insp-tile t1"><OctLogo size={30} /></span>
+              <span className="insp-tile t2"><ShieldCheck /></span>
+              <span className="insp-tile t3"><EyeOff /></span>
+              <span className="insp-tile t4"><Coins /></span>
+              <span className="insp-tile t5"><Cpu /></span>
+              <span className="insp-tile t6"><Send /></span>
+              <span className="insp-tile t7"><Hexagon /></span>
+              <span className="insp-tile t8"><Fingerprint /></span>
+              <span className="insp-tile t9"><LockKeyhole /></span>
+              <span className="insp-tile t10"><Repeat /></span>
             </div>
             <div className="ph-hero-copy">
               <span className="ph-eyebrow">Where your money stays private</span>
               <h1 id="hero-heading">
-                <span className="h-mask"><span className="h-line">Your home for</span></span>
-                <span className="h-mask"><span className="h-line"><em className="kinetic">private</em> balances,</span></span>
-                <span className="h-mask"><span className="h-line">transfers, and</span></span>
-                <span className="h-mask"><span className="h-line">computation.</span></span>
+                <span className="h-line">Your home for private</span>
+                <span className="h-line insp-blue"><RotatingWord /></span>
               </h1>
+              <p className="insp-hero-sub">Private balances, stealth transfers and programs that compute on encrypted values — proofs made on your device, keys never leaving it.</p>
               <div className="ph-hero-actions">
                 <a className="ph-cta" href={APK_URL} target="_blank" rel="noreferrer noopener"
                   aria-label="Download Octra Wallet v1.4.1 APK for Android">
