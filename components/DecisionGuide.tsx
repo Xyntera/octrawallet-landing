@@ -68,7 +68,9 @@ export default function DecisionGuide() {
           </Link>
         </div>
         <div className="dg-panel-art" aria-hidden="true">
-          <tab.Icon />
+          <span className="dg-art-tile"><tab.Icon /></span>
+          <span className="dg-art-lines"><i /><i /><i /></span>
+          <span className="dg-art-chip">{tab.id === 'wallet' ? 'Private balance · encrypted' : 'AML · compile · deploy'}</span>
         </div>
       </div>
 

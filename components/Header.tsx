@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
-import { Download, Github, Menu, X, BookOpen, PenLine, Clock, Hammer, ArrowLeftRight, ShieldCheck } from 'lucide-react';
+import { Download, Github, Menu, X, BookOpen, PenLine, Clock, Hammer, ArrowLeftRight, ShieldCheck, CircleHelp } from 'lucide-react';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -69,6 +69,10 @@ export default function Header() {
           <Clock className="icon-sm" aria-hidden="true" />
           Changelog
         </Link>
+        <Link href="/faq" aria-current={pathname === '/faq' ? 'page' : undefined} onClick={() => setOpen(false)}>
+          <CircleHelp className="icon-sm" aria-hidden="true" />
+          FAQ
+        </Link>
         <span className="nav-group">Community</span>
         <a href="https://x.com/octrawallet" target="_blank" rel="noreferrer noopener" onClick={() => setOpen(false)}><ShieldCheck className="icon-sm" aria-hidden="true" />X (Twitter)</a>
         <a href="https://github.com/Xyntera/Octra-Wallet" target="_blank" rel="noreferrer noopener" onClick={() => setOpen(false)}>
@@ -87,6 +91,7 @@ export default function Header() {
         <Download className="icon-sm" aria-hidden="true" />
         Download APK
       </a>
+      <span className="nav-caption" aria-hidden="true">v1.4.1 · Android &amp; desktop</span>
 
       <button
         id="menuBtn"

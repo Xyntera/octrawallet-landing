@@ -282,10 +282,12 @@ export default function HomePage() {
               <span className="insp-tile t8"><Fingerprint /></span>
               <span className="insp-tile t9"><LockKeyhole /></span>
               <span className="insp-tile t10"><Repeat /></span>
+              {['e1','e2','e3','e4','e5','e6','e7','e8','e9','e10','e11','e12'].map((c) => (
+                <span key={c} className={`insp-tile insp-tile--empty ${c}`} />
+              ))}
             </div>
             <div className="ph-hero-copy">
-              <a className="release-pill" href="https://github.com/Xyntera/Octra-Wallet/releases/tag/v1.4.1" target="_blank" rel="noreferrer noopener">v1.4.1 now available</a>
-              <span className="ph-eyebrow">Where your money stays private</span>
+              <a className="release-pill" href="https://github.com/Xyntera/Octra-Wallet/releases/tag/v1.4.1" target="_blank" rel="noreferrer noopener">v1.4.1 now available <span aria-hidden="true">→</span></a>
               <h1 id="hero-heading">
                 <span className="h-line">Your home for private</span>
                 <span className="h-line insp-blue"><RotatingWord /></span>
@@ -300,9 +302,7 @@ export default function HomePage() {
                 <DownloadPicker />
               </div>
               <p className="platform-row" aria-label="Available on Android, Windows, macOS and Linux">Android · Windows · macOS · Linux</p>
-              <p className="ph-hero-meta">v1.4.1 · Free · Android &amp; Desktop</p>
               <LivePrice />
-              <p className="ph-hero-alt"><a href="#download">On iPhone or desktop? See all downloads ↓</a></p>
             </div>
 
             <div className="ph-hero-visual">
