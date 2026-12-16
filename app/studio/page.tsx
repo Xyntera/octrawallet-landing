@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   },
 };
 
-const TAG = 'v1.5.0-beta.4';
+const TAG = 'v1.5.0-beta.5';
 const BASE = `https://github.com/Xyntera/Octra-Wallet/releases/download/${TAG}`;
 const RELEASE_PAGE = `https://github.com/Xyntera/Octra-Wallet/releases/tag/${TAG}`;
 
@@ -86,7 +86,7 @@ const FAQS = [
   },
   {
     q: 'Is OctraStudio free and open source?',
-    a: 'Yes. OctraStudio is part of the Octra Wallet project on GitHub (GPL-2.0), built by the same public CI pipeline, with checksums published for every file. The current Studio beta is v1.1.0-beta.3, shipped inside the v1.5.0-beta.4 release — build on devnet first.',
+    a: 'Yes. OctraStudio is part of the Octra Wallet project on GitHub (GPL-2.0), built by the same public CI pipeline, with checksums published for every file. The current Studio beta is v1.1.0-beta.4, shipped inside the v1.5.0-beta.5 release — build on devnet first.',
   },
   {
     q: 'Can an AI assistant work inside OctraStudio?',
@@ -104,7 +104,7 @@ const appSchema = {
   name: 'OctraStudio',
   operatingSystem: 'Windows 10+, macOS 11+, Linux',
   applicationCategory: 'DeveloperApplication',
-  softwareVersion: '1.1.0-beta.3',
+  softwareVersion: '1.1.0-beta.4',
   downloadUrl: RELEASE_PAGE,
   url: 'https://octrawallet.com/studio',
   isAccessibleForFree: true,
@@ -163,7 +163,7 @@ export default function StudioPage() {
             </a>
           </div>
           <p className="studio-fineprint">
-            OctraStudio v1.1.0-beta.3 · in the v1.5.0-beta.4 release · Free &amp; open source
+            OctraStudio v1.1.0-beta.4 · in the v1.5.0-beta.5 release · Free &amp; open source
           </p>
         </div>
 

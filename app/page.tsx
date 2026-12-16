@@ -54,7 +54,7 @@ const DESKTOP_DOWNLOADS = [
   { label: 'Linux', url: 'https://github.com/Xyntera/Octra-Wallet/releases/download/v1.4.1/Octra-Wallet-v1.4.1-linux-x64.deb' },
 ];
 
-const BETA_TAG = 'v1.5.0-beta.4';
+const BETA_TAG = 'v1.5.0-beta.5';
 const BETA_BASE =
   'https://github.com/Xyntera/Octra-Wallet/releases/download/' + BETA_TAG;
 const BETA_RELEASE_PAGE =
@@ -612,13 +612,13 @@ export default function HomePage() {
               <span className="eyebrow">Beta · Pre-release</span>
               <h2 id="beta-heading">Try the beta — and meet OctraStudio.</h2>
               <p>
-                <strong>Octra Wallet v1.5.0-beta.4</strong> adds the bridge back
-                (wOCT → OCT) with burn tracking and fixes the Windows circle
-                browser. <strong>OctraStudio v1.1.0-beta.3</strong>, in the same
-                release, rebuilds the Wallet tab, Developer Tools, Circle Studio
-                and Circle Manager in one workbench design. Its AI agent can build
-                and publish circles only with your approval, and Studio Bridge
-                connects Muse in your chat.
+                <strong>Octra Wallet v1.5.0-beta.5</strong> is the security +
+                Rust-core release: circle pages are sandboxed and isolated,
+                bridge recipients are checksum-checked, chunked Circle uploads
+                are hash-verified, and the vault, signing and sealed-circle
+                crypto now run in a Rust core with identical Dart fallbacks.
+                <strong>OctraStudio v1.1.0-beta.4</strong> ships in the same
+                release, with the same core under the workbench.
               </p>
             </div>
             <div className="ph-beta-actions">
